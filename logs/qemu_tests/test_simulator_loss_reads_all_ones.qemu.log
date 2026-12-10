@@ -1,0 +1,29 @@
+[I 0.000000] OPENED
+qemu-system-aarch64: -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-qt-45_4vmp_/vsoc.sock: info: vsoc-pci: connected to RTL simulator at /tmp/vsoc-qt-45_4vmp_/vsoc.sock
+vsoc_reset PCI reset forwarded to RTL
+[R +0.009614] writel 0x4010008018 0x10100
+[S +0.009625] OK
+[R +0.009739] writel 0x4010008020 0x10001000
+[S +0.009854] OK
+[R +0.009939] writel 0x4010008004 0x6
+[S +0.010147] OK
+[R +0.010190] writel 0x4010100010 0x10000000
+[S +0.010194] OK
+[R +0.010232] writel 0x4010100004 0x6
+[S +0.010414] OK
+[R +0.010472] readl 0x10000000
+vsoc_mmio_read off=0x000 val=0x56430100
+[S +0.010525] OK 0x0000000056430100
+qemu-system-aarch64: vsoc-pci: lost connection to RTL simulator (simulator closed the event channel); MMIO reads now return all-ones
+[R +0.011711] readl 0x10000000
+vsoc_mmio_read off=0x000 val=0xffffffff
+[S +0.011719] OK 0x00000000ffffffff
+[R +0.011771] writel 0x10000034 0x1
+vsoc_mmio_write off=0x034 val=0x00000001
+[S +0.011775] OK
+[I +0.012312] CLOSED
+
+--- bridge ---
+vsoc_bridge: listening on /tmp/vsoc-qt-45_4vmp_/vsoc.sock
+vsoc_bridge: QEMU connected (mmio+event channels)
+vsoc_bridge: stats cycles=11 mmio_rd=1 mmio_wr=0 dma_rd=0 dma_wr=0 dma_err=0 msi=0 resets=1

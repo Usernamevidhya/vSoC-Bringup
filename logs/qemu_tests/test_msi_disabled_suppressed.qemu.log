@@ -1,0 +1,133 @@
+[I 0.000000] OPENED
+qemu-system-aarch64: -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-qt-1qfksxdc/vsoc.sock: info: vsoc-pci: connected to RTL simulator at /tmp/vsoc-qt-1qfksxdc/vsoc.sock
+vsoc_reset PCI reset forwarded to RTL
+[R +0.011378] writel 0x4010008018 0x10100
+[S +0.011398] OK
+[R +0.011475] writel 0x4010008020 0x10001000
+[S +0.011602] OK
+[R +0.011731] writel 0x4010008004 0x6
+[S +0.011994] OK
+[R +0.012089] writel 0x4010100010 0x10000000
+[S +0.012096] OK
+[R +0.012142] writel 0x4010100004 0x6
+[S +0.012332] OK
+[R +0.012404] writel 0x10000004 0x1
+vsoc_mmio_write off=0x004 val=0x00000001
+[S +0.012486] OK
+[R +0.012532] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00000101
+[S +0.012575] OK 0x0000000000000101
+[R +0.012621] writel 0x10000004 0x3
+vsoc_mmio_write off=0x004 val=0x00000003
+[S +0.012649] OK
+[R +0.012691] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00000301
+[S +0.012762] OK 0x0000000000000301
+[R +0.012839] write 0x41100000 64 0x2291d8cdc310411e7ec27378a661c935187c07e4d5636e9bc3c400b27244b8cd3a97f11ae651070506a68a02f0e161af37f86cb9078738c370f07e8d3b583bad
+[S +0.013109] OK
+[R +0.013196] write 0x41000000 32 0x0000104100000000000020410000000040000000000000000000000000000000
+[S +0.013203] OK
+[R +0.013244] writel 0x41000014 0x3
+[S +0.013247] OK
+[R +0.013288] writel 0x10000008 0x0
+vsoc_mmio_write off=0x008 val=0x00000000
+[S +0.013331] OK
+[R +0.013373] writel 0x10000018 0x41000000
+vsoc_mmio_write off=0x018 val=0x41000000
+[S +0.013415] OK
+[R +0.013488] writel 0x1000001c 0x0
+vsoc_mmio_write off=0x01c val=0x00000000
+[S +0.013518] OK
+[R +0.013558] writel 0x10000020 0x4
+vsoc_mmio_write off=0x020 val=0x00000004
+[S +0.013600] OK
+[R +0.013643] writel 0x10000014 0x0
+vsoc_mmio_write off=0x014 val=0x00000000
+[S +0.013672] OK
+[R +0.013712] writel 0x10000008 0x1
+vsoc_mmio_write off=0x008 val=0x00000001
+[S +0.013740] OK
+[R +0.013780] writel 0x10000024 0x1
+vsoc_mmio_write off=0x024 val=0x00000001
+[S +0.013807] OK
+vsoc_dma_read bus_addr=0x41000000 val=0x41100000 res=0
+[R +0.013840] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013875] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41000004 val=0x00000000 res=0
+vsoc_dma_read bus_addr=0x41000008 val=0x41200000 res=0
+[R +0.013911] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013930] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4100000c val=0x00000000 res=0
+vsoc_dma_read bus_addr=0x41000010 val=0x00000040 res=0
+[R +0.013986] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013998] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41000014 val=0x00000003 res=0
+vsoc_dma_read bus_addr=0x41100000 val=0xcdd89122 res=0
+vsoc_dma_write bus_addr=0x41200000 val=0xcdd89122 res=0
+vsoc_dma_read bus_addr=0x41100004 val=0x1e4110c3 res=0
+vsoc_dma_write bus_addr=0x41200004 val=0x1e4110c3 res=0
+vsoc_dma_read bus_addr=0x41100008 val=0x7873c27e res=0
+vsoc_dma_write bus_addr=0x41200008 val=0x7873c27e res=0
+vsoc_dma_read bus_addr=0x4110000c val=0x35c961a6 res=0
+vsoc_dma_write bus_addr=0x4120000c val=0x35c961a6 res=0
+vsoc_dma_read bus_addr=0x41100010 val=0xe4077c18 res=0
+[R +0.014314] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014328] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200010 val=0xe4077c18 res=0
+vsoc_dma_read bus_addr=0x41100014 val=0x9b6e63d5 res=0
+vsoc_dma_write bus_addr=0x41200014 val=0x9b6e63d5 res=0
+vsoc_dma_read bus_addr=0x41100018 val=0xb200c4c3 res=0
+vsoc_dma_write bus_addr=0x41200018 val=0xb200c4c3 res=0
+vsoc_dma_read bus_addr=0x4110001c val=0xcdb84472 res=0
+vsoc_dma_write bus_addr=0x4120001c val=0xcdb84472 res=0
+vsoc_dma_read bus_addr=0x41100020 val=0x1af1973a res=0
+[R +0.014393] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014406] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200020 val=0x1af1973a res=0
+vsoc_dma_read bus_addr=0x41100024 val=0x050751e6 res=0
+vsoc_dma_write bus_addr=0x41200024 val=0x050751e6 res=0
+vsoc_dma_read bus_addr=0x41100028 val=0x028aa606 res=0
+[R +0.014508] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014521] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200028 val=0x028aa606 res=0
+vsoc_dma_read bus_addr=0x4110002c val=0xaf61e1f0 res=0
+[R +0.014576] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014588] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120002c val=0xaf61e1f0 res=0
+vsoc_dma_read bus_addr=0x41100030 val=0xb96cf837 res=0
+vsoc_dma_write bus_addr=0x41200030 val=0xb96cf837 res=0
+[R +0.014624] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014635] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100034 val=0xc3388707 res=0
+vsoc_dma_write bus_addr=0x41200034 val=0xc3388707 res=0
+vsoc_dma_read bus_addr=0x41100038 val=0x8d7ef070 res=0
+vsoc_dma_write bus_addr=0x41200038 val=0x8d7ef070 res=0
+[R +0.014678] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014690] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110003c val=0xad3b583b res=0
+vsoc_dma_write bus_addr=0x4120003c val=0xad3b583b res=0
+vsoc_dma_write bus_addr=0x41000018 val=0x380379cb res=0
+vsoc_dma_write bus_addr=0x41000014 val=0x00000006 res=0
+[R +0.014732] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014747] OK 0x0000000000000000
+vsoc_msi vector=0 msi_enabled=0 rtl_cycle=129
+vsoc_intx level=1
+[R +0.014790] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000001
+[S +0.014800] OK 0x0000000000000001
+[I +0.015818] CLOSED
+
+--- bridge ---
+vsoc_bridge: listening on /tmp/vsoc-qt-1qfksxdc/vsoc.sock
+vsoc_bridge: QEMU connected (mmio+event channels)
+vsoc_bridge: stats cycles=131 mmio_rd=13 mmio_wr=9 dma_rd=22 dma_wr=18 dma_err=0 msi=1 resets=1

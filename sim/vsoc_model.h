@@ -170,6 +170,9 @@ public:
     uint64_t msi_count() const { return msi_count_; }
     uint64_t mem_ops() const { return mem_ops_; }
     Vvsoc_dma_accel *top() { return top_.get(); }
+    // stop dumping waveforms after this many cycles (keeps long runs small)
+    void set_vcd_limit(uint64_t cycles) { vcd_limit_ = cycles; }
+    void flush_vcd() { if (vcd_) vcd_->flush(); }
 
 private:
     void idle_inputs()
@@ -185,13 +188,14 @@ private:
     }
     void dump(uint64_t t)
     {
-        if (vcd_) vcd_->dump(t);
+        if (vcd_ && cycle_ < vcd_limit_) vcd_->dump(t);
     }
 
     std::unique_ptr<VerilatedContext> ctx_;
     std::unique_ptr<Vvsoc_dma_accel>  top_;
     std::unique_ptr<VerilatedVcdC>    vcd_;
 
+    uint64_t vcd_limit_   = ~0ull;
     uint64_t cycle_       = 0;
     uint64_t msi_count_   = 0;
     uint64_t mem_ops_     = 0;

@@ -1,0 +1,2 @@
+[         5] RESET  (PCI reset from QEMU)
+[        11] MMIO R ID_VER       (0x000) -> 0x56430100

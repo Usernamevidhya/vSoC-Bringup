@@ -27,7 +27,7 @@ $(BUILD)/vsoc_sim: main.cpp $(DEPS)
 	    -LDFLAGS "-lz" $(RTL_SRCS) $(abspath main.cpp)
 
 bridge: $(BUILD)/vsoc_bridge
-$(BUILD)/vsoc_bridge: vsoc_bridge.cpp bridge_proto.h $(DEPS)
+$(BUILD)/vsoc_bridge: vsoc_bridge.cpp $(INC)/vsoc_bridge_proto.h $(DEPS)
 	mkdir -p $(BUILD)/obj_bridge
 	$(VERILATOR) $(VFLAGS) --Mdir $(BUILD)/obj_bridge -o ../vsoc_bridge \
 	    $(RTL_SRCS) $(abspath vsoc_bridge.cpp)

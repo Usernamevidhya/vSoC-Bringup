@@ -1,0 +1,51 @@
+[I 0.000000] OPENED
+qemu-system-aarch64: -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-qt-erveri0t/vsoc.sock: info: vsoc-pci: connected to RTL simulator at /tmp/vsoc-qt-erveri0t/vsoc.sock
+vsoc_reset PCI reset forwarded to RTL
+[R +0.009476] readl 0x4010100000
+[S +0.009503] OK 0x00000000ffffffff
+[R +0.009563] writel 0x4010008018 0x10100
+[S +0.009569] OK
+[R +0.009611] writel 0x4010008020 0x10001000
+[S +0.009697] OK
+[R +0.009743] writel 0x4010008004 0x6
+[S +0.009921] OK
+[R +0.009968] readl 0x4010100000
+[S +0.009972] OK 0x0000000056431234
+[R +0.010014] readl 0x4010100008
+[S +0.010017] OK 0x0000000008800001
+[R +0.010057] writel 0x4010100010 0xffffffff
+[S +0.010060] OK
+[R +0.010100] readl 0x4010100010
+[S +0.010103] OK 0x00000000fffff000
+[R +0.010143] readl 0x4010100004
+[S +0.010146] OK 0x0000000000100000
+[R +0.010187] readl 0x4010100034
+[S +0.010190] OK 0x0000000000000040
+[R +0.010234] readl 0x4010100040
+[S +0.010237] OK 0x0000000000808005
+[R +0.010277] readl 0x4010100080
+[S +0.010280] OK 0x0000000000020010
+[R +0.010321] readl 0x4010100004
+[S +0.010324] OK 0x0000000000100000
+[R +0.010363] readl 0x4010100034
+[S +0.010366] OK 0x0000000000000040
+[R +0.010404] readl 0x4010100040
+[S +0.010407] OK 0x0000000000808005
+[R +0.010447] readl 0x4010100004
+[S +0.010449] OK 0x0000000000100000
+[R +0.010505] readl 0x4010100034
+[S +0.010508] OK 0x0000000000000040
+[R +0.010551] readl 0x4010100040
+[S +0.010554] OK 0x0000000000808005
+[R +0.010597] readl 0x4010100080
+[S +0.010600] OK 0x0000000000020010
+[R +0.010643] readl 0x4010100080
+[S +0.010646] OK 0x0000000000020010
+[R +0.010689] readl 0x401010003c
+[S +0.010692] OK 0x0000000000000100
+[I +0.011643] CLOSED
+
+--- bridge ---
+vsoc_bridge: listening on /tmp/vsoc-qt-erveri0t/vsoc.sock
+vsoc_bridge: QEMU connected (mmio+event channels)
+vsoc_bridge: stats cycles=10 mmio_rd=0 mmio_wr=0 dma_rd=0 dma_wr=0 dma_err=0 msi=0 resets=1

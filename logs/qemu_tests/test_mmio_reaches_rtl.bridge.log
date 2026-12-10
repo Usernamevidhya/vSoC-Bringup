@@ -1,0 +1,15 @@
+[         5] RESET  (PCI reset from QEMU)
+[        11] MMIO R ID_VER       (0x000) -> 0x56430100
+[        11] MMIO W SCRATCH      (0x034) <- 0xdeadbeef
+[        13] MMIO R SCRATCH      (0x034) -> 0xdeadbeef
+[        13] MMIO W SCRATCH      (0x034) <- 0x00000000
+[        15] MMIO R SCRATCH      (0x034) -> 0x00000000
+[        15] MMIO W SCRATCH      (0x034) <- 0x12345678
+[        17] MMIO R SCRATCH      (0x034) -> 0x12345678
+[        18] MMIO R STATUS       (0x00c) -> 0xffffffff
+[        19] MMIO R CLK_RST      (0x004) -> 0x00010000
+[        19] MMIO W CLK_RST      (0x004) <- 0x00000001
+[        37] MMIO R CLK_RST      (0x004) -> 0x00010101
+[        37] MMIO W CLK_RST      (0x004) <- 0x00000003
+[        47] MMIO R CLK_RST      (0x004) -> 0x00010301
+[        48] MMIO R STATUS       (0x00c) -> 0x00000001

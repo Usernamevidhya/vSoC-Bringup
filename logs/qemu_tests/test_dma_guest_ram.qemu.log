@@ -1,0 +1,1864 @@
+[I 0.000000] OPENED
+qemu-system-aarch64: -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-qt-e9r7gbov/vsoc.sock: info: vsoc-pci: connected to RTL simulator at /tmp/vsoc-qt-e9r7gbov/vsoc.sock
+vsoc_reset PCI reset forwarded to RTL
+[R +0.009121] writel 0x4010008018 0x10100
+[S +0.009131] OK
+[R +0.009808] writel 0x4010008020 0x10001000
+[S +0.009898] OK
+[R +0.010074] writel 0x4010008004 0x6
+[S +0.010284] OK
+[R +0.010313] writel 0x4010100010 0x10000000
+[S +0.010317] OK
+[R +0.010382] writel 0x4010100004 0x6
+[S +0.010596] OK
+[R +0.010666] writel 0x10000004 0x1
+vsoc_mmio_write off=0x004 val=0x00000001
+[S +0.010723] OK
+[R +0.010770] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00000101
+[S +0.010802] OK 0x0000000000000101
+[R +0.010848] writel 0x10000004 0x3
+vsoc_mmio_write off=0x004 val=0x00000003
+[S +0.010879] OK
+[R +0.010923] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00000301
+[S +0.010955] OK 0x0000000000000301
+[R +0.011080] write 0x41100000 1024 0x2291d8cdc310411e7ec27378a661c935187c07e4d5636e9bc3c400b27244b8cd3a97f11ae651070506a68a02f0e161af37f86cb9078738c370f07e8d3b583bad38c275f34aed056ad6ea8eeca4192fa1feb9dc4b1ebe55e5b8f9b680eff76c81d4e9ab304d4896f9e17fd8f0816496da087a3ebecc676aaa2c5d8ce1b3c6acbc5f1670a9821bc72985d7645e7dbb07780b4eb4d9fb9d979464a52b2b803afb03c5338aebdc8c3b678358f3d8935a75e844a88c9bf5ba0162c8dbd2f4e2f0bd83cf2184c78f346df30e7bde5d918d33f081697cd05b6a5800898a9fc99c54759907cd3aa22d8c952edc17cc8dccd9d1ee4108d7f1ac1215de047303c1c1473f441ccc9f2f584a112a284187f32ba845a5b64b74b3527f791d064f62576bcb30421b40e6ba82fa35f79b6ed1f9053904652509b8f52972b481ad6d8bd538faf9a1ccb184733986a60765ac93cd52a8a16d0fbc4c20f736e00c4e12db134feaf04cbe286a904021028fe0d90997d137f6e691752bd3dedef9c7b49f8209603358193492ace56e97317e1af0aa634b817f04539cdf66e648042833db53cffc90c822566d3644ac18d661ee8c58eae1d6af887cc4fc883c10b90a15222b2ae9893644c2559981d7415e56571d4a3cdef19ac7f4b7e37d22948dc51a520a681261ddfdc925d420571d9d96c8ed6013928c399014f3445de44b9088ec1d75e5461bc90bd34b039dab0317691dd3e2ca0a303dc9fc966b291d732aae3d28bed81a6fe9f660cef88ae8d14b8c40b67a501935a6510a0602c9fbec4bb99851736450661010e951f899f8741c4037c89ec7fae48adeb078a95b422e8a354e323f5c14d14716fbc07217a693a456f03a63f74e0a532f51cad894e4eb4d3e55198b9c94ce98173e3805ce3e6612448dde12ba1305a2024ac0ca5b7e78dcdb271980c7cb531382f3aa2c2dc626fc24d2dd514e1bb583d5eb9a4b20e434248be9b808c750d2e79fcdace88dd7f1bffcb0342d4c6e89280cb6dcaa3f40c710aef672ce6e8c408a70d989740265d6562b427c06cba5ee6af992040fb15a942397202342fbd4466590662c9c163b7c012d875180e4a6eb70eeafa3bb393d507eaf7af439b669568f9ce8baeaa746f8a5380ceb12c382a5e05e2882c4cae2344f4cb14cd98d5f2ab3b3bc769815db1fe59bf58392602d27406d37f191b8c1c80d7eae64b7a3596283d82a8bbafe0a86fb17ce41a01944bce915f5f923f8c69dd7f7a8afb31471d9ec3df8d961f0cde76e652ae85370209fe87cf5361e6e998868e81ea94b473f60bf8f01f5308770940507a0f99b3ed542342c48258a33454f95c140d5ae72cadccfdaf92b8b5b7d6bdb1fc43592e1623448cf1be7ce061e91bf038b4bf7acc2b9f9a62213805f92ce4f6f80ad5bc28752001f71b773594e8a6656c8bbae927e1ca5ea
+[S +0.011414] OK
+[R +0.011481] write 0x41000000 32 0x0000104100000000000020410000000000040000000000000000000000000000
+[S +0.011488] OK
+[R +0.011535] writel 0x41000014 0x3
+[S +0.011539] OK
+[R +0.011584] writel 0x10000008 0x0
+vsoc_mmio_write off=0x008 val=0x00000000
+[S +0.011631] OK
+[R +0.011675] writel 0x10000018 0x41000000
+vsoc_mmio_write off=0x018 val=0x41000000
+[S +0.011704] OK
+[R +0.011749] writel 0x1000001c 0x0
+vsoc_mmio_write off=0x01c val=0x00000000
+[S +0.011777] OK
+[R +0.011820] writel 0x10000020 0x4
+vsoc_mmio_write off=0x020 val=0x00000004
+[S +0.011861] OK
+[R +0.011904] writel 0x10000014 0x0
+vsoc_mmio_write off=0x014 val=0x00000000
+[S +0.011933] OK
+[R +0.011975] writel 0x10000008 0x1
+vsoc_mmio_write off=0x008 val=0x00000001
+[S +0.012003] OK
+[R +0.012045] writel 0x10000024 0x1
+vsoc_mmio_write off=0x024 val=0x00000001
+[S +0.012072] OK
+vsoc_dma_read bus_addr=0x41000000 val=0x41100000 res=0
+[R +0.012105] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.012138] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41000004 val=0x00000000 res=0
+vsoc_dma_read bus_addr=0x41000008 val=0x41200000 res=0
+[R +0.012202] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.012221] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4100000c val=0x00000000 res=0
+vsoc_dma_read bus_addr=0x41000010 val=0x00000400 res=0
+[R +0.012282] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.012299] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41000014 val=0x00000003 res=0
+vsoc_dma_read bus_addr=0x41100000 val=0xcdd89122 res=0
+vsoc_dma_write bus_addr=0x41200000 val=0xcdd89122 res=0
+vsoc_dma_read bus_addr=0x41100004 val=0x1e4110c3 res=0
+vsoc_dma_write bus_addr=0x41200004 val=0x1e4110c3 res=0
+vsoc_dma_read bus_addr=0x41100008 val=0x7873c27e res=0
+vsoc_dma_write bus_addr=0x41200008 val=0x7873c27e res=0
+vsoc_dma_read bus_addr=0x4110000c val=0x35c961a6 res=0
+[R +0.012628] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.012644] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120000c val=0x35c961a6 res=0
+vsoc_dma_read bus_addr=0x41100010 val=0xe4077c18 res=0
+vsoc_dma_write bus_addr=0x41200010 val=0xe4077c18 res=0
+vsoc_dma_read bus_addr=0x41100014 val=0x9b6e63d5 res=0
+vsoc_dma_write bus_addr=0x41200014 val=0x9b6e63d5 res=0
+vsoc_dma_read bus_addr=0x41100018 val=0xb200c4c3 res=0
+vsoc_dma_write bus_addr=0x41200018 val=0xb200c4c3 res=0
+vsoc_dma_read bus_addr=0x4110001c val=0xcdb84472 res=0
+vsoc_dma_write bus_addr=0x4120001c val=0xcdb84472 res=0
+vsoc_dma_read bus_addr=0x41100020 val=0x1af1973a res=0
+vsoc_dma_write bus_addr=0x41200020 val=0x1af1973a res=0
+vsoc_dma_read bus_addr=0x41100024 val=0x050751e6 res=0
+vsoc_dma_write bus_addr=0x41200024 val=0x050751e6 res=0
+[R +0.012747] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.012761] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100028 val=0x028aa606 res=0
+vsoc_dma_write bus_addr=0x41200028 val=0x028aa606 res=0
+vsoc_dma_read bus_addr=0x4110002c val=0xaf61e1f0 res=0
+vsoc_dma_write bus_addr=0x4120002c val=0xaf61e1f0 res=0
+[R +0.012805] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.012818] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100030 val=0xb96cf837 res=0
+vsoc_dma_write bus_addr=0x41200030 val=0xb96cf837 res=0
+vsoc_dma_read bus_addr=0x41100034 val=0xc3388707 res=0
+vsoc_dma_write bus_addr=0x41200034 val=0xc3388707 res=0
+vsoc_dma_read bus_addr=0x41100038 val=0x8d7ef070 res=0
+vsoc_dma_write bus_addr=0x41200038 val=0x8d7ef070 res=0
+vsoc_dma_read bus_addr=0x4110003c val=0xad3b583b res=0
+vsoc_dma_write bus_addr=0x4120003c val=0xad3b583b res=0
+vsoc_dma_read bus_addr=0x41100040 val=0xf375c238 res=0
+vsoc_dma_write bus_addr=0x41200040 val=0xf375c238 res=0
+vsoc_dma_read bus_addr=0x41100044 val=0x6a05ed4a res=0
+[R +0.012908] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.012921] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200044 val=0x6a05ed4a res=0
+vsoc_dma_read bus_addr=0x41100048 val=0xec8eead6 res=0
+vsoc_dma_write bus_addr=0x41200048 val=0xec8eead6 res=0
+vsoc_dma_read bus_addr=0x4110004c val=0xa12f19a4 res=0
+[R +0.012966] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.012979] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120004c val=0xa12f19a4 res=0
+vsoc_dma_read bus_addr=0x41100050 val=0x4bdcb9fe res=0
+vsoc_dma_write bus_addr=0x41200050 val=0x4bdcb9fe res=0
+[R +0.013017] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013029] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100054 val=0xe555be1e res=0
+vsoc_dma_write bus_addr=0x41200054 val=0xe555be1e res=0
+vsoc_dma_read bus_addr=0x41100058 val=0x80b6f9b8 res=0
+[R +0.013067] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013079] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200058 val=0x80b6f9b8 res=0
+vsoc_dma_read bus_addr=0x4110005c val=0x816cf7ef res=0
+vsoc_dma_write bus_addr=0x4120005c val=0x816cf7ef res=0
+[R +0.013119] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013135] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100060 val=0x30abe9d4 res=0
+vsoc_dma_write bus_addr=0x41200060 val=0x30abe9d4 res=0
+vsoc_dma_read bus_addr=0x41100064 val=0xf996484d res=0
+vsoc_dma_write bus_addr=0x41200064 val=0xf996484d res=0
+[R +0.013179] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013192] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100068 val=0xf0d87fe1 res=0
+vsoc_dma_write bus_addr=0x41200068 val=0xf0d87fe1 res=0
+vsoc_dma_read bus_addr=0x4110006c val=0xda966481 res=0
+[R +0.013229] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013243] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120006c val=0xda966481 res=0
+vsoc_dma_read bus_addr=0x41100070 val=0xbe3e7a08 res=0
+vsoc_dma_write bus_addr=0x41200070 val=0xbe3e7a08 res=0
+vsoc_dma_read bus_addr=0x41100074 val=0xaa6a67cc res=0
+[R +0.013308] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013321] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200074 val=0xaa6a67cc res=0
+vsoc_dma_read bus_addr=0x41100078 val=0xe18c5d2c res=0
+vsoc_dma_write bus_addr=0x41200078 val=0xe18c5d2c res=0
+vsoc_dma_read bus_addr=0x4110007c val=0xbcacc6b3 res=0
+[R +0.013366] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013378] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120007c val=0xbcacc6b3 res=0
+vsoc_dma_read bus_addr=0x41100080 val=0xa970165f res=0
+vsoc_dma_write bus_addr=0x41200080 val=0xa970165f res=0
+vsoc_dma_read bus_addr=0x41100084 val=0x29c71b82 res=0
+[R +0.013422] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013435] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200084 val=0x29c71b82 res=0
+vsoc_dma_read bus_addr=0x41100088 val=0x5e64d785 res=0
+vsoc_dma_write bus_addr=0x41200088 val=0x5e64d785 res=0
+[R +0.013472] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013485] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110008c val=0x7807bb7d res=0
+vsoc_dma_write bus_addr=0x4120008c val=0x7807bb7d res=0
+vsoc_dma_read bus_addr=0x41100090 val=0xd9b44e0b res=0
+vsoc_dma_write bus_addr=0x41200090 val=0xd9b44e0b res=0
+[R +0.013528] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013541] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100094 val=0x94979dfb res=0
+vsoc_dma_write bus_addr=0x41200094 val=0x94979dfb res=0
+vsoc_dma_read bus_addr=0x41100098 val=0x2b2ba564 res=0
+[R +0.013579] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013592] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200098 val=0x2b2ba564 res=0
+vsoc_dma_read bus_addr=0x4110009c val=0x03fb3a80 res=0
+vsoc_dma_write bus_addr=0x4120009c val=0x03fb3a80 res=0
+[R +0.013655] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013668] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411000a0 val=0xeb8a33c5 res=0
+vsoc_dma_write bus_addr=0x412000a0 val=0xeb8a33c5 res=0
+vsoc_dma_read bus_addr=0x411000a4 val=0x673b8cdc res=0
+vsoc_dma_write bus_addr=0x412000a4 val=0x673b8cdc res=0
+vsoc_dma_read bus_addr=0x411000a8 val=0xd8f35883 res=0
+vsoc_dma_write bus_addr=0x412000a8 val=0xd8f35883 res=0
+[R +0.013724] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013737] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411000ac val=0xe8755a93 res=0
+vsoc_dma_write bus_addr=0x412000ac val=0xe8755a93 res=0
+vsoc_dma_read bus_addr=0x411000b0 val=0x9b8ca844 res=0
+[R +0.013775] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013789] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412000b0 val=0x9b8ca844 res=0
+vsoc_dma_read bus_addr=0x411000b4 val=0x6201baf5 res=0
+vsoc_dma_write bus_addr=0x412000b4 val=0x6201baf5 res=0
+[R +0.013834] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013850] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411000b8 val=0xf4d2dbc8 res=0
+vsoc_dma_write bus_addr=0x412000b8 val=0xf4d2dbc8 res=0
+vsoc_dma_read bus_addr=0x411000bc val=0x83bdf0e2 res=0
+[R +0.013896] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013954] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412000bc val=0x83bdf0e2 res=0
+vsoc_dma_read bus_addr=0x411000c0 val=0xc78421cf res=0
+vsoc_dma_write bus_addr=0x412000c0 val=0xc78421cf res=0
+[R +0.013988] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.013999] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411000c4 val=0xf36d348f res=0
+vsoc_dma_write bus_addr=0x412000c4 val=0xf36d348f res=0
+[R +0.014032] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014045] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411000c8 val=0x5dde7b0e res=0
+vsoc_dma_write bus_addr=0x412000c8 val=0x5dde7b0e res=0
+vsoc_dma_read bus_addr=0x411000cc val=0xf0338d91 res=0
+[R +0.014081] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014094] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412000cc val=0xf0338d91 res=0
+vsoc_dma_read bus_addr=0x411000d0 val=0xd07c6981 res=0
+vsoc_dma_write bus_addr=0x412000d0 val=0xd07c6981 res=0
+vsoc_dma_read bus_addr=0x411000d4 val=0x00586a5b res=0
+[R +0.014136] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014149] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412000d4 val=0x00586a5b res=0
+vsoc_dma_read bus_addr=0x411000d8 val=0xc99f8a89 res=0
+[R +0.014185] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014197] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412000d8 val=0xc99f8a89 res=0
+vsoc_dma_read bus_addr=0x411000dc val=0x9975549c res=0
+vsoc_dma_write bus_addr=0x412000dc val=0x9975549c res=0
+[R +0.014234] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014246] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411000e0 val=0xa23acd07 res=0
+vsoc_dma_write bus_addr=0x412000e0 val=0xa23acd07 res=0
+[R +0.014307] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014357] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411000e4 val=0x2e958c2d res=0
+[R +0.014396] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014428] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412000e4 val=0x2e958c2d res=0
+[R +0.014464] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014494] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411000e8 val=0x8dcc17dc res=0
+[R +0.014532] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014562] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412000e8 val=0x8dcc17dc res=0
+[R +0.014601] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014633] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411000ec val=0xeed1d9cc res=0
+[R +0.014669] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014699] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412000ec val=0xeed1d9cc res=0
+[R +0.014741] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014770] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411000f0 val=0xf1d70841 res=0
+[R +0.014808] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014838] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412000f0 val=0xf1d70841 res=0
+[R +0.014876] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014910] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411000f4 val=0xde1512ac res=0
+[R +0.014946] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.014976] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412000f4 val=0xde1512ac res=0
+[R +0.015017] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.015047] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411000f8 val=0xc1037304 res=0
+vsoc_dma_write bus_addr=0x412000f8 val=0xc1037304 res=0
+[R +0.015240] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.015285] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411000fc val=0x443f47c1 res=0
+[R +0.015321] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.015362] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412000fc val=0x443f47c1 res=0
+[R +0.015394] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.015456] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100100 val=0x2f9fcc1c res=0
+[R +0.015506] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.015535] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200100 val=0x2f9fcc1c res=0
+[R +0.015568] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.015598] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100104 val=0x2a114a58 res=0
+[R +0.015634] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.015661] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200104 val=0x2a114a58 res=0
+[R +0.015690] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.015714] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100108 val=0xf3874128 res=0
+[R +0.015736] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.015765] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200108 val=0xf3874128 res=0
+[R +0.015790] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.015813] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110010c val=0xa545a82b res=0
+[R +0.015839] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.015863] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120010c val=0xa545a82b res=0
+[R +0.015889] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.015914] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100110 val=0xb3744bb6 res=0
+[R +0.015940] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.015963] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200110 val=0xb3744bb6 res=0
+[R +0.015998] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016028] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100114 val=0x1d797f52 res=0
+[R +0.016055] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016096] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200114 val=0x1d797f52 res=0
+[R +0.016123] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016166] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100118 val=0x57624f06 res=0
+[R +0.016213] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016243] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200118 val=0x57624f06 res=0
+[R +0.016296] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016323] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110011c val=0x4230cb6b res=0
+[R +0.016354] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016379] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120011c val=0x4230cb6b res=0
+[R +0.016403] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016425] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100120 val=0xbae6401b res=0
+[R +0.016447] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016467] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200120 val=0xbae6401b res=0
+[R +0.016504] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016534] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100124 val=0xf735fa82 res=0
+[R +0.016561] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016581] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200124 val=0xf735fa82 res=0
+[R +0.016605] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016641] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100128 val=0xf9d16e9b res=0
+[R +0.016666] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016687] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200128 val=0xf9d16e9b res=0
+[R +0.016711] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016733] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110012c val=0x65043905 res=0
+[R +0.016757] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016779] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120012c val=0x65043905 res=0
+[R +0.016803] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016824] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100130 val=0xf5b80925 res=0
+[R +0.016846] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016866] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200130 val=0xf5b80925 res=0
+[R +0.016890] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016911] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100134 val=0x81b47229 res=0
+[R +0.016933] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.016955] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200134 val=0x81b47229 res=0
+[R +0.016993] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.017026] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100138 val=0xd58b6dad res=0
+[R +0.017072] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.017101] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200138 val=0xd58b6dad res=0
+[R +0.017126] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.017147] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110013c val=0xa1f9fa38 res=0
+[R +0.017169] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.017188] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120013c val=0xa1f9fa38 res=0
+[R +0.017210] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.017230] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100140 val=0x7384b1cc res=0
+[R +0.017272] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.017304] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200140 val=0x7384b1cc res=0
+vsoc_dma_read bus_addr=0x41100144 val=0x07a68639 res=0
+[R +0.017356] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.017380] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200144 val=0x07a68639 res=0
+[R +0.017416] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.017448] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100148 val=0xcd93ac65 res=0
+[R +0.017497] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.017529] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200148 val=0xcd93ac65 res=0
+[R +0.017566] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.017598] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110014c val=0x6da1a852 res=0
+[R +0.017637] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.017669] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120014c val=0x6da1a852 res=0
+[R +0.017692] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.017718] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100150 val=0x204cbc0f res=0
+[R +0.017758] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.017790] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200150 val=0x204cbc0f res=0
+[R +0.017827] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.017860] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100154 val=0x0ce036f7 res=0
+[R +0.017994] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018025] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200154 val=0x0ce036f7 res=0
+[R +0.018047] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018067] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100158 val=0x13db124e res=0
+[R +0.018114] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018142] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200158 val=0x13db124e res=0
+[R +0.018165] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018184] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110015c val=0x4cf0ea4f res=0
+[R +0.018209] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018230] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120015c val=0x4cf0ea4f res=0
+[R +0.018272] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018307] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100160 val=0x906a28be res=0
+vsoc_dma_write bus_addr=0x41200160 val=0x906a28be res=0
+[R +0.018381] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018403] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100164 val=0x8f022140 res=0
+[R +0.018427] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018449] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200164 val=0x8f022140 res=0
+[R +0.018471] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018491] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100168 val=0x9709d9e0 res=0
+[R +0.018513] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018533] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200168 val=0x9709d9e0 res=0
+[R +0.018555] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018575] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110016c val=0xe6f637d1 res=0
+[R +0.018610] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018637] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120016c val=0xe6f637d1 res=0
+[R +0.018668] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018692] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100170 val=0xd32b7591 res=0
+[R +0.018714] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018734] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200170 val=0xd32b7591 res=0
+[R +0.018759] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018780] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100174 val=0xc7f9dede res=0
+[R +0.018803] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018836] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200174 val=0xc7f9dede res=0
+[R +0.018859] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018878] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100178 val=0x09829fb4 res=0
+[R +0.018924] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018953] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200178 val=0x09829fb4 res=0
+[R +0.018977] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.018997] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110017c val=0x19583360 res=0
+[R +0.019021] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019057] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120017c val=0x19583360 res=0
+[R +0.019082] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019103] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100180 val=0xe5ac9234 res=0
+[R +0.019128] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019149] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200180 val=0xe5ac9234 res=0
+[R +0.019175] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019196] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100184 val=0x7e31976e res=0
+[R +0.019221] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019242] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200184 val=0x7e31976e res=0
+[R +0.019293] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019322] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100188 val=0x63aaf01a res=0
+[R +0.019355] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019381] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200188 val=0x63aaf01a res=0
+[R +0.019406] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019429] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110018c val=0x047f814b res=0
+[R +0.019474] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019507] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120018c val=0x047f814b res=0
+[R +0.019532] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019565] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100190 val=0x66df9c53 res=0
+[R +0.019590] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019623] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200190 val=0x66df9c53 res=0
+[R +0.019647] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019673] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100194 val=0x280448e6 res=0
+[R +0.019697] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019723] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200194 val=0x280448e6 res=0
+[R +0.019746] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019770] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100198 val=0xcf53db33 res=0
+[R +0.019794] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019820] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200198 val=0xcf53db33 res=0
+[R +0.019845] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019871] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110019c val=0x22c890fc res=0
+[R +0.019896] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019917] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120019c val=0x22c890fc res=0
+[R +0.019952] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.019981] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001a0 val=0x44366d56 res=0
+[R +0.020012] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.020038] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001a0 val=0x44366d56 res=0
+[R +0.020060] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.020082] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001a4 val=0x61d618ac res=0
+[R +0.020133] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.020163] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001a4 val=0x61d618ac res=0
+[R +0.020209] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.020270] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001a8 val=0xea588cee res=0
+vsoc_dma_write bus_addr=0x412001a8 val=0xea588cee res=0
+[R +0.020477] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.020499] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001ac val=0x88afd6e1 res=0
+[R +0.020538] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.020567] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001ac val=0x88afd6e1 res=0
+[R +0.020604] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.020631] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001b0 val=0x88fcc47c res=0
+[R +0.020668] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.020696] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001b0 val=0x88fcc47c res=0
+[R +0.020733] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.020761] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001b4 val=0x0ab9103c res=0
+[R +0.020797] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.020825] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001b4 val=0x0ab9103c res=0
+[R +0.020862] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.020887] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001b8 val=0x2a2b2215 res=0
+[R +0.020921] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.020949] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001b8 val=0x2a2b2215 res=0
+[R +0.020974] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.020995] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001bc val=0x443689e9 res=0
+[R +0.021030] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.021058] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001bc val=0x443689e9 res=0
+[R +0.021093] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.021118] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001c0 val=0x819955c2 res=0
+[R +0.021150] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.021197] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001c0 val=0x819955c2 res=0
+[R +0.021219] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.021240] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001c4 val=0x565e41d7 res=0
+[R +0.021295] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.021326] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001c4 val=0x565e41d7 res=0
+[R +0.021372] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.021406] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001c8 val=0x3c4a1d57 res=0
+[R +0.021452] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.021486] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001c8 val=0x3c4a1d57 res=0
+[R +0.021533] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.021566] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001cc val=0xc79af1de res=0
+[R +0.021602] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.021635] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001cc val=0xc79af1de res=0
+[R +0.021671] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.021704] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001d0 val=0x7de3b7f4 res=0
+[R +0.021741] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.021775] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001d0 val=0x7de3b7f4 res=0
+[R +0.021812] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.021841] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001d4 val=0xc58d9422 res=0
+[R +0.021872] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.021899] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001d4 val=0xc58d9422 res=0
+[R +0.021971] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.021992] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001d8 val=0x680a521a res=0
+[R +0.022017] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022038] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001d8 val=0x680a521a res=0
+[R +0.022061] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022082] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001dc val=0xfddd6112 res=0
+[R +0.022104] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022124] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001dc val=0xfddd6112 res=0
+[R +0.022147] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022167] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001e0 val=0x20d425c9 res=0
+[R +0.022213] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022241] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001e0 val=0x20d425c9 res=0
+[R +0.022284] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022313] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001e4 val=0x969d1d57 res=0
+[R +0.022359] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022387] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001e4 val=0x969d1d57 res=0
+[R +0.022409] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022428] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001e8 val=0x1360edc8 res=0
+[R +0.022466] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022494] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001e8 val=0x1360edc8 res=0
+[R +0.022516] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022537] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001ec val=0x90398c92 res=0
+[R +0.022575] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022603] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001ec val=0x90398c92 res=0
+[R +0.022626] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022645] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001f0 val=0x5d44f314 res=0
+[R +0.022670] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022691] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001f0 val=0x5d44f314 res=0
+[R +0.022737] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022765] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001f4 val=0x88904be4 res=0
+[R +0.022790] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022811] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001f4 val=0x88904be4 res=0
+[R +0.022834] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022853] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001f8 val=0xe5751dec res=0
+[R +0.022899] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.022927] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001f8 val=0xe5751dec res=0
+[R +0.022973] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.023077] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411001fc val=0x0bc91b46 res=0
+[R +0.023128] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.023153] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412001fc val=0x0bc91b46 res=0
+[R +0.023180] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.023203] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100200 val=0x9d034bd3 res=0
+[R +0.023223] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.023268] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200200 val=0x9d034bd3 res=0
+[R +0.023301] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.023329] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100204 val=0x691703ab res=0
+[R +0.023361] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.023399] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200204 val=0x691703ab res=0
+[R +0.023431] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.023467] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100208 val=0xcae2d31d res=0
+[R +0.023499] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.023536] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200208 val=0xcae2d31d res=0
+[R +0.023568] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.023605] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110020c val=0xc93d300a res=0
+[R +0.023638] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.023676] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120020c val=0xc93d300a res=0
+[R +0.023708] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.023745] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100210 val=0x296b96fc res=0
+[R +0.023777] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.023814] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200210 val=0x296b96fc res=0
+[R +0.023847] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.023873] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100214 val=0xae2a731d res=0
+[R +0.023905] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.023933] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200214 val=0xae2a731d res=0
+[R +0.023965] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.024001] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100218 val=0xd8be283d res=0
+[R +0.024033] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.024083] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200218 val=0xd8be283d res=0
+[R +0.024114] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.024153] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110021c val=0xf6e96f1a res=0
+[R +0.024185] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.024220] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120021c val=0xf6e96f1a res=0
+[R +0.024272] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.024310] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100220 val=0x8af8ce60 res=0
+[R +0.024342] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.024390] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200220 val=0x8af8ce60 res=0
+[R +0.024422] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.024494] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100224 val=0x8c4bd1e8 res=0
+[R +0.024526] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.024564] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200224 val=0x8c4bd1e8 res=0
+[R +0.024606] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.024655] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100228 val=0x507ab640 res=0
+[R +0.024687] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.024716] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200228 val=0x507ab640 res=0
+[R +0.024748] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.024775] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110022c val=0x51a63519 res=0
+[R +0.024807] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.024833] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120022c val=0x51a63519 res=0
+[R +0.024864] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.024901] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100230 val=0xc902060a res=0
+[R +0.024933] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.024959] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200230 val=0xc902060a res=0
+[R +0.024991] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.025027] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100234 val=0xb94becfb res=0
+[R +0.025059] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.025096] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200234 val=0xb94becfb res=0
+[R +0.025128] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.025155] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100238 val=0x64735198 res=0
+[R +0.025187] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.025239] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200238 val=0x64735198 res=0
+[R +0.025293] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.025322] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110023c val=0x10106650 res=0
+[R +0.025357] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.025393] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120023c val=0x10106650 res=0
+[R +0.025428] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.025459] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100240 val=0x99f851e9 res=0
+[R +0.025496] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.025526] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200240 val=0x99f851e9 res=0
+[R +0.025561] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.025592] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100244 val=0x401c74f8 res=0
+[R +0.025627] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.025657] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200244 val=0x401c74f8 res=0
+[R +0.025693] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.025724] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100248 val=0xc79ec837 res=0
+[R +0.025760] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.025791] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200248 val=0xc79ec837 res=0
+[R +0.025826] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.025856] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110024c val=0xde8ae4fa res=0
+[R +0.025892] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.025960] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120024c val=0xde8ae4fa res=0
+[R +0.025993] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.026040] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100250 val=0x5ba978b0 res=0
+[R +0.026072] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.026110] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200250 val=0x5ba978b0 res=0
+[R +0.026143] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.026180] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100254 val=0x358a2e42 res=0
+[R +0.026213] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.026269] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200254 val=0x358a2e42 res=0
+[R +0.026302] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.026340] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100258 val=0x5c3f324e res=0
+[R +0.026372] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.026421] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200258 val=0x5c3f324e res=0
+[R +0.026454] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.026500] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110025c val=0x1647d114 res=0
+[R +0.026533] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.026570] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120025c val=0x1647d114 res=0
+[R +0.026602] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.026648] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100260 val=0x1772c0fb res=0
+[R +0.026681] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.026728] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200260 val=0x1772c0fb res=0
+[R +0.026761] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.026797] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100264 val=0x56a493a6 res=0
+[R +0.026830] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.026877] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200264 val=0x56a493a6 res=0
+[R +0.026908] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.026956] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100268 val=0xf7633af0 res=0
+[R +0.026988] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.027037] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200268 val=0xf7633af0 res=0
+[R +0.027070] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.027107] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110026c val=0x2f530a4e res=0
+[R +0.027139] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.027176] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120026c val=0x2f530a4e res=0
+[R +0.027208] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.027245] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100270 val=0x94d8ca51 res=0
+[R +0.027287] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.027324] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200270 val=0x94d8ca51 res=0
+[R +0.027356] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.027394] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100274 val=0x3e4debe4 res=0
+[R +0.027425] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.027465] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200274 val=0x3e4debe4 res=0
+[R +0.027497] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.027535] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100278 val=0x9c8b1955 res=0
+[R +0.027567] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.027615] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200278 val=0x9c8b1955 res=0
+[R +0.027647] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.027694] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110027c val=0x1798ce94 res=0
+[R +0.027726] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.027764] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120027c val=0x1798ce94 res=0
+[R +0.027796] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.027833] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100280 val=0xce05383e res=0
+[R +0.027865] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.027902] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200280 val=0xce05383e res=0
+[R +0.027934] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.027973] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100284 val=0x4412663e res=0
+[R +0.028005] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028042] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200284 val=0x4412663e res=0
+[R +0.028075] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028112] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100288 val=0xba12de8d res=0
+[R +0.028144] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028181] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200288 val=0xba12de8d res=0
+[R +0.028213] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028262] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110028c val=0x02a20513 res=0
+[R +0.028295] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028333] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120028c val=0x02a20513 res=0
+[R +0.028365] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028402] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100290 val=0x5bcac04a res=0
+[R +0.028434] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028471] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200290 val=0x5bcac04a res=0
+[R +0.028504] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028532] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100294 val=0xdbdc787e res=0
+[R +0.028564] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028602] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200294 val=0xdbdc787e res=0
+[R +0.028634] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028671] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100298 val=0xc7801927 res=0
+[R +0.028703] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028730] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200298 val=0xc7801927 res=0
+[R +0.028763] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028800] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110029c val=0x821353cb res=0
+[R +0.028832] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028869] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120029c val=0x821353cb res=0
+[R +0.028901] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028938] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002a0 val=0x2d2caaf3 res=0
+[R +0.028970] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.028998] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002a0 val=0x2d2caaf3 res=0
+[R +0.029030] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.029068] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002a4 val=0x24fc26c6 res=0
+[R +0.029100] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.029148] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002a4 val=0x24fc26c6 res=0
+[R +0.029180] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.029227] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002a8 val=0x4e51ddd2 res=0
+[R +0.029267] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.029289] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002a8 val=0x4e51ddd2 res=0
+vsoc_dma_read bus_addr=0x411002ac val=0xd583b51b res=0
+[R +0.029348] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.029371] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002ac val=0xd583b51b res=0
+[R +0.029406] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.029437] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002b0 val=0x204b9aeb res=0
+[R +0.029473] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.029502] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002b0 val=0x204b9aeb res=0
+[R +0.029525] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.029546] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002b4 val=0x8b2434e4 res=0
+[R +0.029581] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.029611] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002b4 val=0x8b2434e4 res=0
+[R +0.029645] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.029675] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002b8 val=0xc708b8e9 res=0
+[R +0.029711] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.029741] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002b8 val=0xc708b8e9 res=0
+[R +0.029775] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.029806] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002bc val=0x9fe7d250 res=0
+[R +0.029841] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.029870] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002bc val=0x9fe7d250 res=0
+[R +0.029933] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.029971] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002c0 val=0x8de8accd res=0
+[R +0.030003] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030029] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002c0 val=0x8de8accd res=0
+[R +0.030061] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030109] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002c4 val=0xfcbff1d7 res=0
+[R +0.030141] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030168] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002c4 val=0xfcbff1d7 res=0
+[R +0.030200] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030238] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002c8 val=0x4c2d34b0 res=0
+[R +0.030281] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030318] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002c8 val=0x4c2d34b0 res=0
+[R +0.030350] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030377] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002cc val=0x0c28896e res=0
+[R +0.030408] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030445] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002cc val=0x0c28896e res=0
+[R +0.030477] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030513] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002d0 val=0x3faadcb6 res=0
+[R +0.030546] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030573] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002d0 val=0x3faadcb6 res=0
+[R +0.030605] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030642] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002d4 val=0xae10c740 res=0
+[R +0.030673] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030701] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002d4 val=0xae10c740 res=0
+[R +0.030734] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030770] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002d8 val=0x6ece72f6 res=0
+[R +0.030801] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030828] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002d8 val=0x6ece72f6 res=0
+[R +0.030859] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030896] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002dc val=0x708a408c res=0
+[R +0.030928] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.030965] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002dc val=0x708a408c res=0
+[R +0.030996] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031025] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002e0 val=0x027489d9 res=0
+[R +0.031057] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031094] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002e0 val=0x027489d9 res=0
+[R +0.031126] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031152] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002e4 val=0x2b56d665 res=0
+[R +0.031184] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031211] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002e4 val=0x2b56d665 res=0
+[R +0.031243] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031287] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002e8 val=0xcb067c42 res=0
+[R +0.031319] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031345] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002e8 val=0xcb067c42 res=0
+[R +0.031377] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031402] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002ec val=0xf96aeea5 res=0
+[R +0.031434] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031471] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002ec val=0xf96aeea5 res=0
+[R +0.031503] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031540] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002f0 val=0xb10f0492 res=0
+[R +0.031572] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031609] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002f0 val=0xb10f0492 res=0
+[R +0.031641] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031668] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002f4 val=0x9723945a res=0
+[R +0.031700] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031736] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002f4 val=0x9723945a res=0
+[R +0.031768] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031814] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002f8 val=0xfb422320 res=0
+[R +0.031846] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031884] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002f8 val=0xfb422320 res=0
+[R +0.031916] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.031952] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411002fc val=0x906546d4 res=0
+[R +0.031984] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032010] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412002fc val=0x906546d4 res=0
+[R +0.032042] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032079] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100300 val=0x169c2c66 res=0
+[R +0.032111] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032149] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200300 val=0x169c2c66 res=0
+[R +0.032181] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032217] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100304 val=0x2d017c3b res=0
+[R +0.032259] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032288] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200304 val=0x2d017c3b res=0
+[R +0.032320] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032347] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100308 val=0xe4805187 res=0
+[R +0.032379] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032427] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200308 val=0xe4805187 res=0
+[R +0.032459] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032486] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110030c val=0xee70eba6 res=0
+[R +0.032518] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032557] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120030c val=0xee70eba6 res=0
+[R +0.032589] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032626] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100310 val=0x39bba3af res=0
+[R +0.032658] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032684] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200310 val=0x39bba3af res=0
+[R +0.032717] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032743] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100314 val=0xaf7e503d res=0
+[R +0.032775] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032812] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200314 val=0xaf7e503d res=0
+[R +0.032844] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032871] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100318 val=0xb639f47a res=0
+[R +0.032903] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032940] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200318 val=0xb639f47a res=0
+[R +0.032971] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.032999] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110031c val=0x9c8f5669 res=0
+[R +0.033031] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.033067] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120031c val=0x9c8f5669 res=0
+[R +0.033099] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.033126] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100320 val=0xa7eabae8 res=0
+[R +0.033158] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.033194] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200320 val=0xa7eabae8 res=0
+[R +0.033226] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.033272] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100324 val=0x38a5f846 res=0
+[R +0.033307] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.033337] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200324 val=0x38a5f846 res=0
+[R +0.033371] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.033401] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100328 val=0xc312eb0c res=0
+[R +0.033438] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.033467] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200328 val=0xc312eb0c res=0
+[R +0.033502] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.033531] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110032c val=0x5ee0a582 res=0
+[R +0.033570] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.033589] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120032c val=0x5ee0a582 res=0
+vsoc_dma_read bus_addr=0x41100330 val=0xcac48228 res=0
+[R +0.033652] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.033673] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200330 val=0xcac48228 res=0
+[R +0.033708] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.033738] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100334 val=0x4c4f34e2 res=0
+[R +0.033774] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.033802] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200334 val=0x4c4f34e2 res=0
+[R +0.033838] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.033866] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100338 val=0x8dd94cb1 res=0
+[R +0.033923] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.033961] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200338 val=0x8dd94cb1 res=0
+[R +0.033993] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034030] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110033c val=0xb3b32a5f res=0
+[R +0.034062] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034090] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120033c val=0xb3b32a5f res=0
+[R +0.034122] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034161] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100340 val=0x159876bc res=0
+[R +0.034193] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034231] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200340 val=0x159876bc res=0
+[R +0.034278] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034325] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100344 val=0x9be51fdb res=0
+[R +0.034357] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034384] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200344 val=0x9be51fdb res=0
+[R +0.034416] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034454] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100348 val=0x609283f5 res=0
+[R +0.034485] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034522] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200348 val=0x609283f5 res=0
+[R +0.034555] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034581] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110034c val=0x6d40272d res=0
+[R +0.034613] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034660] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120034c val=0x6d40272d res=0
+[R +0.034692] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034720] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100350 val=0xb891f137 res=0
+[R +0.034752] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034789] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200350 val=0xb891f137 res=0
+[R +0.034821] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034857] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100354 val=0x7e0dc8c1 res=0
+[R +0.034888] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034925] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200354 val=0x7e0dc8c1 res=0
+[R +0.034958] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.034984] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100358 val=0xa3b764ae res=0
+[R +0.035016] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035053] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200358 val=0xa3b764ae res=0
+[R +0.035085] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035122] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110035c val=0xd8836259 res=0
+[R +0.035153] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035190] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120035c val=0xd8836259 res=0
+[R +0.035222] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035270] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100360 val=0xfeba8b2a res=0
+[R +0.035302] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035329] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200360 val=0xfeba8b2a res=0
+[R +0.035361] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035388] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100364 val=0x17fb860a res=0
+[R +0.035419] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035457] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200364 val=0x17fb860a res=0
+[R +0.035489] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035526] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100368 val=0x19a041ce res=0
+[R +0.035558] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035595] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200368 val=0x19a041ce res=0
+[R +0.035628] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035656] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110036c val=0x15e9bc44 res=0
+[R +0.035689] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035718] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120036c val=0x15e9bc44 res=0
+[R +0.035750] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035778] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100370 val=0xf823f9f5 res=0
+[R +0.035810] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035847] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200370 val=0xf823f9f5 res=0
+[R +0.035880] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035907] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100374 val=0xf7d79dc6 res=0
+[R +0.035938] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.035976] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200374 val=0xf7d79dc6 res=0
+[R +0.036007] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036034] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100378 val=0x14b3afa8 res=0
+[R +0.036065] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036092] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200378 val=0x14b3afa8 res=0
+[R +0.036124] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036151] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110037c val=0x3decd971 res=0
+[R +0.036183] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036219] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120037c val=0x3decd971 res=0
+[R +0.036270] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036306] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100380 val=0xf061d9f8 res=0
+[R +0.036338] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036364] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200380 val=0xf061d9f8 res=0
+[R +0.036395] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036422] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100384 val=0x656ee7cd res=0
+[R +0.036454] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036480] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200384 val=0x656ee7cd res=0
+[R +0.036512] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036549] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100388 val=0x7053e82a res=0
+[R +0.036581] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036618] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200388 val=0x7053e82a res=0
+[R +0.036650] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036698] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110038c val=0x7ce89f20 res=0
+[R +0.036730] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036769] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120038c val=0x7ce89f20 res=0
+[R +0.036801] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036827] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100390 val=0x6e1e36f5 res=0
+[R +0.036859] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036885] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200390 val=0x6e1e36f5 res=0
+[R +0.036917] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.036953] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100394 val=0xe8688899 res=0
+[R +0.036986] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037012] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200394 val=0xe8688899 res=0
+[R +0.037043] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037090] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x41100398 val=0x474ba91e res=0
+[R +0.037122] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037148] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41200398 val=0x474ba91e res=0
+[R +0.037168] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037197] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x4110039c val=0x8fbf603f res=0
+[R +0.037229] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037273] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x4120039c val=0x8fbf603f res=0
+[R +0.037309] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037338] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003a0 val=0x8730f501 res=0
+[R +0.037375] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037394] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003a0 val=0x8730f501 res=0
+[R +0.037432] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037463] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003a4 val=0x07059470 res=0
+[R +0.037499] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037528] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003a4 val=0x07059470 res=0
+[R +0.037563] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037592] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003a8 val=0x3e9bf9a0 res=0
+[R +0.037626] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037656] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003a8 val=0x3e9bf9a0 res=0
+[R +0.037692] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037721] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003ac val=0x2c3442d5 res=0
+[R +0.037757] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037786] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003ac val=0x2c3442d5 res=0
+[R +0.037822] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037851] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003b0 val=0x338a2548 res=0
+[R +0.037887] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.037958] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003b0 val=0x338a2548 res=0
+[R +0.037991] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038018] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003b4 val=0xc1954f45 res=0
+[R +0.038050] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038087] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003b4 val=0xc1954f45 res=0
+[R +0.038119] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038156] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003b8 val=0x72aed540 res=0
+[R +0.038187] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038214] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003b8 val=0x72aed540 res=0
+[R +0.038246] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038294] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003bc val=0xdacfdcca res=0
+[R +0.038327] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038353] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003bc val=0xdacfdcca res=0
+[R +0.038386] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038412] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003c0 val=0x5b8b2bf9 res=0
+[R +0.038444] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038481] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003c0 val=0x5b8b2bf9 res=0
+[R +0.038512] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038559] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003c4 val=0x1fdb6b7d res=0
+[R +0.038591] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038627] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003c4 val=0x1fdb6b7d res=0
+[R +0.038660] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038696] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003c8 val=0xe19235c4 res=0
+[R +0.038728] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038755] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003c8 val=0xe19235c4 res=0
+[R +0.038787] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038814] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003cc val=0xcf483462 res=0
+[R +0.038846] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038874] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003cc val=0xcf483462 res=0
+[R +0.038906] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.038934] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003d0 val=0x06cee71b res=0
+[R +0.038967] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.039003] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003d0 val=0x06cee71b res=0
+[R +0.039034] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.039061] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003d4 val=0x03bf911e res=0
+[R +0.039093] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.039120] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003d4 val=0x03bf911e res=0
+[R +0.039153] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.039189] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003d8 val=0xacf74b8b res=0
+[R +0.039222] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.039267] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003d8 val=0xacf74b8b res=0
+[R +0.039300] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.039336] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003dc val=0xa6f9b9c2 res=0
+[R +0.039368] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.039405] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003dc val=0xa6f9b9c2 res=0
+[R +0.039437] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.039463] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003e0 val=0x5f801322 res=0
+[R +0.039496] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.039522] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003e0 val=0x5f801322 res=0
+[R +0.039554] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.039710] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003e4 val=0x6f4fce92 res=0
+[R +0.039753] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.039780] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003e4 val=0x6f4fce92 res=0
+[R +0.039812] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.039840] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003e8 val=0xc25bad80 res=0
+[R +0.039872] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.039901] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003e8 val=0xc25bad80 res=0
+[R +0.039926] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.039954] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003ec val=0x1f005287 res=0
+[R +0.039987] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.040023] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003ec val=0x1f005287 res=0
+[R +0.040056] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.040094] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003f0 val=0x5973b771 res=0
+[R +0.040127] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.040153] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003f0 val=0x5973b771 res=0
+[R +0.040186] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.040214] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003f4 val=0x56668a4e res=0
+[R +0.040247] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.040296] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003f4 val=0x56668a4e res=0
+[R +0.040329] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.040356] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003f8 val=0x92aebbc8 res=0
+[R +0.040389] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.040416] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003f8 val=0x92aebbc8 res=0
+[R +0.040448] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.040486] OK 0x0000000000000000
+vsoc_dma_read bus_addr=0x411003fc val=0xeaa51c7e res=0
+[R +0.040519] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.040556] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x412003fc val=0xeaa51c7e res=0
+[R +0.040588] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.040616] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41000018 val=0x630eed9e res=0
+[R +0.040649] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000000
+[S +0.040676] OK 0x0000000000000000
+vsoc_dma_write bus_addr=0x41000014 val=0x00000006 res=0
+[R +0.040708] readl 0x10000028
+vsoc_mmio_read off=0x028 val=0x00000001
+[S +0.040737] OK 0x0000000000000001
+vsoc_msi vector=0 msi_enabled=0 rtl_cycle=1473
+vsoc_intx level=1
+[R +0.040781] read 0x41200000 1024
+[S +0.040798] OK 0x2291d8cdc310411e7ec27378a661c935187c07e4d5636e9bc3c400b27244b8cd3a97f11ae651070506a68a02f0e161af37f86cb9078738c370f07e8d3b583bad38c275f34aed056ad6ea8eeca4192fa1feb9dc4b1ebe55e5b8f9b680eff76c81d4e9ab304d4896f9e17fd8f0816496da087a3ebecc676aaa2c5d8ce1b3c6acbc5f1670a9821bc72985d7645e7dbb07780b4eb4d9fb9d979464a52b2b803afb03c5338aebdc8c3b678358f3d8935a75e844a88c9bf5ba0162c8dbd2f4e2f0bd83cf2184c78f346df30e7bde5d918d33f081697cd05b6a5800898a9fc99c54759907cd3aa22d8c952edc17cc8dccd9d1ee4108d7f1ac1215de047303c1c1473f441ccc9f2f584a112a284187f32ba845a5b64b74b3527f791d064f62576bcb30421b40e6ba82fa35f79b6ed1f9053904652509b8f52972b481ad6d8bd538faf9a1ccb184733986a60765ac93cd52a8a16d0fbc4c20f736e00c4e12db134feaf04cbe286a904021028fe0d90997d137f6e691752bd3dedef9c7b49f8209603358193492ace56e97317e1af0aa634b817f04539cdf66e648042833db53cffc90c822566d3644ac18d661ee8c58eae1d6af887cc4fc883c10b90a15222b2ae9893644c2559981d7415e56571d4a3cdef19ac7f4b7e37d22948dc51a520a681261ddfdc925d420571d9d96c8ed6013928c399014f3445de44b9088ec1d75e5461bc90bd34b039dab0317691dd3e2ca0a303dc9fc966b291d732aae3d28bed81a6fe9f660cef88ae8d14b8c40b67a501935a6510a0602c9fbec4bb99851736450661010e951f899f8741c4037c89ec7fae48adeb078a95b422e8a354e323f5c14d14716fbc07217a693a456f03a63f74e0a532f51cad894e4eb4d3e55198b9c94ce98173e3805ce3e6612448dde12ba1305a2024ac0ca5b7e78dcdb271980c7cb531382f3aa2c2dc626fc24d2dd514e1bb583d5eb9a4b20e434248be9b808c750d2e79fcdace88dd7f1bffcb0342d4c6e89280cb6dcaa3f40c710aef672ce6e8c408a70d989740265d6562b427c06cba5ee6af992040fb15a942397202342fbd4466590662c9c163b7c012d875180e4a6eb70eeafa3bb393d507eaf7af439b669568f9ce8baeaa746f8a5380ceb12c382a5e05e2882c4cae2344f4cb14cd98d5f2ab3b3bc769815db1fe59bf58392602d27406d37f191b8c1c80d7eae64b7a3596283d82a8bbafe0a86fb17ce41a01944bce915f5f923f8c69dd7f7a8afb31471d9ec3df8d961f0cde76e652ae85370209fe87cf5361e6e998868e81ea94b473f60bf8f01f5308770940507a0f99b3ed542342c48258a33454f95c140d5ae72cadccfdaf92b8b5b7d6bdb1fc43592e1623448cf1be7ce061e91bf038b4bf7acc2b9f9a62213805f92ce4f6f80ad5bc28752001f71b773594e8a6656c8bbae927e1ca5ea
+[R +0.040847] read 0x41000018 4
+[S +0.040850] OK 0x9eed0e63
+[R +0.040889] read 0x41000014 4
+[S +0.040892] OK 0x06000000
+[R +0.040962] readl 0x1000002c
+vsoc_mmio_read off=0x02c val=0x630eed9e
+[S +0.041002] OK 0x00000000630eed9e
+[I +0.042189] CLOSED
+
+--- bridge ---
+vsoc_bridge: listening on /tmp/vsoc-qt-e9r7gbov/vsoc.sock
+vsoc_bridge: QEMU connected (mmio+event channels)
+vsoc_bridge: stats cycles=1476 mmio_rd=428 mmio_wr=9 dma_rd=262 dma_wr=258 dma_err=0 msi=1 resets=1

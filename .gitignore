@@ -38,3 +38,4 @@ logs/env_report.txt
 # symlinks/clones of upstream sources (see scripts/fetch_sources.sh)
 boot/src
 qemu/src
+tests/**/__pycache__/

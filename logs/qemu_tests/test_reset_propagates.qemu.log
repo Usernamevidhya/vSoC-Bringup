@@ -1,0 +1,57 @@
+[I 0.000000] OPENED
+qemu-system-aarch64: -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-qt-qjuq6dvf/vsoc.sock: info: vsoc-pci: connected to RTL simulator at /tmp/vsoc-qt-qjuq6dvf/vsoc.sock
+vsoc_reset PCI reset forwarded to RTL
+[R +0.013297] writel 0x4010008018 0x10100
+[S +0.013315] OK
+[R +0.013412] writel 0x4010008020 0x10001000
+[S +0.013569] OK
+[R +0.013666] writel 0x4010008004 0x6
+[S +0.013899] OK
+[R +0.013936] writel 0x4010100010 0x10000000
+[S +0.013940] OK
+[R +0.013990] writel 0x4010100004 0x6
+[S +0.014133] OK
+[R +0.014174] writel 0x10000004 0x1
+vsoc_mmio_write off=0x004 val=0x00000001
+[S +0.014226] OK
+[R +0.014253] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00000101
+[S +0.014283] OK 0x0000000000000101
+[R +0.014329] writel 0x10000004 0x3
+vsoc_mmio_write off=0x004 val=0x00000003
+[S +0.014378] OK
+[R +0.014417] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00000301
+[S +0.014452] OK 0x0000000000000301
+[R +0.014491] writel 0x10000034 0x5555aaaa
+vsoc_mmio_write off=0x034 val=0x5555aaaa
+[S +0.014526] OK
+[R +0.014564] readl 0x10000034
+vsoc_mmio_read off=0x034 val=0x5555aaaa
+[S +0.014599] OK 0x000000005555aaaa
+vsoc_reset PCI reset forwarded to RTL
+[R +0.015316] writel 0x4010008018 0x10100
+[S +0.015326] OK
+[R +0.015399] writel 0x4010008020 0x10001000
+[S +0.015505] OK
+[R +0.015554] writel 0x4010008004 0x6
+[S +0.015684] OK
+[R +0.015723] writel 0x4010100010 0x10000000
+[S +0.015727] OK
+[R +0.015791] writel 0x4010100004 0x6
+[S +0.015858] OK
+[R +0.015897] readl 0x10000034
+vsoc_mmio_read off=0x034 val=0x00000000
+[S +0.015943] OK 0x0000000000000000
+[R +0.015986] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00000000
+[S +0.016015] OK 0x0000000000000000
+[R +0.016058] readl 0x10000000
+vsoc_mmio_read off=0x000 val=0x56430100
+[S +0.016086] OK 0x0000000056430100
+[I +0.016628] CLOSED
+
+--- bridge ---
+vsoc_bridge: listening on /tmp/vsoc-qt-qjuq6dvf/vsoc.sock
+vsoc_bridge: QEMU connected (mmio+event channels)
+vsoc_bridge: stats cycles=48 mmio_rd=6 mmio_wr=3 dma_rd=0 dma_wr=0 dma_err=0 msi=0 resets=2
