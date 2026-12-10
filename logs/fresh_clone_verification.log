@@ -1,0 +1,32 @@
+# Fresh-clone verification: git clone into an empty directory, sources fetched from scratch
+# Machine: Ubuntu 24.04.5, 2 vCPU, 7.8 GB RAM
+++ date -u
+Thu Dec 10 08:33:01 UTC 2026
+++ git log --oneline -1
+dd1eb72 Deterministic co-simulation time model for clock sequencing (fault lab 1a)
+== 1. Platform
+== 2. Resources
+== 3. Packages
+== 4. Tool verification (functional, not just 'is it on PATH')
+RESULT: PASS
+TB RESULT: PASS (23 checks)
+== integrating vsoc-pci into src (v11.1.4)
+== configuring
+== building with -j2
+== kernel v6.18.67
+== BusyBox 1_36_1 + pciutils v3.15.0 (static aarch64)
+== U-Boot v2026.10
+== TF-A v2.16.0 (PLAT=qemu, BL33=U-Boot)
+== initramfs
+== driver (W=1, against 6.18.67)
+== vsoc_test (static aarch64)
+real	11m47.547s
+++ echo MAKE_ALL_RC=0
+MAKE_ALL_RC=0
+================= 91 passed, 1 deselected in 77.94s (0:01:17) ==================
+REPORT PASS: 91 passed, 0 failed, 0 errors, 0 skipped -> logs/test_report.md
+real	1m18.282s
+++ echo MAKE_TEST_RC=0
+MAKE_TEST_RC=0
+++ date -u
+Thu Dec 10 08:46:11 UTC 2026

@@ -35,9 +35,9 @@ Yosys 0.33, Python 3.13, pytest 9.1 (`logs/env_report_sandbox.txt`).
 | User-space application works | ✅ | all `vsoc_test` commands exercised by `driver.sh` (28/28 checks) |
 | Three fault scenarios reproducible | ✅ | `tests/faultlab` 9/9; scenario 1 split into 1a and 1b |
 | Root causes and corrections documented | ✅ | `docs/fault-lab/scenario_{1,2,3}.md`, quotes checked against `logs/faultlab/evidence` |
-| Automated regression suite runs | ✅ | `make test` → 91 passed (`logs/test_report.md`) |
+| Automated regression suite runs | ✅ | `make test` → 91 passed; `make test-slow` → 92 incl. mutation check (`logs/test_report.md`) |
 | README and architecture docs complete | ✅ | README, 6 docs, 3 fault-lab reports |
-| GitHub repository clean and reproducible | ✅ | verified from a fresh clone (§6) |
+| GitHub repository clean and reproducible | ✅ | fresh clone: `make all` + `make test` 91/91 (§6) |
 
 ## 3. Implemented features
 
@@ -107,9 +107,21 @@ make test       # -> logs/test_report.md
 make test-slow  # adds the mutation check
 ```
 
-The final verification was a fresh `git clone` of the repository into an
-empty directory, followed by `make all` and `make test`, with sources
-fetched from scratch. Result: see `logs/fresh_clone_verification.log`.
+Final verification: a fresh `git clone` into an empty directory, all
+upstream sources fetched from scratch, then `make setup`, `make all`,
+`make test` (`logs/fresh_clone_verification.log`):
+
+| Step | Result | Wall time (2 vCPU) |
+|---|---|---|
+| `make setup` | PASS | seconds |
+| `make all` (fetch + QEMU + boot chain + driver + RTL) | rc 0 | 11 min 47 s |
+| `make test` | **91 passed, 0 failed** | 1 min 18 s |
+
+The first two fresh-clone runs failed, and each failure was fixed at its
+cause: a BusyBox configure step killed by SIGPIPE (only on a clean
+checkout), a test harness that read a stale committed log and reported
+false passes, and a fault-lab scenario that reproduced only 3 times in 5
+because of the co-simulation time model (§5).
 
 ## 7. Known limitations and remaining work
 
