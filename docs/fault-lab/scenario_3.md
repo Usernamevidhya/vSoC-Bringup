@@ -9,7 +9,7 @@ Reproduce:
 ```bash
 scripts/run_qemu.sh --mode tfa --run faultlab \
     --append "vsoc.case=3 vsoc.fl=3 vsoc.work=300 vsoc.runs=20" \
-    --bridge-log logs/faultlab/s3_bug_bridge.log --vcd waveforms/s3_bug.vcd
+    --bridge-log logs/faultlab/s3_bug_bridge.log --vcd waveforms/curated/s3_bug.vcd.gz
 scripts/run_qemu.sh --mode tfa --run faultlab --append "vsoc.case=3 vsoc.fl=0 vsoc.work=300 vsoc.runs=20"
 python3 -m pytest tests/faultlab -k s3
 ```

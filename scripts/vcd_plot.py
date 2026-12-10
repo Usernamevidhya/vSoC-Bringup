@@ -15,6 +15,7 @@ name may also be given as scope.name. Time is converted to clock cycles
 (the testbenches dump at 10 time units per cycle).
 """
 import argparse
+import gzip
 import os
 import sys
 
@@ -30,7 +31,8 @@ def parse_vcd(path, wanted):
     ids, widths, scope = {}, {}, []
     changes = {}
     t = 0
-    with open(path) as f:
+    opener = gzip.open if path.endswith(".gz") else open
+    with opener(path, "rt") as f:
         in_defs = True
         for line in f:
             tok = line.split()

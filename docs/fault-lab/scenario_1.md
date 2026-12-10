@@ -14,7 +14,7 @@ Reproduce:
 
 ```bash
 scripts/run_qemu.sh --mode tfa --run faultlab --append "vsoc.case=1a vsoc.fl=1" \
-    --bridge-log logs/faultlab/s1a_bug_bridge.log --vcd waveforms/s1a_bug.vcd
+    --bridge-log logs/faultlab/s1a_bug_bridge.log --vcd waveforms/curated/s1a_bug.vcd.gz
 scripts/run_qemu.sh --mode tfa --run faultlab --append "vsoc.case=1a vsoc.fl=0"   # fixed
 scripts/run_qemu.sh --mode tfa --run faultlab --append "vsoc.case=1b vsoc.fl=4"   # 1b faulty
 scripts/run_qemu.sh --mode tfa --run faultlab --append "vsoc.case=1b vsoc.fl=0"   # 1b fixed
