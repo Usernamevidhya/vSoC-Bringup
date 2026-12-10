@@ -88,12 +88,13 @@ latency numbers describe the emulated system.
 
 **Clock sequencing (scenario 1a).** *Situation:* the driver probe
 "succeeded" but the engine registers read all-ones. *Task:* find out why.
-*Action:* compared the RTL transaction logs: the reset request came 257
-cycles after the clock enable, but the PLL locks after 4096, so the reset
-was ignored and the engine never left reset. *Result:* the driver now
-polls PLL_LOCK and RST_DONE and reads back its ring configuration. Along
-the way I found that my simulator's free-running clock had been hiding the
-bug, and fixed the time model.
+*Action:* compared the RTL transaction logs: the reset request came one
+register access after the clock enable, before the PLL had locked, so the
+reset was ignored and the engine never left reset. *Result:* the driver
+now polls PLL_LOCK and RST_DONE and reads back its ring configuration.
+Along the way I found that my co-simulation's time model made the bug
+appear never, then only in 3 of 5 runs. I changed the PLL to advance with
+bus activity, and it reproduced in 6 of 6.
 
 **Lost interrupt (scenario 3).** *Situation:* occasional 2-second stalls
 at the end of DMA bursts. *Action:* RTL log and waveform showed a

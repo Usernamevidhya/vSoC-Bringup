@@ -35,7 +35,8 @@ python3 -m pytest tests/faultlab -k s1                                          
 Fresh boot through TF-A → U-Boot → Linux. The QEMU PCI reset has
 propagated to the RTL (`RESET` at cycle 5 in the bridge log):
 `CLK_RST = 0x00000000`, engine domain in reset, `RST_DONE = 0`.
-Co-simulation PLL settle time: 4096 cycles (`-GPLL_LOCK_CYCLES=4096`).
+Co-simulation PLL settle time: 64 cycles (`-GPLL_LOCK_CYCLES=64`), advancing
+with bus activity (see §7 for why).
 
 ### 2. Fault injection method
 `insmod vsoc_pcie.ko fault_lab=1` selects this code in `vsoc_hw_bringup()`
@@ -61,44 +62,47 @@ Probe "succeeds" — nothing checks that the device came up:
 
 ```
 FL insmod_rc=0
-  0x04 CLK_RST       0x00010101  CLK_EN=1 PLL_LOCK=1 RST_DONE=0 GATED_ACCESS=1
+  0x04 CLK_RST       0x00010001  CLK_EN=1 PLL_LOCK=0 RST_DONE=0 GATED_ACCESS=1
   0x0c STATUS        0xffffffff  <all-ones: engine not clocked>
 ERROR: engine registers read all-ones (clock gated / not ready)
 FL registers_rc=1
-vsoc_pcie 0000:01:00.0: recovery (request timeout): 1 descriptor(s) outstanding,
-    HEAD=4294967295 STATUS=0xffffffff IRQ_STATUS=0x0
+vsoc_pcie 0000:01:00.0: recovery (request timeout): 1 descriptor(s) outstanding, HEAD=4294967295 STATUS=0xffffffff IRQ_STATUS=0x0
 vsoc_pcie 0000:01:00.0: engine not idle after stop (STATUS=0xffffffff); device disabled
 vsoc_pcie 0000:01:00.0: leaking 2 x 64 bytes of DMA buffers owned by an unresponsive device
 ioctl XFER: Input/output error
 ```
 
-The clock *did* lock eventually (`PLL_LOCK=1`) but the engine was never
-reset (`RST_DONE=0`), so every engine-domain register access is
-rejected and the sticky `GATED_ACCESS` flag is set.
+The engine was never reset (`RST_DONE=0`), so every engine-domain
+register access is rejected and the sticky `GATED_ACCESS` flag is set.
+Whether `PLL_LOCK` happens to read 1 at the moment of the dump depends on
+how many accesses occurred since the last clock enable; `RST_DONE=0` does
+not: the faulty driver always requests the reset before the lock.
 
 ### 5. Relevant logs
 RTL-side transaction log (`logs/faultlab/evidence/s1a_bug_bridge.log`, cycle-stamped):
 
 ```
 [        11] MMIO W CLK_RST      (0x004) <- 0x00000001     CLK_EN
-[       268] MMIO W CLK_RST      (0x004) <- 0x00000003     SOFT_RST, 257 cycles later
-[      4108] MMIO W CTRL         (0x008) <- 0x00000000     ring programming ...
-[      4111] MMIO W RING_LEN     (0x020) <- 0x00000040
-[      4114] MMIO W CTRL         (0x008) <- 0xffff0003     RUN | WDOG_EN
-[      4117] MMIO R CTRL         (0x008) -> 0xffffffff     ... all dropped
+[        12] MMIO W CLK_RST      (0x004) <- 0x00000003     SOFT_RST, one access later
+[        13] MMIO W CTRL         (0x008) <- 0x00000000     ring programming ...
+[        16] MMIO W RING_LEN     (0x020) <- 0x00000040
+[        19] MMIO W CTRL         (0x008) <- 0xffff0003     RUN | WDOG_EN
+[        22] MMIO R CTRL         (0x008) -> 0xffffffff     ... all rejected
+[        28] MMIO R RING_LEN     (0x020) -> 0xffffffff
 ```
 
-Fixed driver (`evidence/s1a_fix_bridge.log`): `CLK_EN` @11, `CLK_RST` polled
-(`0x001` @269, @1550, …) until `0x101` (PLL_LOCK) @4109, then `SOFT_RST`,
-`0x301` (RST_DONE) @4119, then ring programming.
+Fixed driver (`evidence/s1a_fix_bridge.log`): `CLK_EN` @11, `CLK_RST`
+polled (`0x001` @13, …) until `0x101` (PLL_LOCK) @77, then `SOFT_RST`,
+`0x301` (RST_DONE) @87, then ring programming.
 
 ### 6. Waveform observations
 ![1a faulty](../img/s1a_bug.png)
 
-`clk_en_r` rises at cycle 11; the `SOFT_RST` write at 268 arrives while
-`pll_lock` is still 0. The RTL accepts a soft reset only while the engine
-clock runs (`eng_ce`), so `rst_done` never rises and `eng_ok` stays 0.
-When the ring writes arrive (~4108), `gated_access` latches.
+`clk_en_r` rises at cycle 11; the `SOFT_RST` write at cycle 12 arrives
+while `pll_lock` is still 0. The RTL accepts a soft reset only while the
+engine clock runs (`eng_ce`), so `rst_done` never rises and `eng_ok` stays
+0. The ring writes that follow (13–19) are rejected and `gated_access`
+latches.
 
 ![1a fixed](../img/s1a_fix.png)
 
@@ -109,13 +113,24 @@ A synchronous reset only takes effect on clock edges, so a reset issued
 before the clock runs is lost. The driver also had no way to notice:
 it never read anything back.
 
-Why the bug was first invisible in co-simulation: the bridge free-runs
-the RTL clock whenever the design is busy, about a hundred times faster
-than a guest MMIO round trip through QEMU. With the original 16-cycle
-lock, the PLL always locked before the driver's next write. The
-simulation's *time model* hid the bug. Making the PLL settle time
-realistic (4096 cycles, about 41 µs at a nominal 100 MHz) restored the
-window that real silicon has.
+**Why this bug was hard to reproduce in co-simulation** (the most
+instructive part of the scenario):
+
+| Time model | Result |
+|---|---|
+| bridge free-runs the RTL clock; PLL lock 16 cycles | bug never visible: the PLL locked long before the driver's next write |
+| free-running; PLL lock 4096 cycles | bug visible in 3 of 5 runs: in the other two the simulator raced through 4096 cycles before the next write arrived (`SOFT_RST` landed at cycle 4108, after the lock). Measured during development; those logs were not kept |
+| PLL advances with bus activity; 64 cycles | bug visible in 6 of 6 runs, `SOFT_RST` always at cycle 12 (`evidence/s1a_repeatability_64cycles.txt`) |
+
+The guest and the RTL share no time base. A simulator that runs freely
+while the guest is between two register writes advances by an amount
+that depends on host load. Timing bugs then appear and disappear at
+random. The final model makes the always-on sequencers advance with bus
+activity (the PLL counter is excluded from the RTL's simulation-only
+`busy` hint), so "touched the block N accesses too early" is
+deterministic. The cost: a driver that waits with a plain sleep and no
+register polling would never see the PLL lock here, while real hardware
+would lock during the sleep. The driver polls, as drivers should.
 
 ### 8. Software correction
 `vsoc_hw_bringup()` and `vsoc_runtime_resume()`:
@@ -150,7 +165,8 @@ clock runs. That trades a simpler driver for hiding a software mistake.
 `tests/faultlab/test_faultlab.py`:
 
 * `test_s1a_reset_before_pll_lock_fails` — faulty driver must show
-  `CLK_RST=0x00010101`, all-ones registers, `-EIO`, and the buffer leak.
+  `RST_DONE=0` and `GATED_ACCESS=1` in `CLK_RST`, all-ones registers,
+  `-EIO`, and the buffer leak.
 * `test_s1a_correct_sequencing_works` — correct driver: `CLK_RST=0x301`,
   registers valid, DMA verified.
 
@@ -182,34 +198,34 @@ FL gated_accesses=1
 ### 5. Relevant logs — kernel trace
 Faulty (`logs/faultlab/evidence/s1b_bug.log`):
 ```
-vsoc_test-60   0.782641: vsoc_rpm: resume(clock on) clk_rst=0x00000301
-vsoc_test-60   0.784041: vsoc_submit: slot=0 seq=1 len=64 doorbell_tail=1
-irq/16-vsoc    0.786651: vsoc_complete: slot=0 seq=1 hw_err=0 crc=0xba04b4c4
-kworker/0:0-8  0.850481: vsoc_rpm: suspend(clock gated) clk_rst=0x00000200
+vsoc_test-59   0.773334: vsoc_rpm: resume(clock on) clk_rst=0x00000301
+vsoc_test-59   0.775019: vsoc_submit: slot=0 seq=1 len=64 doorbell_tail=1
+irq/16-vsoc    0.777519: vsoc_complete: slot=0 seq=1 hw_err=0 crc=0xf3039afa latency_ns=1678560
+kworker/0:0-8  0.842530: vsoc_rpm: suspend(clock gated) clk_rst=0x00000200
                          <- register dump happens here, no resume
 ```
 Fixed (`evidence/s1b_fix.log`): the dump is preceded by
-`vsoc_test-63 0.952577: vsoc_rpm: resume(clock on) clk_rst=0x00000301`.
+`vsoc_test-64 1.102849: vsoc_rpm: resume(clock on) clk_rst=0x00000301`.
 
 ### 6. Waveform observations
 The RTL-side logs show the difference cycle by cycle. In both runs
-autosuspend gates the clock at cycle 8314 (`CLK_RST <- 0`).
+autosuspend gates the clock at cycle 250 (`CLK_RST <- 0`).
 
 Faulty (`evidence/s1b_bug_bridge.log`): the dump starts immediately.
 ```
-[      8314] MMIO W CLK_RST      (0x004) <- 0x00000000     autosuspend: clock gated
-[      8317] MMIO R ID_VER       (0x000) -> 0x56430100     always-on: fine
-[      8318] MMIO R CTRL         (0x008) -> 0xffffffff     engine: gated
-[      8319] MMIO R STATUS       (0x00c) -> 0xffffffff
+[       250] MMIO W CLK_RST      (0x004) <- 0x00000000     autosuspend: clock gated
+[       253] MMIO R ID_VER       (0x000) -> 0x56430100     always-on: fine
+[       254] MMIO R CTRL         (0x008) -> 0xffffffff     engine: gated
+[       255] MMIO R STATUS       (0x00c) -> 0xffffffff
 ```
 Fixed (`evidence/s1b_fix_bridge.log`): runtime resume first.
 ```
-[      8314] MMIO W CLK_RST      (0x004) <- 0x00000000     autosuspend: clock gated
-[      8316] MMIO W CLK_RST      (0x004) <- 0x00000001     pm_runtime_resume_and_get(): CLK_EN
-[      8574] MMIO R CLK_RST      (0x004) -> 0x00000201     polling, not locked yet
-[     12414] MMIO R CLK_RST      (0x004) -> 0x00000301     PLL_LOCK after 4096 cycles
-[     12416] MMIO R CTRL         (0x008) -> 0xffff0003     engine: valid
-[     12417] MMIO R STATUS       (0x00c) -> 0x00000009
+[       250] MMIO W CLK_RST      (0x004) <- 0x00000000     autosuspend: clock gated
+[       252] MMIO W CLK_RST      (0x004) <- 0x00000001     pm_runtime_resume_and_get(): CLK_EN
+[       254] MMIO R CLK_RST      (0x004) -> 0x00000201     polling, not locked yet
+[       318] MMIO R CLK_RST      (0x004) -> 0x00000301     PLL_LOCK after 64 polls
+[       320] MMIO R CTRL         (0x008) -> 0xffff0003     engine: valid
+[       321] MMIO R STATUS       (0x00c) -> 0x00000009
 ```
 
 ### 7. Root-cause analysis

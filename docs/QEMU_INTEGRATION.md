@@ -126,12 +126,16 @@ is not waiting for QEMU, or when an MMIO access arrives. An idle device
 costs no CPU, and cycle counts in logs measure **RTL activity, not wall
 time**.
 
-A consequence found in fault-lab scenario 1: when free-running, the bridge
-clocks the RTL far faster than a guest can issue MMIO through QEMU. With a
-16-cycle PLL lock, a driver that does not wait for `PLL_LOCK` still
-appeared to work. The bridge build therefore uses
-`-GPLL_LOCK_CYCLES=4096`, a realistic settle time (about 41 µs at a nominal
-100 MHz). Unit tests keep 16 cycles for speed.
+The guest and the RTL share no time base, and that matters for timing
+bugs (fault-lab scenario 1). With a free-running bridge clock and a
+16-cycle PLL, a driver that skipped the `PLL_LOCK` wait still worked: the
+simulator finished the lock between two guest writes. A 4096-cycle PLL
+made the bug appear in only 3 of 5 runs, depending on host load. The
+final model removes PLL settling from the RTL's simulation-only `busy`
+hint. The PLL counter therefore advances with bus activity, and the
+bridge build uses `-GPLL_LOCK_CYCLES=64`: a driver that polls sees the
+lock after about 64 accesses, while one that does not is too early on
+every run. Unit tests keep 16 cycles and clock the design explicitly.
 
 ## 5. Observability
 

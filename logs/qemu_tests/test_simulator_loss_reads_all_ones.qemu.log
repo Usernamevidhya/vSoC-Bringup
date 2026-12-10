@@ -1,29 +1,29 @@
 [I 0.000000] OPENED
-qemu-system-aarch64: -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-qt-s9wb03rw/vsoc.sock: info: vsoc-pci: connected to RTL simulator at /tmp/vsoc-qt-s9wb03rw/vsoc.sock
+qemu-system-aarch64: -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-qt-zjp6tcwo/vsoc.sock: info: vsoc-pci: connected to RTL simulator at /tmp/vsoc-qt-zjp6tcwo/vsoc.sock
 vsoc_reset PCI reset forwarded to RTL
-[R +0.011973] writel 0x4010008018 0x10100
-[S +0.011994] OK
-[R +0.012075] writel 0x4010008020 0x10001000
-[S +0.012203] OK
-[R +0.012317] writel 0x4010008004 0x6
-[S +0.012541] OK
-[R +0.012609] writel 0x4010100010 0x10000000
-[S +0.012612] OK
-[R +0.012656] writel 0x4010100004 0x6
-[S +0.012812] OK
-[R +0.013444] readl 0x10000000
+[R +0.013679] writel 0x4010008018 0x10100
+[S +0.014089] OK
+[R +0.014172] writel 0x4010008020 0x10001000
+[S +0.014298] OK
+[R +0.014391] writel 0x4010008004 0x6
+[S +0.014625] OK
+[R +0.014676] writel 0x4010100010 0x10000000
+[S +0.014682] OK
+[R +0.014749] writel 0x4010100004 0x6
+[S +0.014909] OK
+[R +0.014972] readl 0x10000000
 vsoc_mmio_read off=0x000 val=0x56430100
-[S +0.013528] OK 0x0000000056430100
+[S +0.015039] OK 0x0000000056430100
 qemu-system-aarch64: vsoc-pci: lost connection to RTL simulator (simulator closed the event channel); MMIO reads now return all-ones
-[R +0.014757] readl 0x10000000
+[R +0.016288] readl 0x10000000
 vsoc_mmio_read off=0x000 val=0xffffffff
-[S +0.014766] OK 0x00000000ffffffff
-[R +0.014814] writel 0x10000034 0x1
+[S +0.016305] OK 0x00000000ffffffff
+[R +0.016365] writel 0x10000034 0x1
 vsoc_mmio_write off=0x034 val=0x00000001
-[S +0.014819] OK
-[I +0.015642] CLOSED
+[S +0.016373] OK
+[I +0.017488] CLOSED
 
 --- bridge ---
-vsoc_bridge: listening on /tmp/vsoc-qt-s9wb03rw/vsoc.sock
+vsoc_bridge: listening on /tmp/vsoc-qt-zjp6tcwo/vsoc.sock
 vsoc_bridge: QEMU connected (mmio+event channels)
 vsoc_bridge: stats cycles=11 mmio_rd=1 mmio_wr=0 dma_rd=0 dma_wr=0 dma_err=0 msi=0 resets=1

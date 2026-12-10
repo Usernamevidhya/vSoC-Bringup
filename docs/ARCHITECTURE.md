@@ -108,7 +108,7 @@ engine clock is enabled (`CLK_EN=1`, `PLL_LOCK=1`, fault `CLKGATE_FORCE=0`).
 |---|---|---|---|
 | 0 | `CLK_EN` | RW | Request the engine clock |
 | 1 | `SOFT_RST` | W1S, self-clearing | Pulse a reset of the engine domain |
-| 8 | `PLL_LOCK` | RO | Engine clock is stable. Rises `PLL_LOCK_CYCLES` after `CLK_EN` (RTL parameter: 16 in unit tests, 4096 in the QEMU co-simulation build); reads 0 as soon as `CLK_EN` is cleared |
+| 8 | `PLL_LOCK` | RO | Engine clock is stable. Rises `PLL_LOCK_CYCLES` after `CLK_EN` (RTL parameter: 16 in unit tests, 64 in the QEMU co-simulation build, where it advances with bus activity); reads 0 as soon as `CLK_EN` is cleared |
 | 9 | `RST_DONE` | RO | Engine-domain reset sequence finished |
 | 16 | `GATED_ACCESS` | W1C, sticky | Set when software touched an ENG register while the engine clock was off |
 
@@ -395,7 +395,7 @@ and read their `make -j` value from `logs/jobs`.
 
 | Area | Original design | As built | Reason |
 |---|---|---|---|
-| PLL lock time | fixed 16 cycles | parameter; 4096 in co-simulation | the bridge clocks the RTL far faster than the guest issues MMIO, so a 16-cycle lock hid driver sequencing bugs (fault lab 1a) |
+| PLL lock time / time model | fixed 16 cycles, free-running bridge clock | parameter (64 in co-simulation); PLL settling advances with bus activity | guest and RTL share no time base: a free-running simulator hid the sequencing bug (16 cycles) or showed it in only 3 of 5 runs (4096 cycles); activity-based progress makes it deterministic (6 of 6) |
 | `PLL_LOCK` read | raw flop | qualified by `CLK_EN` | the raw flop reported "locked" for one cycle after the clock was disabled (found by `clock_reset_seq`) |
 | Register snapshot | address order | `CLK_RST` read last | so `GATED_ACCESS` reports gated reads in the same snapshot |
 | Driver recovery | stop + reset | stop, prove idle (all-ones is not idle), else fail with `-EIO` and leak buffers | a non-responding engine made the waiting process hang forever (fault lab 1a) |

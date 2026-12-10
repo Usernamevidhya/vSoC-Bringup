@@ -172,10 +172,13 @@ while DMA is outstanding (deadlock rule); sequence numbers so a reply to
 a request from before a reset is discarded; optional cycle-stamped log
 and VCD.
 
-**The lesson about time.** A free-running simulator can be "too fast"
-compared with the software driving it, and timing bugs disappear. Making
-the PLL lock time realistic restored the bug in fault-lab scenario 1.
-When a simulation result looks too good, check its time model.
+**The lesson about time.** The guest and the RTL share no clock. A
+simulator that runs freely between two guest accesses advances by an
+amount that depends on host load, so a timing bug can be invisible,
+or appear in some runs and not others. Fault-lab scenario 1 went from
+"never" (16-cycle PLL) to "3 of 5 runs" (4096 cycles) to "every run" once
+the PLL counter advanced with bus activity instead of freely. When a
+simulation result looks too good, or flaky, check its time model.
 
 **Debugging.** `--log -` prints every transaction with its cycle;
 `--vcd` gives the waveform of the co-simulation itself.

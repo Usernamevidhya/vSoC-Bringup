@@ -26,10 +26,11 @@ $(BUILD)/vsoc_sim: main.cpp $(DEPS)
 	$(VERILATOR) $(VFLAGS) --Mdir $(BUILD)/obj_sim -o ../vsoc_sim \
 	    -LDFLAGS "-lz" $(RTL_SRCS) $(abspath main.cpp)
 
-# The co-simulation build models a realistic PLL settle time (4096 cycles):
-# the bridge free-runs the RTL clock much faster than a guest issues MMIO,
-# so a 16-cycle lock would hide clock-sequencing bugs in the driver.
-BRIDGE_PLL_LOCK_CYCLES ?= 4096
+# Co-simulation PLL settle time. The PLL counter advances with bus activity
+# in the bridge (it is not part of the RTL's busy hint), so 64 means "about
+# 64 register accesses": a driver that polls PLL_LOCK waits that long, one
+# that does not is too early on every run.
+BRIDGE_PLL_LOCK_CYCLES ?= 64
 bridge: $(BUILD)/vsoc_bridge
 $(BUILD)/vsoc_bridge: vsoc_bridge.cpp $(INC)/vsoc_bridge_proto.h $(DEPS) Makefile
 	mkdir -p $(BUILD)/obj_bridge

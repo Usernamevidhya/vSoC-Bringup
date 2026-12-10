@@ -1,0 +1,6 @@
+run 1: registers_rc=1  SOFT_RST at cycle 12
+run 2: registers_rc=1  SOFT_RST at cycle 12
+run 3: registers_rc=1  SOFT_RST at cycle 12
+run 4: registers_rc=1  SOFT_RST at cycle 12
+run 5: registers_rc=1  SOFT_RST at cycle 12
+run 6: registers_rc=1  SOFT_RST at cycle 12

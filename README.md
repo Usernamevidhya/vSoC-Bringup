@@ -169,7 +169,7 @@ bugs detected**.
 
 | Scenario | Bug | What gave it away | Report |
 |---|---|---|---|
-| 1a | reset requested before the PLL locked | RTL log: `SOFT_RST` at cycle 268, lock at ~4107; `CLK_RST=0x00010101` | [scenario_1.md](docs/fault-lab/scenario_1.md) |
+| 1a | reset requested before the PLL locked | RTL log: `CLK_EN` at cycle 11, `SOFT_RST` at 12, lock needs 64; `RST_DONE=0`, engine reads all-ones (6 of 6 runs) | [scenario_1.md](docs/fault-lab/scenario_1.md) |
 | 1b | register dump without a runtime-PM reference | ftrace: autosuspend, no resume before the read | [scenario_1.md](docs/fault-lab/scenario_1.md) |
 | 2 | DMA sync with the wrong direction | correct data but DMA-API warning; with `swiotlb=force` the CPU reads the `0xA5` poison | [scenario_2.md](docs/fault-lab/scenario_2.md) |
 | 3 | interrupt acknowledged after processing | waveform: a coalesced completion erased by an ack-all write; 21/32 bursts lost vs. 0/32 fixed | [scenario_3.md](docs/fault-lab/scenario_3.md) |

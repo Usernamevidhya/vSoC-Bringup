@@ -3,22 +3,22 @@
 
 === vsoc_dma_accel ===
 
-   Number of wires:               7138
-   Number of wire bits:           8227
+   Number of wires:               7136
+   Number of wire bits:           8225
    Number of public wires:          79
    Number of public wire bits:    1067
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:               7828
-     $_ANDNOT_                    1761
+   Number of cells:               7826
+     $_ANDNOT_                    1760
      $_AND_                        142
      $_MUX_                       2115
      $_NAND_                       282
      $_NOR_                         92
      $_NOT_                        372
      $_ORNOT_                      205
-     $_OR_                        1329
+     $_OR_                        1328
      $_SDFFE_PN0P_                  71
      $_SDFFE_PP0P_                 533
      $_SDFFE_PP1P_                  32

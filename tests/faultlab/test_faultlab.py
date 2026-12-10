@@ -30,7 +30,9 @@ def run(case, fault, extra="", tag="", timeout=300):
 def test_s1a_reset_before_pll_lock_fails():
     g, r = run("1a", 1)
     assert r["registers_rc"] == "1", "engine registers must read all-ones"
-    assert r["clk_rst_line"].endswith("0x00010101"), "PLL locked, RST_DONE=0, GATED_ACCESS=1"
+    clk_rst = int(r["clk_rst_line"].rsplit("_", 1)[1], 16)
+    assert not clk_rst & (1 << 9), "RST_DONE must stay 0: the reset request preceded PLL lock"
+    assert clk_rst & (1 << 16), "GATED_ACCESS set by the rejected engine accesses"
     assert r["dma_rc"] == "1"
     assert "engine not idle after stop" in g.text
     assert "leaking 2 x 64 bytes of DMA buffers" in g.text, "buffers leaked, not freed"

@@ -1,92 +1,276 @@
 [         5] RESET  (PCI reset from QEMU)
 [        11] MMIO R ID_VER       (0x000) -> 0x56430100
 [        11] MMIO W CLK_RST      (0x004) <- 0x00000001
-[       781] MMIO R CLK_RST      (0x004) -> 0x00000001
-[      4109] MMIO R CLK_RST      (0x004) -> 0x00000101
-[      4109] MMIO W CLK_RST      (0x004) <- 0x00010003
-[      4119] MMIO R CLK_RST      (0x004) -> 0x00000301
-[      4119] MMIO W CTRL         (0x008) <- 0x00000000
-[      4120] MMIO W RING_BASE_LO (0x018) <- 0x418ef000
-[      4121] MMIO W RING_BASE_HI (0x01c) <- 0x00000000
-[      4122] MMIO W RING_LEN     (0x020) <- 0x00000040
-[      4124] MMIO R RING_LEN     (0x020) -> 0x00000040
-[      4124] MMIO W IRQ_STATUS   (0x010) <- 0x00000007
-[      4125] MMIO W IRQ_MASK     (0x014) <- 0x00000000
-[      4126] MMIO W CTRL         (0x008) <- 0xffff0003
-[      4127] MMIO W CLK_RST      (0x004) <- 0x00000000
-[      4129] MMIO R CLK_RST      (0x004) -> 0x00000200
-[      4129] MMIO W CLK_RST      (0x004) <- 0x00000001
-[      4899] MMIO R CLK_RST      (0x004) -> 0x00000201
-[      6180] MMIO R CLK_RST      (0x004) -> 0x00000201
-[      6693] MMIO R CLK_RST      (0x004) -> 0x00000201
-[      8227] MMIO R CLK_RST      (0x004) -> 0x00000301
-[      8227] MMIO W TAIL_PTR     (0x024) <- 0x00000001
-[      8230] DMA  R 0x00000000418ef000 -> 0x41c064c0
-[      8232] DMA  R 0x00000000418ef004 -> 0x00000000
-[      8234] DMA  R 0x00000000418ef008 -> 0x41c06500
-[      8236] DMA  R 0x00000000418ef00c -> 0x00000000
-[      8238] DMA  R 0x00000000418ef010 -> 0x00000040
-[      8240] DMA  R 0x00000000418ef014 -> 0x00000003
-[      8243] DMA  R 0x0000000041c064c0 -> 0x7338636e
-[      8245] DMA  W 0x0000000041c06500 <- 0x7338636e
-[      8247] DMA  R 0x0000000041c064c4 -> 0x5985a090
-[      8249] DMA  W 0x0000000041c06504 <- 0x5985a090
-[      8251] DMA  R 0x0000000041c064c8 -> 0x19e2b39d
-[      8253] DMA  W 0x0000000041c06508 <- 0x19e2b39d
-[      8255] DMA  R 0x0000000041c064cc -> 0x0eeab162
-[      8257] DMA  W 0x0000000041c0650c <- 0x0eeab162
-[      8259] DMA  R 0x0000000041c064d0 -> 0xfa649f3e
-[      8261] DMA  W 0x0000000041c06510 <- 0xfa649f3e
-[      8263] DMA  R 0x0000000041c064d4 -> 0xb3ae8cb0
-[      8265] DMA  W 0x0000000041c06514 <- 0xb3ae8cb0
-[      8267] DMA  R 0x0000000041c064d8 -> 0x2025380b
-[      8269] DMA  W 0x0000000041c06518 <- 0x2025380b
-[      8271] DMA  R 0x0000000041c064dc -> 0xed3fa9c0
-[      8273] DMA  W 0x0000000041c0651c <- 0xed3fa9c0
-[      8275] DMA  R 0x0000000041c064e0 -> 0x73c6e481
-[      8277] DMA  W 0x0000000041c06520 <- 0x73c6e481
-[      8279] DMA  R 0x0000000041c064e4 -> 0x025012ff
-[      8281] DMA  W 0x0000000041c06524 <- 0x025012ff
-[      8283] DMA  R 0x0000000041c064e8 -> 0x118e32a1
-[      8285] DMA  W 0x0000000041c06528 <- 0x118e32a1
-[      8287] DMA  R 0x0000000041c064ec -> 0x30bd7491
-[      8289] DMA  W 0x0000000041c0652c <- 0x30bd7491
-[      8291] DMA  R 0x0000000041c064f0 -> 0x3ee66dc6
-[      8293] DMA  W 0x0000000041c06530 <- 0x3ee66dc6
-[      8295] DMA  R 0x0000000041c064f4 -> 0x4460505a
-[      8297] DMA  W 0x0000000041c06534 <- 0x4460505a
-[      8299] DMA  R 0x0000000041c064f8 -> 0x293d77ca
-[      8301] DMA  W 0x0000000041c06538 <- 0x293d77ca
-[      8303] DMA  R 0x0000000041c064fc -> 0xbe64cad9
-[      8305] DMA  W 0x0000000041c0653c <- 0xbe64cad9
-[      8307] DMA  W 0x00000000418ef018 <- 0xba04b4c4
-[      8309] DMA  W 0x00000000418ef014 <- 0x00000006
-[      8311] MSI    vector 0
-[      8311] INTx   level 1
-[      8313] MMIO R IRQ_STATUS   (0x010) -> 0x00000001
-[      8313] MMIO W IRQ_STATUS   (0x010) <- 0x00000001
-[      8314] INTx   level 0
-[      8314] MMIO W CLK_RST      (0x004) <- 0x00000000
-[      8316] MMIO R CLK_RST      (0x004) -> 0x00000200
-[      8316] MMIO W CLK_RST      (0x004) <- 0x00000001
-[      8574] MMIO R CLK_RST      (0x004) -> 0x00000201
-[      9599] MMIO R CLK_RST      (0x004) -> 0x00000201
-[     10368] MMIO R CLK_RST      (0x004) -> 0x00000201
-[     10881] MMIO R CLK_RST      (0x004) -> 0x00000201
-[     12414] MMIO R CLK_RST      (0x004) -> 0x00000301
-[     12415] MMIO R ID_VER       (0x000) -> 0x56430100
-[     12416] MMIO R CTRL         (0x008) -> 0xffff0003
-[     12417] MMIO R STATUS       (0x00c) -> 0x00000009
-[     12418] MMIO R IRQ_STATUS   (0x010) -> 0x00000000
-[     12419] MMIO R IRQ_MASK     (0x014) -> 0x00000000
-[     12420] MMIO R RING_BASE_LO (0x018) -> 0x418ef000
-[     12421] MMIO R RING_BASE_HI (0x01c) -> 0x00000000
-[     12422] MMIO R RING_LEN     (0x020) -> 0x00000040
-[     12423] MMIO R TAIL_PTR     (0x024) -> 0x00000001
-[     12424] MMIO R HEAD_PTR     (0x028) -> 0x00000001
-[     12425] MMIO R CRC_RESULT   (0x02c) -> 0xba04b4c4
-[     12426] MMIO R FAULT_INJ    (0x030) -> 0x00000000
-[     12427] MMIO R SCRATCH      (0x034) -> 0x00000000
-[     12428] MMIO R DONE_COUNT   (0x038) -> 0x00000001
-[     12429] MMIO R ?            (0x03c) -> 0x00000000
-[     12430] MMIO R CLK_RST      (0x004) -> 0x00000301
+[        13] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        14] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        15] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        16] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        17] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        18] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        19] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        20] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        21] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        22] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        23] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        24] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        25] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        26] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        27] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        28] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        29] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        30] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        31] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        32] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        33] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        34] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        35] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        36] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        37] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        38] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        39] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        40] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        41] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        42] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        43] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        44] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        45] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        46] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        47] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        48] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        49] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        50] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        51] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        52] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        53] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        54] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        55] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        56] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        57] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        58] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        59] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        60] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        61] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        62] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        63] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        64] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        65] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        66] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        67] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        68] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        69] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        70] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        71] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        72] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        73] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        74] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        75] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        76] MMIO R CLK_RST      (0x004) -> 0x00000001
+[        77] MMIO R CLK_RST      (0x004) -> 0x00000101
+[        77] MMIO W CLK_RST      (0x004) <- 0x00010003
+[        87] MMIO R CLK_RST      (0x004) -> 0x00000301
+[        87] MMIO W CTRL         (0x008) <- 0x00000000
+[        88] MMIO W RING_BASE_LO (0x018) <- 0x418ab000
+[        89] MMIO W RING_BASE_HI (0x01c) <- 0x00000000
+[        90] MMIO W RING_LEN     (0x020) <- 0x00000040
+[        92] MMIO R RING_LEN     (0x020) -> 0x00000040
+[        92] MMIO W IRQ_STATUS   (0x010) <- 0x00000007
+[        93] MMIO W IRQ_MASK     (0x014) <- 0x00000000
+[        94] MMIO W CTRL         (0x008) <- 0xffff0003
+[        95] MMIO W CLK_RST      (0x004) <- 0x00000000
+[        97] MMIO R CLK_RST      (0x004) -> 0x00000200
+[        97] MMIO W CLK_RST      (0x004) <- 0x00000001
+[        99] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       100] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       101] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       102] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       103] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       104] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       105] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       106] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       107] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       108] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       109] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       110] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       111] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       112] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       113] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       114] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       115] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       116] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       117] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       118] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       119] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       120] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       121] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       122] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       123] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       124] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       125] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       126] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       127] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       128] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       129] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       130] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       131] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       132] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       133] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       134] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       135] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       136] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       137] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       138] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       139] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       140] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       141] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       142] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       143] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       144] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       145] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       146] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       147] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       148] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       149] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       150] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       151] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       152] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       153] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       154] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       155] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       156] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       157] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       158] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       159] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       160] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       161] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       162] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       163] MMIO R CLK_RST      (0x004) -> 0x00000301
+[       163] MMIO W TAIL_PTR     (0x024) <- 0x00000001
+[       166] DMA  R 0x00000000418ab000 -> 0x40334500
+[       168] DMA  R 0x00000000418ab004 -> 0x00000000
+[       170] DMA  R 0x00000000418ab008 -> 0x40334540
+[       172] DMA  R 0x00000000418ab00c -> 0x00000000
+[       174] DMA  R 0x00000000418ab010 -> 0x00000040
+[       176] DMA  R 0x00000000418ab014 -> 0x00000003
+[       179] DMA  R 0x0000000040334500 -> 0xd2abf561
+[       181] DMA  W 0x0000000040334540 <- 0xd2abf561
+[       183] DMA  R 0x0000000040334504 -> 0xf4d67475
+[       185] DMA  W 0x0000000040334544 <- 0xf4d67475
+[       187] DMA  R 0x0000000040334508 -> 0x9c7a983a
+[       189] DMA  W 0x0000000040334548 <- 0x9c7a983a
+[       191] DMA  R 0x000000004033450c -> 0x724206da
+[       193] DMA  W 0x000000004033454c <- 0x724206da
+[       195] DMA  R 0x0000000040334510 -> 0x68085aac
+[       197] DMA  W 0x0000000040334550 <- 0x68085aac
+[       199] DMA  R 0x0000000040334514 -> 0xee17df05
+[       201] DMA  W 0x0000000040334554 <- 0xee17df05
+[       203] DMA  R 0x0000000040334518 -> 0xb75d48b9
+[       205] DMA  W 0x0000000040334558 <- 0xb75d48b9
+[       207] DMA  R 0x000000004033451c -> 0xcc58eaf9
+[       209] DMA  W 0x000000004033455c <- 0xcc58eaf9
+[       211] DMA  R 0x0000000040334520 -> 0x58b008ff
+[       213] DMA  W 0x0000000040334560 <- 0x58b008ff
+[       215] DMA  R 0x0000000040334524 -> 0x745192be
+[       217] DMA  W 0x0000000040334564 <- 0x745192be
+[       219] DMA  R 0x0000000040334528 -> 0xae7f146a
+[       221] DMA  W 0x0000000040334568 <- 0xae7f146a
+[       223] DMA  R 0x000000004033452c -> 0x0769e46e
+[       225] DMA  W 0x000000004033456c <- 0x0769e46e
+[       227] DMA  R 0x0000000040334530 -> 0x02a04fab
+[       229] DMA  W 0x0000000040334570 <- 0x02a04fab
+[       231] DMA  R 0x0000000040334534 -> 0xf9d5f293
+[       233] DMA  W 0x0000000040334574 <- 0xf9d5f293
+[       235] DMA  R 0x0000000040334538 -> 0x25ce1883
+[       237] DMA  W 0x0000000040334578 <- 0x25ce1883
+[       239] DMA  R 0x000000004033453c -> 0x6c590964
+[       241] DMA  W 0x000000004033457c <- 0x6c590964
+[       243] DMA  W 0x00000000418ab018 <- 0x0f165749
+[       245] DMA  W 0x00000000418ab014 <- 0x00000006
+[       247] MSI    vector 0
+[       247] INTx   level 1
+[       249] MMIO R IRQ_STATUS   (0x010) -> 0x00000001
+[       249] MMIO W IRQ_STATUS   (0x010) <- 0x00000001
+[       250] INTx   level 0
+[       250] MMIO W CLK_RST      (0x004) <- 0x00000000
+[       252] MMIO R CLK_RST      (0x004) -> 0x00000200
+[       252] MMIO W CLK_RST      (0x004) <- 0x00000001
+[       254] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       255] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       256] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       257] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       258] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       259] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       260] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       261] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       262] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       263] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       264] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       265] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       266] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       267] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       268] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       269] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       270] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       271] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       272] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       273] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       274] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       275] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       276] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       277] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       278] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       279] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       280] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       281] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       282] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       283] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       284] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       285] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       286] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       287] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       288] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       289] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       290] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       291] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       292] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       293] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       294] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       295] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       296] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       297] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       298] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       299] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       300] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       301] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       302] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       303] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       304] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       305] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       306] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       307] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       308] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       309] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       310] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       311] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       312] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       313] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       314] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       315] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       316] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       317] MMIO R CLK_RST      (0x004) -> 0x00000201
+[       318] MMIO R CLK_RST      (0x004) -> 0x00000301
+[       319] MMIO R ID_VER       (0x000) -> 0x56430100
+[       320] MMIO R CTRL         (0x008) -> 0xffff0003
+[       321] MMIO R STATUS       (0x00c) -> 0x00000009
+[       322] MMIO R IRQ_STATUS   (0x010) -> 0x00000000
+[       323] MMIO R IRQ_MASK     (0x014) -> 0x00000000
+[       324] MMIO R RING_BASE_LO (0x018) -> 0x418ab000
+[       325] MMIO R RING_BASE_HI (0x01c) -> 0x00000000
+[       326] MMIO R RING_LEN     (0x020) -> 0x00000040
+[       327] MMIO R TAIL_PTR     (0x024) -> 0x00000001
+[       328] MMIO R HEAD_PTR     (0x028) -> 0x00000001
+[       329] MMIO R CRC_RESULT   (0x02c) -> 0x0f165749
+[       330] MMIO R FAULT_INJ    (0x030) -> 0x00000000
+[       331] MMIO R SCRATCH      (0x034) -> 0x00000000
+[       332] MMIO R DONE_COUNT   (0x038) -> 0x00000001
+[       333] MMIO R ?            (0x03c) -> 0x00000000
+[       334] MMIO R CLK_RST      (0x004) -> 0x00000301

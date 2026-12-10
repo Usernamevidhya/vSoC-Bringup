@@ -93,7 +93,9 @@ Each was found by a test or tool, not by inspection after the fact:
 5. Driver: a register snapshot read `CLK_RST` before the gated accesses it should report.
 6. Driver: an all-ones STATUS satisfied an "is idle" poll.
 7. Driver: a waiting process hung forever when recovery could not prove the engine idle.
-8. Co-simulation: the free-running RTL clock hid driver clock-sequencing bugs (time model).
+8. Co-simulation time model: a free-running RTL clock hid the driver's clock-sequencing bug, then made it flaky (3/5); PLL settling now advances with bus activity (6/6).
+9. Test harness: on a fresh clone, driver tests read a log committed in the repo and reported stale passes; logs are now deleted before each run.
+10. Build: first-time BusyBox configuration died of SIGPIPE under `pipefail` (only on a clean checkout).
 
 ## 6. Reproduction
 

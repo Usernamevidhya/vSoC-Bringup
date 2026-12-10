@@ -8,11 +8,11 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 P="python3 scripts/vcd_plot.py"
 S1="clk_en_r pll_lock rst_done eng_ok gated_access csr_req_valid csr_req_write csr_req_addr"
 S3="msi_req irq_status irq_level csr_req_valid csr_req_write csr_req_addr mem_req_valid mem_req_write state head"
-$P waveforms/curated/s1a_bug.vcd.gz docs/img/s1a_bug.png --signals $S1 --from 0 --to 4250 \
-   --mark 11:CLK_EN --mark 268:SOFT_RST_ignored --mark 4108:ring_writes_dropped \
-   --title "Scenario 1a, faulty driver: reset requested 257 cycles after CLK_EN, PLL locks at ~4107"
-$P waveforms/curated/s1a_fix.vcd.gz docs/img/s1a_fix.png --signals $S1 --from 0 --to 4250 \
-   --mark 11:CLK_EN --mark 4109:PLL_LOCK_seen --mark 4119:RST_DONE \
+$P waveforms/curated/s1a_bug.vcd.gz docs/img/s1a_bug.png --signals $S1 --from 0 --to 45 \
+   --mark 11:CLK_EN --mark 12:SOFT_RST_ignored --mark 13:ring_writes_rejected \
+   --title "Scenario 1a, faulty driver: reset requested one access after CLK_EN, before the PLL locks"
+$P waveforms/curated/s1a_fix.vcd.gz docs/img/s1a_fix.png --signals $S1 --from 0 --to 120 \
+   --mark 11:CLK_EN --mark 77:PLL_LOCK_seen --mark 87:RST_DONE \
    --title "Scenario 1a, fixed driver: polls PLL_LOCK, then SOFT_RST, then RST_DONE"
 $P waveforms/curated/s3_bug.vcd.gz docs/img/s3_bug.png --signals $S3 --from 14125 --to 14175 \
    --mark 14139:desc_N_DONE --mark 14141:MSI --mark 14163:desc_N+1_DONE_no_MSI --mark 14165:ack_all_0xFFFFFFFF \

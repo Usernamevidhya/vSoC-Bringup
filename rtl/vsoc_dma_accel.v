@@ -35,9 +35,9 @@
 
 module vsoc_dma_accel #(
     // Modelled PLL / clock-tree settle time after CLK_EN (1..65536 cycles).
-    // 16 keeps unit tests fast; the QEMU co-simulation build uses 4096
-    // (about 41 us at a nominal 100 MHz) so that a driver which does not
-    // wait for PLL_LOCK misbehaves as it would on silicon.
+    // 16 keeps unit tests fast; the QEMU co-simulation build uses 64. There
+    // the PLL counter advances with bus activity (see the busy hint below),
+    // so a driver that does not poll PLL_LOCK misbehaves on every run.
     parameter integer PLL_LOCK_CYCLES = 16,
     parameter integer SOFT_RST_CYCLES = 8
 ) (
@@ -650,11 +650,18 @@ module vsoc_dma_accel #(
 `endif
 
     // =========================================================================
-    // Simulation scheduling hint: true while ticking the clock can change state
+    // Simulation scheduling hint: true while ticking the clock can change state.
+    //
+    // PLL settling is deliberately NOT included. In co-simulation there is no
+    // time base shared by the guest and the RTL; a free-running simulator
+    // would finish the PLL count between two consecutive guest writes on some
+    // runs and not on others. Without this term the PLL counter advances one
+    // cycle per bus access (and with any other activity), so "the driver
+    // touched the block N accesses too early" behaves the same on every run.
+    // Unit tests clock the design explicitly and are unaffected.
     // =========================================================================
     wire eng_has_work = (state != S_IDLE) | (ctrl_run & ~halted & (head != tail));
     assign busy = (eng_ce & eng_has_work) |
-                  (clk_en_r & ~pll_lock) |
                   (eng_ce & (rst_cnt != 4'd0)) |
                   msi_req;
 
