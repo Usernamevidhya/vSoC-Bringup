@@ -1,0 +1,2052 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -I. vsoc_dma_accel.v;     synth -top vsoc_dma_accel -flatten; check -assert;     select -assert-none t:$dlatch t:$_DLATCH_*; tee -o /home/claude/vSoC-Bringup/logs/yosys_stat.txt stat' --
+
+1. Executing Verilog-2005 frontend: vsoc_dma_accel.v
+Parsing Verilog input from `vsoc_dma_accel.v' to AST representation.
+Generating RTLIL representation for module `\vsoc_dma_accel'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \vsoc_dma_accel
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \vsoc_dma_accel
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 7 empty switches in `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+Cleaned up 7 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 28 switch rules as full_case in process $proc$vsoc_dma_accel.v:393$189 in module vsoc_dma_accel.
+Marked 2 switch rules as full_case in process $proc$vsoc_dma_accel.v:338$162 in module vsoc_dma_accel.
+Marked 1 switch rules as full_case in process $proc$vsoc_dma_accel.v:312$158 in module vsoc_dma_accel.
+Marked 1 switch rules as full_case in process $proc$vsoc_dma_accel.v:294$154 in module vsoc_dma_accel.
+Marked 4 switch rules as full_case in process $proc$vsoc_dma_accel.v:244$114 in module vsoc_dma_accel.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 6 redundant assignments.
+Promoted 67 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~55 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+     1/392: $5\issue$func$vsoc_dma_accel.v:601$36.dt[31:0]$809
+     2/392: $5\issue$func$vsoc_dma_accel.v:601$36.ad[63:0]$808
+     3/392: $5\wb_flags$func$vsoc_dma_accel.v:601$35.$result[31:0]$806
+     4/392: $5\wb_flags$func$vsoc_dma_accel.v:601$35.f[31:0]$807
+     5/392: $4\issue$func$vsoc_dma_accel.v:601$36.dt[31:0]$805
+     6/392: $4\issue$func$vsoc_dma_accel.v:601$36.ad[63:0]$804
+     7/392: $4\wb_flags$func$vsoc_dma_accel.v:601$35.f[31:0]$803
+     8/392: $4\wb_flags$func$vsoc_dma_accel.v:601$35.$result[31:0]$802
+     9/392: $3\issue$func$vsoc_dma_accel.v:601$36.dt[31:0]$801
+    10/392: $3\issue$func$vsoc_dma_accel.v:601$36.ad[63:0]$800
+    11/392: $3\wb_flags$func$vsoc_dma_accel.v:601$35.f[31:0]$799
+    12/392: $3\wb_flags$func$vsoc_dma_accel.v:601$35.$result[31:0]$798
+    13/392: $5\issue$func$vsoc_dma_accel.v:568$34.dt[31:0]$790
+    14/392: $5\issue$func$vsoc_dma_accel.v:568$34.ad[63:0]$789
+    15/392: $5\wb_flags$func$vsoc_dma_accel.v:568$33.$result[31:0]$786
+    16/392: $5\wb_flags$func$vsoc_dma_accel.v:568$33.e[3:0]$788
+    17/392: $5\wb_flags$func$vsoc_dma_accel.v:568$33.f[31:0]$787
+    18/392: $4\issue$func$vsoc_dma_accel.v:568$34.dt[31:0]$785
+    19/392: $4\issue$func$vsoc_dma_accel.v:568$34.ad[63:0]$784
+    20/392: $4\wb_flags$func$vsoc_dma_accel.v:568$33.e[3:0]$783
+    21/392: $4\wb_flags$func$vsoc_dma_accel.v:568$33.f[31:0]$782
+    22/392: $4\wb_flags$func$vsoc_dma_accel.v:568$33.$result[31:0]$781
+    23/392: $6\issue$func$vsoc_dma_accel.v:385$30.dt[31:0]$774
+    24/392: $6\issue$func$vsoc_dma_accel.v:385$30.ad[63:0]$773
+    25/392: $6\wb_flags$func$vsoc_dma_accel.v:385$29.$result[31:0]$771
+    26/392: $6\wb_flags$func$vsoc_dma_accel.v:385$29.f[31:0]$772
+    27/392: $5\issue$func$vsoc_dma_accel.v:385$30.dt[31:0]$766
+    28/392: $5\issue$func$vsoc_dma_accel.v:385$30.ad[63:0]$765
+    29/392: $5\wb_flags$func$vsoc_dma_accel.v:385$29.f[31:0]$764
+    30/392: $5\wb_flags$func$vsoc_dma_accel.v:385$29.$result[31:0]$763
+    31/392: $5\issue$func$vsoc_dma_accel.v:555$32.dt[31:0]$770
+    32/392: $5\issue$func$vsoc_dma_accel.v:555$32.ad[63:0]$769
+    33/392: $5\wb_flags$func$vsoc_dma_accel.v:555$31.f[31:0]$768
+    34/392: $5\wb_flags$func$vsoc_dma_accel.v:555$31.$result[31:0]$767
+    35/392: $4\issue$func$vsoc_dma_accel.v:555$32.dt[31:0]$762
+    36/392: $4\issue$func$vsoc_dma_accel.v:555$32.ad[63:0]$761
+    37/392: $4\wb_flags$func$vsoc_dma_accel.v:555$31.f[31:0]$760
+    38/392: $4\wb_flags$func$vsoc_dma_accel.v:555$31.$result[31:0]$759
+    39/392: $4\issue$func$vsoc_dma_accel.v:385$30.dt[31:0]$758
+    40/392: $4\issue$func$vsoc_dma_accel.v:385$30.ad[63:0]$757
+    41/392: $4\wb_flags$func$vsoc_dma_accel.v:385$29.f[31:0]$756
+    42/392: $4\wb_flags$func$vsoc_dma_accel.v:385$29.$result[31:0]$755
+    43/392: $4\issue$func$vsoc_dma_accel.v:546$27.dt[31:0]$751
+    44/392: $4\issue$func$vsoc_dma_accel.v:546$27.ad[63:0]$750
+    45/392: $7\issue$func$vsoc_dma_accel.v:534$25.dt[31:0]$742
+    46/392: $7\issue$func$vsoc_dma_accel.v:534$25.ad[63:0]$741
+    47/392: $6\issue$func$vsoc_dma_accel.v:534$25.dt[31:0]$737
+    48/392: $6\issue$func$vsoc_dma_accel.v:534$25.ad[63:0]$736
+    49/392: $6\issue$func$vsoc_dma_accel.v:539$26.ad[63:0]$738
+    50/392: $6\issue$func$vsoc_dma_accel.v:385$24.dt[31:0]$731
+    51/392: $6\issue$func$vsoc_dma_accel.v:385$24.ad[63:0]$730
+    52/392: $6\wb_flags$func$vsoc_dma_accel.v:385$23.$result[31:0]$728
+    53/392: $6\wb_flags$func$vsoc_dma_accel.v:385$23.f[31:0]$729
+    54/392: $5\issue$func$vsoc_dma_accel.v:385$24.dt[31:0]$724
+    55/392: $5\issue$func$vsoc_dma_accel.v:385$24.ad[63:0]$723
+    56/392: $5\wb_flags$func$vsoc_dma_accel.v:385$23.f[31:0]$722
+    57/392: $5\wb_flags$func$vsoc_dma_accel.v:385$23.$result[31:0]$721
+    58/392: $5\issue$func$vsoc_dma_accel.v:539$26.ad[63:0]$727
+    59/392: $5\issue$func$vsoc_dma_accel.v:534$25.dt[31:0]$726
+    60/392: $5\issue$func$vsoc_dma_accel.v:534$25.ad[63:0]$725
+    61/392: $4\issue$func$vsoc_dma_accel.v:539$26.ad[63:0]$720
+    62/392: $4\issue$func$vsoc_dma_accel.v:534$25.dt[31:0]$719
+    63/392: $4\issue$func$vsoc_dma_accel.v:534$25.ad[63:0]$718
+    64/392: $4\issue$func$vsoc_dma_accel.v:385$24.dt[31:0]$717
+    65/392: $4\issue$func$vsoc_dma_accel.v:385$24.ad[63:0]$716
+    66/392: $4\wb_flags$func$vsoc_dma_accel.v:385$23.f[31:0]$715
+    67/392: $4\wb_flags$func$vsoc_dma_accel.v:385$23.$result[31:0]$714
+    68/392: $6\issue$func$vsoc_dma_accel.v:385$15.dt[31:0]$577
+    69/392: $6\issue$func$vsoc_dma_accel.v:385$15.ad[63:0]$576
+    70/392: $6\wb_flags$func$vsoc_dma_accel.v:385$14.$result[31:0]$574
+    71/392: $6\wb_flags$func$vsoc_dma_accel.v:385$14.f[31:0]$575
+    72/392: $5\issue$func$vsoc_dma_accel.v:385$15.dt[31:0]$548
+    73/392: $5\issue$func$vsoc_dma_accel.v:385$15.ad[63:0]$547
+    74/392: $5\wb_flags$func$vsoc_dma_accel.v:385$14.f[31:0]$546
+    75/392: $5\wb_flags$func$vsoc_dma_accel.v:385$14.$result[31:0]$545
+    76/392: $5\issue$func$vsoc_dma_accel.v:522$21.dt[31:0]$573
+    77/392: $5\issue$func$vsoc_dma_accel.v:522$21.ad[63:0]$572
+    78/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$20.x[31:0]$571
+    79/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$20.i[31:0]$570
+    80/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$20.b[7:0]$569
+    81/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$20.c[31:0]$568
+    82/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$20.$result[31:0]$567
+    83/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$19.x[31:0]$566
+    84/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$19.i[31:0]$565
+    85/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$19.b[7:0]$564
+    86/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$19.c[31:0]$563
+    87/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$19.$result[31:0]$562
+    88/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$18.x[31:0]$561
+    89/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$18.i[31:0]$560
+    90/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$18.b[7:0]$559
+    91/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$18.c[31:0]$558
+    92/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$18.$result[31:0]$557
+    93/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$17.x[31:0]$556
+    94/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$17.i[31:0]$555
+    95/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$17.b[7:0]$554
+    96/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$17.c[31:0]$553
+    97/392: $5\crc32_byte$func$vsoc_dma_accel.v:214$17.$result[31:0]$552
+    98/392: $5\crc32_word$func$vsoc_dma_accel.v:521$16.w[31:0]$551
+    99/392: $5\crc32_word$func$vsoc_dma_accel.v:521$16.c[31:0]$550
+   100/392: $5\crc32_word$func$vsoc_dma_accel.v:521$16.$result[31:0]$549
+   101/392: $4\issue$func$vsoc_dma_accel.v:522$21.dt[31:0]$544
+   102/392: $4\issue$func$vsoc_dma_accel.v:522$21.ad[63:0]$543
+   103/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$20.x[31:0]$542
+   104/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$20.i[31:0]$541
+   105/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$20.b[7:0]$540
+   106/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$20.c[31:0]$539
+   107/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$20.$result[31:0]$538
+   108/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$19.x[31:0]$537
+   109/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$19.i[31:0]$536
+   110/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$19.b[7:0]$535
+   111/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$19.c[31:0]$534
+   112/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$19.$result[31:0]$533
+   113/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$18.x[31:0]$532
+   114/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$18.i[31:0]$531
+   115/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$18.b[7:0]$530
+   116/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$18.c[31:0]$529
+   117/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$18.$result[31:0]$528
+   118/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$17.x[31:0]$527
+   119/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$17.i[31:0]$526
+   120/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$17.b[7:0]$525
+   121/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$17.c[31:0]$524
+   122/392: $4\crc32_byte$func$vsoc_dma_accel.v:214$17.$result[31:0]$523
+   123/392: $4\crc32_word$func$vsoc_dma_accel.v:521$16.w[31:0]$522
+   124/392: $4\crc32_word$func$vsoc_dma_accel.v:521$16.c[31:0]$521
+   125/392: $4\crc32_word$func$vsoc_dma_accel.v:521$16.$result[31:0]$520
+   126/392: $4\issue$func$vsoc_dma_accel.v:385$15.dt[31:0]$519
+   127/392: $4\issue$func$vsoc_dma_accel.v:385$15.ad[63:0]$518
+   128/392: $4\wb_flags$func$vsoc_dma_accel.v:385$14.f[31:0]$517
+   129/392: $4\wb_flags$func$vsoc_dma_accel.v:385$14.$result[31:0]$516
+   130/392: $7\issue$func$vsoc_dma_accel.v:385$11.dt[31:0]$512
+   131/392: $7\issue$func$vsoc_dma_accel.v:385$11.ad[63:0]$511
+   132/392: $7\wb_flags$func$vsoc_dma_accel.v:385$10.$result[31:0]$509
+   133/392: $7\wb_flags$func$vsoc_dma_accel.v:385$10.f[31:0]$510
+   134/392: $6\issue$func$vsoc_dma_accel.v:385$11.dt[31:0]$507
+   135/392: $6\issue$func$vsoc_dma_accel.v:385$11.ad[63:0]$506
+   136/392: $6\wb_flags$func$vsoc_dma_accel.v:385$10.f[31:0]$505
+   137/392: $6\wb_flags$func$vsoc_dma_accel.v:385$10.$result[31:0]$504
+   138/392: $6\issue$func$vsoc_dma_accel.v:512$12.ad[63:0]$508
+   139/392: $6\issue$func$vsoc_dma_accel.v:385$8.dt[31:0]$501
+   140/392: $6\issue$func$vsoc_dma_accel.v:385$8.ad[63:0]$500
+   141/392: $6\wb_flags$func$vsoc_dma_accel.v:385$7.$result[31:0]$498
+   142/392: $6\wb_flags$func$vsoc_dma_accel.v:385$7.f[31:0]$499
+   143/392: $5\issue$func$vsoc_dma_accel.v:385$8.dt[31:0]$492
+   144/392: $5\issue$func$vsoc_dma_accel.v:385$8.ad[63:0]$491
+   145/392: $5\wb_flags$func$vsoc_dma_accel.v:385$7.f[31:0]$490
+   146/392: $5\wb_flags$func$vsoc_dma_accel.v:385$7.$result[31:0]$489
+   147/392: $5\issue$func$vsoc_dma_accel.v:512$12.ad[63:0]$497
+   148/392: $5\issue$func$vsoc_dma_accel.v:385$11.dt[31:0]$496
+   149/392: $5\issue$func$vsoc_dma_accel.v:385$11.ad[63:0]$495
+   150/392: $5\wb_flags$func$vsoc_dma_accel.v:385$10.f[31:0]$494
+   151/392: $5\wb_flags$func$vsoc_dma_accel.v:385$10.$result[31:0]$493
+   152/392: $4\issue$func$vsoc_dma_accel.v:512$12.ad[63:0]$488
+   153/392: $4\issue$func$vsoc_dma_accel.v:385$11.dt[31:0]$487
+   154/392: $4\issue$func$vsoc_dma_accel.v:385$11.ad[63:0]$486
+   155/392: $4\wb_flags$func$vsoc_dma_accel.v:385$10.f[31:0]$485
+   156/392: $4\wb_flags$func$vsoc_dma_accel.v:385$10.$result[31:0]$484
+   157/392: $4\issue$func$vsoc_dma_accel.v:385$8.dt[31:0]$483
+   158/392: $4\issue$func$vsoc_dma_accel.v:385$8.ad[63:0]$482
+   159/392: $4\wb_flags$func$vsoc_dma_accel.v:385$7.f[31:0]$481
+   160/392: $4\wb_flags$func$vsoc_dma_accel.v:385$7.$result[31:0]$480
+   161/392: $6\issue$func$vsoc_dma_accel.v:496$4.ad[63:0]$474
+   162/392: $0\d_dst[63:0] [63:32]
+   163/392: $0\d_dst[63:0] [31:0]
+   164/392: $0\d_src[63:0] [31:0]
+   165/392: $4\issue$func$vsoc_dma_accel.v:496$4.ad[63:0]$471
+   166/392: $5\issue$func$vsoc_dma_accel.v:474$2.ad[63:0]$469
+   167/392: $4\issue$func$vsoc_dma_accel.v:474$2.ad[63:0]$467
+   168/392: $3\issue$func$vsoc_dma_accel.v:474$2.ad[63:0]$401
+   169/392: $3\issue$func$vsoc_dma_accel.v:568$34.dt[31:0]$462
+   170/392: $3\issue$func$vsoc_dma_accel.v:568$34.ad[63:0]$461
+   171/392: $3\wb_flags$func$vsoc_dma_accel.v:568$33.e[3:0]$460
+   172/392: $3\wb_flags$func$vsoc_dma_accel.v:568$33.f[31:0]$459
+   173/392: $3\wb_flags$func$vsoc_dma_accel.v:568$33.$result[31:0]$458
+   174/392: $3\issue$func$vsoc_dma_accel.v:555$32.dt[31:0]$457
+   175/392: $3\issue$func$vsoc_dma_accel.v:555$32.ad[63:0]$456
+   176/392: $3\wb_flags$func$vsoc_dma_accel.v:555$31.f[31:0]$455
+   177/392: $3\wb_flags$func$vsoc_dma_accel.v:555$31.$result[31:0]$454
+   178/392: $3\issue$func$vsoc_dma_accel.v:385$30.dt[31:0]$453
+   179/392: $3\issue$func$vsoc_dma_accel.v:385$30.ad[63:0]$452
+   180/392: $3\wb_flags$func$vsoc_dma_accel.v:385$29.f[31:0]$451
+   181/392: $3\wb_flags$func$vsoc_dma_accel.v:385$29.$result[31:0]$450
+   182/392: $3\issue$func$vsoc_dma_accel.v:546$27.dt[31:0]$449
+   183/392: $3\issue$func$vsoc_dma_accel.v:546$27.ad[63:0]$448
+   184/392: $3\issue$func$vsoc_dma_accel.v:539$26.ad[63:0]$447
+   185/392: $3\issue$func$vsoc_dma_accel.v:534$25.dt[31:0]$446
+   186/392: $3\issue$func$vsoc_dma_accel.v:534$25.ad[63:0]$445
+   187/392: $3\issue$func$vsoc_dma_accel.v:385$24.dt[31:0]$444
+   188/392: $3\issue$func$vsoc_dma_accel.v:385$24.ad[63:0]$443
+   189/392: $3\wb_flags$func$vsoc_dma_accel.v:385$23.f[31:0]$442
+   190/392: $3\wb_flags$func$vsoc_dma_accel.v:385$23.$result[31:0]$441
+   191/392: $3\issue$func$vsoc_dma_accel.v:522$21.dt[31:0]$440
+   192/392: $3\issue$func$vsoc_dma_accel.v:522$21.ad[63:0]$439
+   193/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$20.x[31:0]$438
+   194/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$20.i[31:0]$437
+   195/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$20.b[7:0]$436
+   196/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$20.c[31:0]$435
+   197/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$20.$result[31:0]$434
+   198/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$19.x[31:0]$433
+   199/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$19.i[31:0]$432
+   200/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$19.b[7:0]$431
+   201/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$19.c[31:0]$430
+   202/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$19.$result[31:0]$429
+   203/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$18.x[31:0]$428
+   204/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$18.i[31:0]$427
+   205/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$18.b[7:0]$426
+   206/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$18.c[31:0]$425
+   207/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$18.$result[31:0]$424
+   208/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$17.x[31:0]$423
+   209/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$17.i[31:0]$422
+   210/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$17.b[7:0]$421
+   211/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$17.c[31:0]$420
+   212/392: $3\crc32_byte$func$vsoc_dma_accel.v:214$17.$result[31:0]$419
+   213/392: $3\crc32_word$func$vsoc_dma_accel.v:521$16.w[31:0]$418
+   214/392: $3\crc32_word$func$vsoc_dma_accel.v:521$16.c[31:0]$417
+   215/392: $3\crc32_word$func$vsoc_dma_accel.v:521$16.$result[31:0]$416
+   216/392: $3\issue$func$vsoc_dma_accel.v:385$15.dt[31:0]$415
+   217/392: $3\issue$func$vsoc_dma_accel.v:385$15.ad[63:0]$414
+   218/392: $3\wb_flags$func$vsoc_dma_accel.v:385$14.f[31:0]$413
+   219/392: $3\wb_flags$func$vsoc_dma_accel.v:385$14.$result[31:0]$412
+   220/392: $3\issue$func$vsoc_dma_accel.v:512$12.ad[63:0]$411
+   221/392: $3\issue$func$vsoc_dma_accel.v:385$11.dt[31:0]$410
+   222/392: $3\issue$func$vsoc_dma_accel.v:385$11.ad[63:0]$409
+   223/392: $3\wb_flags$func$vsoc_dma_accel.v:385$10.f[31:0]$408
+   224/392: $3\wb_flags$func$vsoc_dma_accel.v:385$10.$result[31:0]$407
+   225/392: $3\issue$func$vsoc_dma_accel.v:385$8.dt[31:0]$406
+   226/392: $3\issue$func$vsoc_dma_accel.v:385$8.ad[63:0]$405
+   227/392: $3\wb_flags$func$vsoc_dma_accel.v:385$7.f[31:0]$404
+   228/392: $3\wb_flags$func$vsoc_dma_accel.v:385$7.$result[31:0]$403
+   229/392: $3\issue$func$vsoc_dma_accel.v:496$4.ad[63:0]$402
+   230/392: $0\ring_base[58:0] [58:27]
+   231/392: $0\ring_base[58:0] [26:0]
+   232/392: $2\issue$func$vsoc_dma_accel.v:601$36.ad[63:0]$386
+   233/392: $2\wb_flags$func$vsoc_dma_accel.v:601$35.f[31:0]$385
+   234/392: $2\wb_flags$func$vsoc_dma_accel.v:601$35.$result[31:0]$384
+   235/392: $2\issue$func$vsoc_dma_accel.v:568$34.dt[31:0]$383
+   236/392: $2\issue$func$vsoc_dma_accel.v:568$34.ad[63:0]$382
+   237/392: $2\wb_flags$func$vsoc_dma_accel.v:568$33.e[3:0]$381
+   238/392: $2\wb_flags$func$vsoc_dma_accel.v:568$33.f[31:0]$380
+   239/392: $2\wb_flags$func$vsoc_dma_accel.v:568$33.$result[31:0]$379
+   240/392: $2\issue$func$vsoc_dma_accel.v:555$32.dt[31:0]$378
+   241/392: $2\issue$func$vsoc_dma_accel.v:555$32.ad[63:0]$377
+   242/392: $2\wb_flags$func$vsoc_dma_accel.v:555$31.f[31:0]$376
+   243/392: $2\wb_flags$func$vsoc_dma_accel.v:555$31.$result[31:0]$375
+   244/392: $2\issue$func$vsoc_dma_accel.v:385$30.dt[31:0]$374
+   245/392: $2\issue$func$vsoc_dma_accel.v:385$30.ad[63:0]$373
+   246/392: $2\wb_flags$func$vsoc_dma_accel.v:385$29.f[31:0]$372
+   247/392: $2\wb_flags$func$vsoc_dma_accel.v:385$29.$result[31:0]$371
+   248/392: $2\issue$func$vsoc_dma_accel.v:546$27.dt[31:0]$370
+   249/392: $2\issue$func$vsoc_dma_accel.v:546$27.ad[63:0]$369
+   250/392: $2\issue$func$vsoc_dma_accel.v:539$26.ad[63:0]$368
+   251/392: $2\issue$func$vsoc_dma_accel.v:534$25.dt[31:0]$367
+   252/392: $2\issue$func$vsoc_dma_accel.v:534$25.ad[63:0]$366
+   253/392: $2\issue$func$vsoc_dma_accel.v:385$24.dt[31:0]$365
+   254/392: $2\issue$func$vsoc_dma_accel.v:385$24.ad[63:0]$364
+   255/392: $2\wb_flags$func$vsoc_dma_accel.v:385$23.f[31:0]$363
+   256/392: $2\wb_flags$func$vsoc_dma_accel.v:385$23.$result[31:0]$362
+   257/392: $2\issue$func$vsoc_dma_accel.v:522$21.dt[31:0]$361
+   258/392: $2\issue$func$vsoc_dma_accel.v:522$21.ad[63:0]$360
+   259/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$20.x[31:0]$359
+   260/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$20.i[31:0]$358
+   261/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$20.b[7:0]$357
+   262/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$20.c[31:0]$356
+   263/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$20.$result[31:0]$355
+   264/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$19.x[31:0]$354
+   265/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$19.i[31:0]$353
+   266/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$19.b[7:0]$352
+   267/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$19.c[31:0]$351
+   268/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$19.$result[31:0]$350
+   269/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$18.x[31:0]$349
+   270/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$18.i[31:0]$348
+   271/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$18.b[7:0]$347
+   272/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$18.c[31:0]$346
+   273/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$18.$result[31:0]$345
+   274/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$17.x[31:0]$344
+   275/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$17.i[31:0]$343
+   276/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$17.b[7:0]$342
+   277/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$17.c[31:0]$341
+   278/392: $2\crc32_byte$func$vsoc_dma_accel.v:214$17.$result[31:0]$340
+   279/392: $2\crc32_word$func$vsoc_dma_accel.v:521$16.w[31:0]$339
+   280/392: $2\crc32_word$func$vsoc_dma_accel.v:521$16.c[31:0]$338
+   281/392: $2\crc32_word$func$vsoc_dma_accel.v:521$16.$result[31:0]$337
+   282/392: $2\issue$func$vsoc_dma_accel.v:385$15.dt[31:0]$336
+   283/392: $2\issue$func$vsoc_dma_accel.v:385$15.ad[63:0]$335
+   284/392: $2\wb_flags$func$vsoc_dma_accel.v:385$14.f[31:0]$334
+   285/392: $2\wb_flags$func$vsoc_dma_accel.v:385$14.$result[31:0]$333
+   286/392: $2\issue$func$vsoc_dma_accel.v:512$12.ad[63:0]$332
+   287/392: $2\issue$func$vsoc_dma_accel.v:385$11.dt[31:0]$331
+   288/392: $2\issue$func$vsoc_dma_accel.v:385$11.ad[63:0]$330
+   289/392: $2\wb_flags$func$vsoc_dma_accel.v:385$10.f[31:0]$329
+   290/392: $2\wb_flags$func$vsoc_dma_accel.v:385$10.$result[31:0]$328
+   291/392: $2\issue$func$vsoc_dma_accel.v:385$8.dt[31:0]$327
+   292/392: $2\issue$func$vsoc_dma_accel.v:385$8.ad[63:0]$326
+   293/392: $2\wb_flags$func$vsoc_dma_accel.v:385$7.f[31:0]$325
+   294/392: $2\wb_flags$func$vsoc_dma_accel.v:385$7.$result[31:0]$324
+   295/392: $2\issue$func$vsoc_dma_accel.v:496$4.ad[63:0]$323
+   296/392: $2\issue$func$vsoc_dma_accel.v:474$2.ad[63:0]$322
+   297/392: $1\issue$func$vsoc_dma_accel.v:601$36.dt[31:0]$321
+   298/392: $1\issue$func$vsoc_dma_accel.v:601$36.ad[63:0]$320
+   299/392: $1\wb_flags$func$vsoc_dma_accel.v:601$35.f[31:0]$319
+   300/392: $1\wb_flags$func$vsoc_dma_accel.v:601$35.$result[31:0]$318
+   301/392: $1\issue$func$vsoc_dma_accel.v:568$34.dt[31:0]$317
+   302/392: $1\issue$func$vsoc_dma_accel.v:568$34.ad[63:0]$316
+   303/392: $1\wb_flags$func$vsoc_dma_accel.v:568$33.e[3:0]$315
+   304/392: $1\wb_flags$func$vsoc_dma_accel.v:568$33.f[31:0]$314
+   305/392: $1\wb_flags$func$vsoc_dma_accel.v:568$33.$result[31:0]$313
+   306/392: $1\issue$func$vsoc_dma_accel.v:555$32.dt[31:0]$312
+   307/392: $1\issue$func$vsoc_dma_accel.v:555$32.ad[63:0]$311
+   308/392: $1\wb_flags$func$vsoc_dma_accel.v:555$31.f[31:0]$310
+   309/392: $1\wb_flags$func$vsoc_dma_accel.v:555$31.$result[31:0]$309
+   310/392: $1\issue$func$vsoc_dma_accel.v:385$30.dt[31:0]$308
+   311/392: $1\issue$func$vsoc_dma_accel.v:385$30.ad[63:0]$307
+   312/392: $1\wb_flags$func$vsoc_dma_accel.v:385$29.f[31:0]$306
+   313/392: $1\wb_flags$func$vsoc_dma_accel.v:385$29.$result[31:0]$305
+   314/392: $1\issue$func$vsoc_dma_accel.v:546$27.dt[31:0]$304
+   315/392: $1\issue$func$vsoc_dma_accel.v:546$27.ad[63:0]$303
+   316/392: $1\issue$func$vsoc_dma_accel.v:539$26.ad[63:0]$302
+   317/392: $1\issue$func$vsoc_dma_accel.v:534$25.dt[31:0]$301
+   318/392: $1\issue$func$vsoc_dma_accel.v:534$25.ad[63:0]$300
+   319/392: $1\issue$func$vsoc_dma_accel.v:385$24.dt[31:0]$299
+   320/392: $1\issue$func$vsoc_dma_accel.v:385$24.ad[63:0]$298
+   321/392: $1\wb_flags$func$vsoc_dma_accel.v:385$23.f[31:0]$297
+   322/392: $1\wb_flags$func$vsoc_dma_accel.v:385$23.$result[31:0]$296
+   323/392: $1\issue$func$vsoc_dma_accel.v:522$21.dt[31:0]$295
+   324/392: $1\issue$func$vsoc_dma_accel.v:522$21.ad[63:0]$294
+   325/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$20.x[31:0]$293
+   326/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$20.i[31:0]$292
+   327/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$20.b[7:0]$291
+   328/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$20.c[31:0]$290
+   329/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$20.$result[31:0]$289
+   330/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$19.x[31:0]$288
+   331/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$19.i[31:0]$287
+   332/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$19.b[7:0]$286
+   333/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$19.c[31:0]$285
+   334/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$19.$result[31:0]$284
+   335/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$18.x[31:0]$283
+   336/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$18.i[31:0]$282
+   337/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$18.b[7:0]$281
+   338/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$18.c[31:0]$280
+   339/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$18.$result[31:0]$279
+   340/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$17.x[31:0]$278
+   341/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$17.i[31:0]$277
+   342/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$17.b[7:0]$276
+   343/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$17.c[31:0]$275
+   344/392: $1\crc32_byte$func$vsoc_dma_accel.v:214$17.$result[31:0]$274
+   345/392: $1\crc32_word$func$vsoc_dma_accel.v:521$16.w[31:0]$273
+   346/392: $1\crc32_word$func$vsoc_dma_accel.v:521$16.c[31:0]$272
+   347/392: $1\crc32_word$func$vsoc_dma_accel.v:521$16.$result[31:0]$271
+   348/392: $1\issue$func$vsoc_dma_accel.v:385$15.dt[31:0]$270
+   349/392: $1\issue$func$vsoc_dma_accel.v:385$15.ad[63:0]$269
+   350/392: $1\wb_flags$func$vsoc_dma_accel.v:385$14.f[31:0]$268
+   351/392: $1\wb_flags$func$vsoc_dma_accel.v:385$14.$result[31:0]$267
+   352/392: $1\issue$func$vsoc_dma_accel.v:512$12.ad[63:0]$266
+   353/392: $1\issue$func$vsoc_dma_accel.v:385$11.dt[31:0]$265
+   354/392: $1\issue$func$vsoc_dma_accel.v:385$11.ad[63:0]$264
+   355/392: $1\wb_flags$func$vsoc_dma_accel.v:385$10.f[31:0]$263
+   356/392: $1\wb_flags$func$vsoc_dma_accel.v:385$10.$result[31:0]$262
+   357/392: $1\issue$func$vsoc_dma_accel.v:385$8.dt[31:0]$261
+   358/392: $1\issue$func$vsoc_dma_accel.v:385$8.ad[63:0]$260
+   359/392: $1\wb_flags$func$vsoc_dma_accel.v:385$7.f[31:0]$259
+   360/392: $1\wb_flags$func$vsoc_dma_accel.v:385$7.$result[31:0]$258
+   361/392: $1\issue$func$vsoc_dma_accel.v:496$4.ad[63:0]$257
+   362/392: $1\issue$func$vsoc_dma_accel.v:474$2.ad[63:0]$256
+   363/392: $0\waiting[0:0]
+   364/392: $0\stall_cnt[7:0]
+   365/392: $0\mreq_wdata[31:0]
+   366/392: $0\mreq_addr[63:0]
+   367/392: $0\mreq_write[0:0]
+   368/392: $0\mreq_valid[0:0]
+   369/392: $0\wd_cnt[20:0]
+   370/392: $0\dly_cnt[11:0]
+   371/392: $0\crc[31:0]
+   372/392: $0\off[16:0]
+   373/392: $0\d_flags[31:0]
+   374/392: $0\d_len[31:0]
+   375/392: $0\d_src[63:0] [63:32]
+   376/392: $5\issue$func$vsoc_dma_accel.v:496$4.ad[63:0]$472
+   377/392: $0\fw[2:0]
+   378/392: $0\desc_valid[0:0]
+   379/392: $0\err_mode[0:0]
+   380/392: $0\err[3:0]
+   381/392: $0\last_err[3:0]
+   382/392: $0\halted[0:0]
+   383/392: $0\state[3:0]
+   384/392: $0\done_count[31:0]
+   385/392: $0\crc_result[31:0]
+   386/392: $0\head[9:0]
+   387/392: $0\tail[9:0]
+   388/392: $0\ring_len[10:0]
+   389/392: $2\issue$func$vsoc_dma_accel.v:601$36.dt[31:0]$387
+   390/392: $0\wdog_timeout[15:0]
+   391/392: $0\wdog_en[0:0]
+   392/392: $0\ctrl_run[0:0]
+Creating decoders for process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:338$162'.
+     1/2: $0\csr_rsp_rdata[31:0]
+     2/2: $0\csr_rsp_valid[0:0]
+Creating decoders for process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:312$158'.
+     1/1: $1\rd_mux[31:0]
+Creating decoders for process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:294$154'.
+     1/3: $0\msi_req[0:0]
+     2/3: $0\irq_mask[2:0]
+     3/3: $0\irq_status[2:0]
+Creating decoders for process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:244$114'.
+     1/8: $0\gated_access[0:0]
+     2/8: $0\scratch[31:0]
+     3/8: $0\fault_inj[31:0]
+     4/8: $0\rst_done[0:0]
+     5/8: $0\rst_cnt[3:0]
+     6/8: $0\pll_lock[0:0]
+     7/8: $0\pll_cnt[7:0]
+     8/8: $0\clk_en_r[0:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\vsoc_dma_accel.\rd_mux' from process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:312$158'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\vsoc_dma_accel.\ctrl_run' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6649' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wdog_en' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6650' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wdog_timeout' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6651' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\ring_base' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6652' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\ring_len' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6653' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\tail' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6654' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\head' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6655' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc_result' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6656' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\done_count' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6657' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\state' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6658' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\halted' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6659' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\last_err' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6660' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\err' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6661' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\err_mode' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6662' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\desc_valid' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6663' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\fw' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6664' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\d_src' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6665' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\d_dst' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6666' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\d_len' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6667' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\d_flags' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6668' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\off' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6669' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6670' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\dly_cnt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6671' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wd_cnt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6672' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\mreq_valid' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6673' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\mreq_write' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6674' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\mreq_addr' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6675' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\mreq_wdata' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6676' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\stall_cnt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6677' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\waiting' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6678' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:474$2.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6679' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:496$4.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6680' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:385$7.$result' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6681' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:385$7.f' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6682' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:385$8.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6683' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:385$8.dt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6684' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:385$10.$result' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6685' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:385$10.f' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6686' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:385$11.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6687' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:385$11.dt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6688' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:512$12.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6689' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:385$14.$result' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6690' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:385$14.f' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6691' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:385$15.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6692' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:385$15.dt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6693' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_word$func$vsoc_dma_accel.v:521$16.$result' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6694' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_word$func$vsoc_dma_accel.v:521$16.c' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6695' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_word$func$vsoc_dma_accel.v:521$16.w' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6696' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$17.$result' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6697' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$17.c' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6698' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$17.b' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6699' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$17.i' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6700' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$17.x' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6701' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$18.$result' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6702' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$18.c' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6703' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$18.b' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6704' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$18.i' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6705' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$18.x' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6706' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$19.$result' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6707' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$19.c' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6708' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$19.b' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6709' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$19.i' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6710' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$19.x' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6711' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$20.$result' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6712' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$20.c' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6713' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$20.b' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6714' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$20.i' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6715' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\crc32_byte$func$vsoc_dma_accel.v:214$20.x' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6716' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:522$21.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6717' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:522$21.dt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6718' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:385$23.$result' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6719' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:385$23.f' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6720' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:385$24.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6721' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:385$24.dt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6722' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:534$25.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6723' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:534$25.dt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6724' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:539$26.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6725' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:546$27.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6726' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:546$27.dt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6727' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:385$29.$result' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6728' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:385$29.f' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6729' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:385$30.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6730' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:385$30.dt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6731' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:555$31.$result' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6732' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:555$31.f' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6733' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:555$32.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6734' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:555$32.dt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6735' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:568$33.$result' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6736' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:568$33.f' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6737' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:568$33.e' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6738' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:568$34.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6739' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:568$34.dt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6740' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:601$35.$result' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6741' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\wb_flags$func$vsoc_dma_accel.v:601$35.f' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6742' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:601$36.ad' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6743' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\issue$func$vsoc_dma_accel.v:601$36.dt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+  created $dff cell `$procdff$6744' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\csr_rsp_valid' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:338$162'.
+  created $dff cell `$procdff$6745' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\csr_rsp_rdata' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:338$162'.
+  created $dff cell `$procdff$6746' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\msi_req' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:294$154'.
+  created $dff cell `$procdff$6747' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\irq_status' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:294$154'.
+  created $dff cell `$procdff$6748' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\irq_mask' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:294$154'.
+  created $dff cell `$procdff$6749' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\clk_en_r' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:244$114'.
+  created $dff cell `$procdff$6750' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\pll_cnt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:244$114'.
+  created $dff cell `$procdff$6751' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\pll_lock' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:244$114'.
+  created $dff cell `$procdff$6752' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\rst_cnt' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:244$114'.
+  created $dff cell `$procdff$6753' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\rst_done' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:244$114'.
+  created $dff cell `$procdff$6754' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\gated_access' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:244$114'.
+  created $dff cell `$procdff$6755' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\fault_inj' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:244$114'.
+  created $dff cell `$procdff$6756' with positive edge clock.
+Creating register for signal `\vsoc_dma_accel.\scratch' using process `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:244$114'.
+  created $dff cell `$procdff$6757' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 41 empty switches in `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+Removing empty process `vsoc_dma_accel.$proc$vsoc_dma_accel.v:393$189'.
+Found and cleaned up 2 empty switches in `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:338$162'.
+Removing empty process `vsoc_dma_accel.$proc$vsoc_dma_accel.v:338$162'.
+Found and cleaned up 1 empty switch in `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:312$158'.
+Removing empty process `vsoc_dma_accel.$proc$vsoc_dma_accel.v:312$158'.
+Found and cleaned up 1 empty switch in `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:294$154'.
+Removing empty process `vsoc_dma_accel.$proc$vsoc_dma_accel.v:294$154'.
+Found and cleaned up 10 empty switches in `\vsoc_dma_accel.$proc$vsoc_dma_accel.v:244$114'.
+Removing empty process `vsoc_dma_accel.$proc$vsoc_dma_accel.v:244$114'.
+Cleaned up 55 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+<suppressed ~212 debug messages>
+
+2.3. Executing FLATTEN pass (flatten design).
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+Removed 1445 unused cells and 3267 unused wires.
+<suppressed ~1499 debug messages>
+
+2.6. Executing CHECK pass (checking for obvious problems).
+Checking module vsoc_dma_accel...
+Found and reported 0 problems.
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+<suppressed ~378 debug messages>
+Removed a total of 126 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vsoc_dma_accel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$6625: \pll_lock -> 1'1
+      Replacing known input bits on port A of cell $procmux$6623: \pll_lock -> 1'0
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~89 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vsoc_dma_accel.
+    New ctrl vector for $pmux cell $procmux$6053: $auto$opt_reduce.cc:134:opt_pmux$6825
+  Optimizing cells in module \vsoc_dma_accel.
+Performed a total of 2 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+<suppressed ~93 debug messages>
+Removed a total of 31 cells.
+
+2.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+Removed 0 unused cells and 158 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+<suppressed ~3 debug messages>
+
+2.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vsoc_dma_accel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~91 debug messages>
+
+2.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vsoc_dma_accel.
+    New ctrl vector for $pmux cell $procmux$5538: { $eq$vsoc_dma_accel.v:322$160_Y $procmux$3887_CMP $procmux$5580_CMP $procmux$5563_CMP $procmux$5550_CMP $auto$opt_reduce.cc:134:opt_pmux$6827 $procmux$5539_CMP }
+    New ctrl vector for $pmux cell $procmux$5787: { $eq$vsoc_dma_accel.v:322$160_Y $procmux$3887_CMP $procmux$5580_CMP $procmux$5563_CMP $procmux$5550_CMP $auto$opt_reduce.cc:134:opt_pmux$6829 $procmux$5539_CMP }
+    New ctrl vector for $pmux cell $procmux$5870: { $eq$vsoc_dma_accel.v:322$160_Y $procmux$3887_CMP $procmux$5580_CMP $procmux$5563_CMP $procmux$5550_CMP $auto$opt_reduce.cc:134:opt_pmux$6831 $procmux$5539_CMP }
+    New ctrl vector for $pmux cell $procmux$6213: { $eq$vsoc_dma_accel.v:322$160_Y $procmux$5580_CMP $auto$opt_reduce.cc:134:opt_pmux$6833 }
+    New ctrl vector for $pmux cell $procmux$6269: { $eq$vsoc_dma_accel.v:322$160_Y $procmux$5580_CMP $auto$opt_reduce.cc:134:opt_pmux$6835 $procmux$6270_CMP }
+  Optimizing cells in module \vsoc_dma_accel.
+Performed a total of 5 changes.
+
+2.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+2.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+
+2.7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vsoc_dma_accel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~91 debug messages>
+
+2.7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vsoc_dma_accel.
+Performed a total of 0 changes.
+
+2.7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+Removed a total of 0 cells.
+
+2.7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+
+2.7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+
+2.7.23. Finished OPT passes. (There is nothing left to do.)
+
+2.8. Executing FSM pass (extract and optimize FSM).
+
+2.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking vsoc_dma_accel.err as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking vsoc_dma_accel.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+2.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+
+2.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+Removed a total of 0 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vsoc_dma_accel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~91 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vsoc_dma_accel.
+Performed a total of 0 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+Removed a total of 0 cells.
+
+2.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$6757 ($dff) from module vsoc_dma_accel (D = $procmux$6594_Y, Q = \scratch, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$6836 ($sdff) from module vsoc_dma_accel (D = \csr_req_wdata, Q = \scratch).
+Adding SRST signal on $procdff$6756 ($dff) from module vsoc_dma_accel (D = $procmux$6599_Y, Q = \fault_inj, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$6838 ($sdff) from module vsoc_dma_accel (D = { 8'00000000 \csr_req_wdata [23:8] 3'000 \csr_req_wdata [4:0] }, Q = \fault_inj).
+Adding SRST signal on $procdff$6755 ($dff) from module vsoc_dma_accel (D = $or$vsoc_dma_accel.v:276$129_Y, Q = \gated_access, rval = 1'0).
+Adding SRST signal on $procdff$6754 ($dff) from module vsoc_dma_accel (D = $procmux$6606_Y, Q = \rst_done, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$6841 ($sdff) from module vsoc_dma_accel (D = 1'1, Q = \rst_done).
+Adding SRST signal on $procdff$6753 ($dff) from module vsoc_dma_accel (D = $procmux$6617_Y [3], Q = \rst_cnt [3], rval = 1'0).
+Adding SRST signal on $procdff$6753 ($dff) from module vsoc_dma_accel (D = $procmux$6614_Y [2:0], Q = \rst_cnt [2:0], rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$6850 ($sdff) from module vsoc_dma_accel (D = $sub$vsoc_dma_accel.v:271$124_Y [2:0], Q = \rst_cnt [2:0]).
+Adding EN signal on $auto$ff.cc:266:slice$6849 ($sdff) from module vsoc_dma_accel (D = $procmux$6617_Y [3], Q = \rst_cnt [3]).
+Adding SRST signal on $procdff$6752 ($dff) from module vsoc_dma_accel (D = $procmux$6625_Y, Q = \pll_lock, rval = 1'0).
+Adding SRST signal on $procdff$6751 ($dff) from module vsoc_dma_accel (D = $procmux$6636_Y, Q = \pll_cnt, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$6862 ($sdff) from module vsoc_dma_accel (D = $add$vsoc_dma_accel.v:263$119_Y, Q = \pll_cnt).
+Adding SRST signal on $procdff$6750 ($dff) from module vsoc_dma_accel (D = $procmux$6644_Y, Q = \clk_en_r, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$6872 ($sdff) from module vsoc_dma_accel (D = \csr_req_wdata [0], Q = \clk_en_r).
+Adding SRST signal on $procdff$6749 ($dff) from module vsoc_dma_accel (D = \irq_mask_nx, Q = \irq_mask, rval = 3'111).
+Adding SRST signal on $procdff$6748 ($dff) from module vsoc_dma_accel (D = \irq_st_nx, Q = \irq_status, rval = 3'000).
+Adding SRST signal on $procdff$6747 ($dff) from module vsoc_dma_accel (D = $and$vsoc_dma_accel.v:302$157_Y, Q = \msi_req, rval = 1'0).
+Adding SRST signal on $procdff$6746 ($dff) from module vsoc_dma_accel (D = $ternary$vsoc_dma_accel.v:346$165_Y, Q = \csr_rsp_rdata, rval = 0).
+Adding SRST signal on $procdff$6745 ($dff) from module vsoc_dma_accel (D = \csr_req_valid, Q = \csr_rsp_valid, rval = 1'0).
+Adding SRST signal on $procdff$6678 ($dff) from module vsoc_dma_accel (D = $procmux$5522_Y, Q = \waiting, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$6881 ($sdff) from module vsoc_dma_accel (D = $procmux$5520_Y, Q = \waiting).
+Adding SRST signal on $procdff$6677 ($dff) from module vsoc_dma_accel (D = $procmux$5607_Y, Q = \stall_cnt, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$6887 ($sdff) from module vsoc_dma_accel (D = $procmux$5605_Y, Q = \stall_cnt).
+Adding SRST signal on $procdff$6676 ($dff) from module vsoc_dma_accel (D = $procmux$5690_Y, Q = \mreq_wdata, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$6889 ($sdff) from module vsoc_dma_accel (D = $procmux$5688_Y, Q = \mreq_wdata).
+Adding SRST signal on $procdff$6675 ($dff) from module vsoc_dma_accel (D = $procmux$5773_Y, Q = \mreq_addr, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$6891 ($sdff) from module vsoc_dma_accel (D = $procmux$5771_Y, Q = \mreq_addr).
+Adding SRST signal on $procdff$6674 ($dff) from module vsoc_dma_accel (D = $procmux$5854_Y, Q = \mreq_write, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$6893 ($sdff) from module vsoc_dma_accel (D = $procmux$5852_Y, Q = \mreq_write).
+Adding SRST signal on $procdff$6673 ($dff) from module vsoc_dma_accel (D = $procmux$5935_Y, Q = \mreq_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$6895 ($sdff) from module vsoc_dma_accel (D = $procmux$5933_Y, Q = \mreq_valid).
+Adding SRST signal on $procdff$6672 ($dff) from module vsoc_dma_accel (D = $procmux$5946_Y, Q = \wd_cnt, rval = 21'000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$6897 ($sdff) from module vsoc_dma_accel (D = $procmux$5944_Y, Q = \wd_cnt).
+Adding SRST signal on $procdff$6671 ($dff) from module vsoc_dma_accel (D = $procmux$5972_Y, Q = \dly_cnt, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$6903 ($sdff) from module vsoc_dma_accel (D = $procmux$5957_Y, Q = \dly_cnt).
+Adding SRST signal on $procdff$6670 ($dff) from module vsoc_dma_accel (D = $procmux$6003_Y, Q = \crc, rval = 32'11111111111111111111111111111111).
+Adding EN signal on $auto$ff.cc:266:slice$6917 ($sdff) from module vsoc_dma_accel (D = $procmux$5991_Y, Q = \crc).
+Adding SRST signal on $procdff$6669 ($dff) from module vsoc_dma_accel (D = $procmux$6036_Y, Q = \off, rval = 17'00000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$6933 ($sdff) from module vsoc_dma_accel (D = $procmux$6024_Y, Q = \off).
+Adding SRST signal on $procdff$6668 ($dff) from module vsoc_dma_accel (D = $procmux$6066_Y, Q = \d_flags, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$6951 ($sdff) from module vsoc_dma_accel (D = \mem_rsp_rdata, Q = \d_flags).
+Adding SRST signal on $procdff$6667 ($dff) from module vsoc_dma_accel (D = $procmux$6092_Y, Q = \d_len, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$6959 ($sdff) from module vsoc_dma_accel (D = \mem_rsp_rdata, Q = \d_len).
+Adding SRST signal on $procdff$6666 ($dff) from module vsoc_dma_accel (D = { $procmux$3888_Y $procmux$3916_Y }, Q = \d_dst, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$6965 ($sdff) from module vsoc_dma_accel (D = \mem_rsp_rdata, Q = \d_dst [63:32]).
+Adding EN signal on $auto$ff.cc:266:slice$6965 ($sdff) from module vsoc_dma_accel (D = \mem_rsp_rdata, Q = \d_dst [31:0]).
+Adding SRST signal on $procdff$6665 ($dff) from module vsoc_dma_accel (D = { $procmux$6121_Y $procmux$3946_Y }, Q = \d_src, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$6976 ($sdff) from module vsoc_dma_accel (D = \mem_rsp_rdata, Q = \d_src [31:0]).
+Adding EN signal on $auto$ff.cc:266:slice$6976 ($sdff) from module vsoc_dma_accel (D = \mem_rsp_rdata, Q = \d_src [63:32]).
+Adding SRST signal on $procdff$6664 ($dff) from module vsoc_dma_accel (D = $procmux$6177_Y, Q = \fw, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$6987 ($sdff) from module vsoc_dma_accel (D = $procmux$6168_Y, Q = \fw).
+Adding SRST signal on $procdff$6663 ($dff) from module vsoc_dma_accel (D = $procmux$6197_Y, Q = \desc_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$7003 ($sdff) from module vsoc_dma_accel (D = $procmux$6194_Y, Q = \desc_valid).
+Adding SRST signal on $procdff$6662 ($dff) from module vsoc_dma_accel (D = $procmux$6256_Y, Q = \err_mode, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$7011 ($sdff) from module vsoc_dma_accel (D = $procmux$6254_Y, Q = \err_mode).
+Adding SRST signal on $procdff$6661 ($dff) from module vsoc_dma_accel (D = $procmux$6319_Y, Q = \err, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$7023 ($sdff) from module vsoc_dma_accel (D = $procmux$6317_Y, Q = \err).
+Adding SRST signal on $procdff$6660 ($dff) from module vsoc_dma_accel (D = $procmux$6328_Y, Q = \last_err, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$7039 ($sdff) from module vsoc_dma_accel (D = \err, Q = \last_err).
+Adding SRST signal on $procdff$6659 ($dff) from module vsoc_dma_accel (D = $procmux$6350_Y, Q = \halted, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$7043 ($sdff) from module vsoc_dma_accel (D = $procmux$6348_Y, Q = \halted).
+Adding SRST signal on $procdff$6658 ($dff) from module vsoc_dma_accel (D = $procmux$6435_Y, Q = \state, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$7045 ($sdff) from module vsoc_dma_accel (D = $procmux$6433_Y, Q = \state).
+Adding SRST signal on $procdff$6657 ($dff) from module vsoc_dma_accel (D = $procmux$6447_Y, Q = \done_count, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$7067 ($sdff) from module vsoc_dma_accel (D = $add$vsoc_dma_accel.v:579$797_Y, Q = \done_count).
+Adding SRST signal on $procdff$6656 ($dff) from module vsoc_dma_accel (D = $procmux$6459_Y, Q = \crc_result, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$7071 ($sdff) from module vsoc_dma_accel (D = \crc_out, Q = \crc_result).
+Adding SRST signal on $procdff$6655 ($dff) from module vsoc_dma_accel (D = $procmux$6477_Y, Q = \head, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$7075 ($sdff) from module vsoc_dma_accel (D = $procmux$6475_Y, Q = \head).
+Adding SRST signal on $procdff$6654 ($dff) from module vsoc_dma_accel (D = $procmux$6490_Y, Q = \tail, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$7077 ($sdff) from module vsoc_dma_accel (D = $procmux$6483_Y, Q = \tail).
+Adding SRST signal on $procdff$6653 ($dff) from module vsoc_dma_accel (D = $procmux$6503_Y, Q = \ring_len, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:266:slice$7085 ($sdff) from module vsoc_dma_accel (D = \csr_req_wdata [10:0], Q = \ring_len).
+Adding SRST signal on $procdff$6652 ($dff) from module vsoc_dma_accel (D = { $procmux$4909_Y $procmux$4924_Y }, Q = \ring_base, rval = 59'00000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$7091 ($sdff) from module vsoc_dma_accel (D = \csr_req_wdata [31:5], Q = \ring_base [26:0]).
+Adding EN signal on $auto$ff.cc:266:slice$7091 ($sdff) from module vsoc_dma_accel (D = \csr_req_wdata, Q = \ring_base [58:27]).
+Adding SRST signal on $procdff$6651 ($dff) from module vsoc_dma_accel (D = $procmux$6523_Y, Q = \wdog_timeout, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$7102 ($sdff) from module vsoc_dma_accel (D = \csr_req_wdata [31:16], Q = \wdog_timeout).
+Adding SRST signal on $procdff$6650 ($dff) from module vsoc_dma_accel (D = $procmux$6537_Y, Q = \wdog_en, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$7106 ($sdff) from module vsoc_dma_accel (D = \csr_req_wdata [1], Q = \wdog_en).
+Adding SRST signal on $procdff$6649 ($dff) from module vsoc_dma_accel (D = $procmux$6551_Y, Q = \ctrl_run, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$7110 ($sdff) from module vsoc_dma_accel (D = \csr_req_wdata [0], Q = \ctrl_run).
+Setting constant 0-bit at position 5 on $auto$ff.cc:266:slice$6839 ($sdffe) from module vsoc_dma_accel.
+Setting constant 0-bit at position 6 on $auto$ff.cc:266:slice$6839 ($sdffe) from module vsoc_dma_accel.
+Setting constant 0-bit at position 7 on $auto$ff.cc:266:slice$6839 ($sdffe) from module vsoc_dma_accel.
+Setting constant 0-bit at position 24 on $auto$ff.cc:266:slice$6839 ($sdffe) from module vsoc_dma_accel.
+Setting constant 0-bit at position 25 on $auto$ff.cc:266:slice$6839 ($sdffe) from module vsoc_dma_accel.
+Setting constant 0-bit at position 26 on $auto$ff.cc:266:slice$6839 ($sdffe) from module vsoc_dma_accel.
+Setting constant 0-bit at position 27 on $auto$ff.cc:266:slice$6839 ($sdffe) from module vsoc_dma_accel.
+Setting constant 0-bit at position 28 on $auto$ff.cc:266:slice$6839 ($sdffe) from module vsoc_dma_accel.
+Setting constant 0-bit at position 29 on $auto$ff.cc:266:slice$6839 ($sdffe) from module vsoc_dma_accel.
+Setting constant 0-bit at position 30 on $auto$ff.cc:266:slice$6839 ($sdffe) from module vsoc_dma_accel.
+Setting constant 0-bit at position 31 on $auto$ff.cc:266:slice$6839 ($sdffe) from module vsoc_dma_accel.
+
+2.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+Removed 136 unused cells and 133 unused wires.
+<suppressed ~137 debug messages>
+
+2.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+<suppressed ~11 debug messages>
+
+2.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vsoc_dma_accel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~66 debug messages>
+
+2.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vsoc_dma_accel.
+Performed a total of 0 changes.
+
+2.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+<suppressed ~75 debug messages>
+Removed a total of 25 cells.
+
+2.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+Removed 0 unused cells and 25 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+
+2.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vsoc_dma_accel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~66 debug messages>
+
+2.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vsoc_dma_accel.
+Performed a total of 0 changes.
+
+2.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+Removed a total of 0 cells.
+
+2.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+
+2.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+
+2.9.23. Finished OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 8 bits (of 12) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:123$49 ($eq).
+Removed top 8 bits (of 12) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:123$50 ($eq).
+Removed top 7 bits (of 12) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:124$52 ($eq).
+Removed top 7 bits (of 12) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:124$54 ($eq).
+Removed top 6 bits (of 12) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:125$56 ($eq).
+Removed top 6 bits (of 12) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:125$58 ($eq).
+Removed top 6 bits (of 12) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:126$60 ($eq).
+Removed top 6 bits (of 12) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:126$62 ($eq).
+Removed top 6 bits (of 12) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:127$64 ($eq).
+Removed top 9 bits (of 12) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:132$72 ($eq).
+Removed top 7 bits (of 12) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:133$74 ($eq).
+Removed top 7 bits (of 12) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:134$76 ($eq).
+Removed top 9 bits (of 10) from port B of cell vsoc_dma_accel.$sub$vsoc_dma_accel.v:170$78 ($sub).
+Removed top 9 bits (of 11) from port B of cell vsoc_dma_accel.$ge$vsoc_dma_accel.v:171$79 ($ge).
+Removed top 10 bits (of 11) from port B of cell vsoc_dma_accel.$sub$vsoc_dma_accel.v:172$82 ($sub).
+Removed top 49 bits (of 64) from port B of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:173$86 ($add).
+Removed top 31 bits (of 32) from mux cell vsoc_dma_accel.$ternary$vsoc_dma_accel.v:219$100 ($mux).
+Removed top 1 bits (of 4) from port B of cell vsoc_dma_accel.$ne$vsoc_dma_accel.v:237$110 ($ne).
+Removed top 1 bits (of 4) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:238$112 ($eq).
+Removed top 4 bits (of 8) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:262$118 ($eq).
+Removed top 7 bits (of 8) from port B of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:263$119 ($add).
+Removed top 3 bits (of 4) from port B of cell vsoc_dma_accel.$sub$vsoc_dma_accel.v:271$124 ($sub).
+Removed top 3 bits (of 4) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:272$125 ($eq).
+Removed top 6 bits (of 12) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:278$130 ($eq).
+Removed top 6 bits (of 12) from port B of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:279$133 ($eq).
+Removed top 1 bits (of 21) from port B of cell vsoc_dma_accel.$ge$vsoc_dma_accel.v:358$175 ($ge).
+Removed top 15 bits (of 32) from port B of cell vsoc_dma_accel.$gt$vsoc_dma_accel.v:360$184 ($gt).
+Removed top 7 bits (of 8) from port B of cell vsoc_dma_accel.$sub$vsoc_dma_accel.v:455$395 ($sub).
+Removed top 20 bits (of 21) from port B of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:459$400 ($add).
+Removed top 2 bits (of 3) from port B of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:495$475 ($add).
+Removed top 59 bits (of 64) from port B of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:496$477 ($add).
+Removed top 59 bits (of 64) from port B of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:385$502 ($add).
+Removed top 24 bits (of 32) from port B of cell vsoc_dma_accel.$xor$vsoc_dma_accel.v:202$580 ($xor).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6760 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6762 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6764 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6766 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6768 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6770 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6772 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6774 ($not).
+Removed top 24 bits (of 32) from port B of cell vsoc_dma_accel.$xor$vsoc_dma_accel.v:202$613 ($xor).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6776 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6778 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6780 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6782 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6784 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6786 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6788 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6790 ($not).
+Removed top 24 bits (of 32) from port B of cell vsoc_dma_accel.$xor$vsoc_dma_accel.v:202$646 ($xor).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6792 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6794 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6796 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6798 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6800 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6802 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6804 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6806 ($not).
+Removed top 24 bits (of 32) from port B of cell vsoc_dma_accel.$xor$vsoc_dma_accel.v:202$679 ($xor).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6808 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6810 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6812 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6814 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6816 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6818 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6820 ($not).
+Removed top 1 bits (of 14) from port A of cell vsoc_dma_accel.$auto$opt_expr.cc:706:replace_const_cells$6822 ($not).
+Removed top 47 bits (of 64) from port B of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:522$712 ($add).
+Removed top 15 bits (of 32) from port A of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:529$734 ($add).
+Removed top 29 bits (of 32) from port B of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:529$734 ($add).
+Removed top 14 bits (of 32) from port Y of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:529$734 ($add).
+Removed top 14 bits (of 32) from port A of cell vsoc_dma_accel.$eq$vsoc_dma_accel.v:529$735 ($eq).
+Removed top 59 bits (of 64) from port B of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:534$743 ($add).
+Removed top 14 bits (of 17) from port B of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:538$745 ($add).
+Removed top 47 bits (of 64) from port B of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:539$746 ($add).
+Removed top 61 bits (of 64) from port B of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:539$747 ($add).
+Removed top 11 bits (of 12) from port B of cell vsoc_dma_accel.$le$vsoc_dma_accel.v:545$749 ($le).
+Removed top 11 bits (of 12) from port B of cell vsoc_dma_accel.$sub$vsoc_dma_accel.v:549$754 ($sub).
+Removed top 1 bits (of 3) from port B of cell vsoc_dma_accel.$auto$opt_dff.cc:195:make_patterns_logic$7062 ($ne).
+Removed top 1 bits (of 4) from port B of cell vsoc_dma_accel.$ne$vsoc_dma_accel.v:576$793 ($ne).
+Removed top 9 bits (of 10) from port B of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:577$794 ($add).
+Removed top 31 bits (of 32) from port B of cell vsoc_dma_accel.$add$vsoc_dma_accel.v:579$797 ($add).
+Removed top 1 bits (of 3) from port B of cell vsoc_dma_accel.$procmux$3880_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell vsoc_dma_accel.$procmux$3887_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell vsoc_dma_accel.$procmux$3908_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vsoc_dma_accel.$procmux$5546_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vsoc_dma_accel.$procmux$5550_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vsoc_dma_accel.$procmux$5563_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell vsoc_dma_accel.$procmux$5570_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell vsoc_dma_accel.$procmux$5580_CMP0 ($eq).
+Removed top 25 bits (of 32) from mux cell vsoc_dma_accel.$procmux$5625 ($mux).
+Removed top 2 bits (of 3) from port B of cell vsoc_dma_accel.$procmux$6057_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vsoc_dma_accel.$procmux$6270_CMP0 ($eq).
+Removed top 1 bits (of 4) from mux cell vsoc_dma_accel.$procmux$6311 ($mux).
+Removed top 1 bits (of 4) from mux cell vsoc_dma_accel.$procmux$6313 ($mux).
+Removed top 1 bits (of 2) from port B of cell vsoc_dma_accel.$auto$opt_dff.cc:195:make_patterns_logic$7000 ($ne).
+Removed top 2 bits (of 4) from mux cell vsoc_dma_accel.$procmux$6382 ($mux).
+Removed top 1 bits (of 4) from mux cell vsoc_dma_accel.$procmux$6384 ($mux).
+Removed top 1 bits (of 4) from mux cell vsoc_dma_accel.$procmux$6387 ($mux).
+Removed top 2 bits (of 4) from mux cell vsoc_dma_accel.$procmux$6394 ($mux).
+Removed top 1 bits (of 4) from mux cell vsoc_dma_accel.$procmux$6400 ($mux).
+Removed top 1 bits (of 4) from mux cell vsoc_dma_accel.$procmux$6403 ($mux).
+Removed top 14 bits (of 32) from wire vsoc_dma_accel.$add$vsoc_dma_accel.v:529$734_Y.
+Removed top 1 bits (of 4) from wire vsoc_dma_accel.$procmux$6311_Y.
+Removed top 1 bits (of 4) from wire vsoc_dma_accel.$procmux$6313_Y.
+Removed top 2 bits (of 4) from wire vsoc_dma_accel.$procmux$6382_Y.
+Removed top 1 bits (of 4) from wire vsoc_dma_accel.$procmux$6384_Y.
+Removed top 1 bits (of 4) from wire vsoc_dma_accel.$procmux$6387_Y.
+Removed top 2 bits (of 4) from wire vsoc_dma_accel.$procmux$6394_Y.
+Removed top 1 bits (of 4) from wire vsoc_dma_accel.$procmux$6400_Y.
+Removed top 1 bits (of 4) from wire vsoc_dma_accel.$procmux$6403_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$581_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$585_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$589_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$593_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$597_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$601_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$605_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$609_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$614_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$618_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$622_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$626_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$630_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$634_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$638_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$642_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$647_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$651_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$655_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$659_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$663_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$667_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$671_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$675_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$680_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$684_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$688_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$692_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$696_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$700_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$704_Y.
+Removed top 1 bits (of 32) from wire vsoc_dma_accel.$shr$vsoc_dma_accel.v:204$708_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$588_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$592_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$596_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$604_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$608_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$617_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$621_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$625_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$629_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$633_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$641_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$662_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$666_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$670_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$683_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$687_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$691_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$695_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$699_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$703_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$ternary$vsoc_dma_accel.v:204$707_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$xor$vsoc_dma_accel.v:202$580_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$xor$vsoc_dma_accel.v:202$613_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$xor$vsoc_dma_accel.v:202$646_Y.
+Removed top 31 bits (of 32) from wire vsoc_dma_accel.$xor$vsoc_dma_accel.v:202$679_Y.
+Removed top 8 bits (of 32) from wire vsoc_dma_accel.fault_inj.
+Removed top 1 bits (of 21) from wire vsoc_dma_accel.wd_limit.
+
+2.11. Executing PEEPOPT pass (run peephole optimizers).
+
+2.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+Removed 0 unused cells and 68 unused wires.
+<suppressed ~1 debug messages>
+
+2.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module vsoc_dma_accel:
+  creating $macc model for $add$vsoc_dma_accel.v:173$86 ($add).
+  creating $macc model for $add$vsoc_dma_accel.v:263$119 ($add).
+  creating $macc model for $add$vsoc_dma_accel.v:385$502 ($add).
+  creating $macc model for $add$vsoc_dma_accel.v:459$400 ($add).
+  creating $macc model for $add$vsoc_dma_accel.v:495$475 ($add).
+  creating $macc model for $add$vsoc_dma_accel.v:496$477 ($add).
+  creating $macc model for $add$vsoc_dma_accel.v:522$712 ($add).
+  creating $macc model for $add$vsoc_dma_accel.v:529$734 ($add).
+  creating $macc model for $add$vsoc_dma_accel.v:534$743 ($add).
+  creating $macc model for $add$vsoc_dma_accel.v:538$745 ($add).
+  creating $macc model for $add$vsoc_dma_accel.v:539$746 ($add).
+  creating $macc model for $add$vsoc_dma_accel.v:539$747 ($add).
+  creating $macc model for $add$vsoc_dma_accel.v:577$794 ($add).
+  creating $macc model for $add$vsoc_dma_accel.v:579$797 ($add).
+  creating $macc model for $sub$vsoc_dma_accel.v:170$78 ($sub).
+  creating $macc model for $sub$vsoc_dma_accel.v:172$82 ($sub).
+  creating $macc model for $sub$vsoc_dma_accel.v:271$124 ($sub).
+  creating $macc model for $sub$vsoc_dma_accel.v:455$395 ($sub).
+  creating $macc model for $sub$vsoc_dma_accel.v:549$754 ($sub).
+  merging $macc model for $add$vsoc_dma_accel.v:539$746 into $add$vsoc_dma_accel.v:539$747.
+  creating $alu model for $macc $sub$vsoc_dma_accel.v:455$395.
+  creating $alu model for $macc $sub$vsoc_dma_accel.v:271$124.
+  creating $alu model for $macc $sub$vsoc_dma_accel.v:172$82.
+  creating $alu model for $macc $sub$vsoc_dma_accel.v:170$78.
+  creating $alu model for $macc $add$vsoc_dma_accel.v:579$797.
+  creating $alu model for $macc $add$vsoc_dma_accel.v:577$794.
+  creating $alu model for $macc $sub$vsoc_dma_accel.v:549$754.
+  creating $alu model for $macc $add$vsoc_dma_accel.v:538$745.
+  creating $alu model for $macc $add$vsoc_dma_accel.v:534$743.
+  creating $alu model for $macc $add$vsoc_dma_accel.v:529$734.
+  creating $alu model for $macc $add$vsoc_dma_accel.v:522$712.
+  creating $alu model for $macc $add$vsoc_dma_accel.v:496$477.
+  creating $alu model for $macc $add$vsoc_dma_accel.v:495$475.
+  creating $alu model for $macc $add$vsoc_dma_accel.v:459$400.
+  creating $alu model for $macc $add$vsoc_dma_accel.v:385$502.
+  creating $alu model for $macc $add$vsoc_dma_accel.v:263$119.
+  creating $alu model for $macc $add$vsoc_dma_accel.v:173$86.
+  creating $macc cell for $add$vsoc_dma_accel.v:539$747: $auto$alumacc.cc:365:replace_macc$7183
+  creating $alu model for $ge$vsoc_dma_accel.v:171$79 ($ge): new $alu
+  creating $alu model for $ge$vsoc_dma_accel.v:358$175 ($ge): new $alu
+  creating $alu model for $gt$vsoc_dma_accel.v:360$184 ($gt): new $alu
+  creating $alu model for $le$vsoc_dma_accel.v:171$80 ($le): new $alu
+  creating $alu model for $le$vsoc_dma_accel.v:545$749 ($le): new $alu
+  creating $alu cell for $le$vsoc_dma_accel.v:545$749: $auto$alumacc.cc:485:replace_alu$7189
+  creating $alu cell for $le$vsoc_dma_accel.v:171$80: $auto$alumacc.cc:485:replace_alu$7202
+  creating $alu cell for $gt$vsoc_dma_accel.v:360$184: $auto$alumacc.cc:485:replace_alu$7211
+  creating $alu cell for $ge$vsoc_dma_accel.v:358$175: $auto$alumacc.cc:485:replace_alu$7216
+  creating $alu cell for $ge$vsoc_dma_accel.v:171$79: $auto$alumacc.cc:485:replace_alu$7225
+  creating $alu cell for $add$vsoc_dma_accel.v:173$86: $auto$alumacc.cc:485:replace_alu$7234
+  creating $alu cell for $add$vsoc_dma_accel.v:263$119: $auto$alumacc.cc:485:replace_alu$7237
+  creating $alu cell for $add$vsoc_dma_accel.v:385$502: $auto$alumacc.cc:485:replace_alu$7240
+  creating $alu cell for $add$vsoc_dma_accel.v:459$400: $auto$alumacc.cc:485:replace_alu$7243
+  creating $alu cell for $add$vsoc_dma_accel.v:495$475: $auto$alumacc.cc:485:replace_alu$7246
+  creating $alu cell for $add$vsoc_dma_accel.v:496$477: $auto$alumacc.cc:485:replace_alu$7249
+  creating $alu cell for $add$vsoc_dma_accel.v:522$712: $auto$alumacc.cc:485:replace_alu$7252
+  creating $alu cell for $add$vsoc_dma_accel.v:534$743: $auto$alumacc.cc:485:replace_alu$7255
+  creating $alu cell for $add$vsoc_dma_accel.v:529$734: $auto$alumacc.cc:485:replace_alu$7258
+  creating $alu cell for $add$vsoc_dma_accel.v:538$745: $auto$alumacc.cc:485:replace_alu$7261
+  creating $alu cell for $sub$vsoc_dma_accel.v:549$754: $auto$alumacc.cc:485:replace_alu$7264
+  creating $alu cell for $add$vsoc_dma_accel.v:577$794: $auto$alumacc.cc:485:replace_alu$7267
+  creating $alu cell for $add$vsoc_dma_accel.v:579$797: $auto$alumacc.cc:485:replace_alu$7270
+  creating $alu cell for $sub$vsoc_dma_accel.v:170$78: $auto$alumacc.cc:485:replace_alu$7273
+  creating $alu cell for $sub$vsoc_dma_accel.v:172$82: $auto$alumacc.cc:485:replace_alu$7276
+  creating $alu cell for $sub$vsoc_dma_accel.v:271$124: $auto$alumacc.cc:485:replace_alu$7279
+  creating $alu cell for $sub$vsoc_dma_accel.v:455$395: $auto$alumacc.cc:485:replace_alu$7282
+  created 22 $alu and 1 $macc cells.
+
+2.14. Executing SHARE pass (SAT-based resource sharing).
+
+2.15. Executing OPT pass (performing simple optimizations).
+
+2.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+
+2.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+Removed a total of 0 cells.
+
+2.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vsoc_dma_accel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~66 debug messages>
+
+2.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vsoc_dma_accel.
+Performed a total of 0 changes.
+
+2.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+Removed a total of 0 cells.
+
+2.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+Removed 1 unused cells and 6 unused wires.
+<suppressed ~2 debug messages>
+
+2.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+
+2.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vsoc_dma_accel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~66 debug messages>
+
+2.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vsoc_dma_accel.
+Performed a total of 0 changes.
+
+2.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+Removed a total of 0 cells.
+
+2.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+
+2.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+
+2.15.16. Finished OPT passes. (There is nothing left to do.)
+
+2.16. Executing MEMORY pass.
+
+2.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+
+2.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+
+2.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+
+2.18. Executing OPT pass (performing simple optimizations).
+
+2.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+<suppressed ~301 debug messages>
+
+2.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+2.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:266:slice$6934 ($sdffe) from module vsoc_dma_accel (D = $procmux$6024_Y [1:0], Q = \off [1:0]).
+
+2.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+Removed 1 unused cells and 140 unused wires.
+<suppressed ~3 debug messages>
+
+2.18.5. Rerunning OPT passes. (Removed registers in this run.)
+
+2.18.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+<suppressed ~2 debug messages>
+
+2.18.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+Removed a total of 0 cells.
+
+2.18.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.18.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+
+2.18.10. Finished fast OPT passes.
+
+2.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.20. Executing OPT pass (performing simple optimizations).
+
+2.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+
+2.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+Removed a total of 0 cells.
+
+2.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vsoc_dma_accel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~65 debug messages>
+
+2.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vsoc_dma_accel.
+    New input vector for $reduce_and cell $auto$opt_dff.cc:220:make_patterns_logic$7451: { $auto$opt_dff.cc:194:make_patterns_logic$6947 $auto$opt_dff.cc:194:make_patterns_logic$6935 $auto$opt_dff.cc:194:make_patterns_logic$6925 $auto$opt_dff.cc:194:make_patterns_logic$6923 $auto$opt_dff.cc:194:make_patterns_logic$6921 $auto$opt_dff.cc:194:make_patterns_logic$6911 $auto$opt_dff.cc:194:make_patterns_logic$6909 $auto$opt_dff.cc:194:make_patterns_logic$7448 \eng_ce }
+    Consolidated identical input bits for $mux cell $procmux$5625:
+      Old ports: A={ 5'00001 \d_flags [1] 1'0 }, B={ 5'10001 \d_flags [1] 1'0 }, Y=$procmux$5625_Y [6:0]
+      New ports: A=1'0, B=1'1, Y=$procmux$5625_Y [6]
+      New connections: $procmux$5625_Y [5:0] = { 4'0001 \d_flags [1] 1'0 }
+    Consolidated identical input bits for $mux cell $procmux$5655:
+      Old ports: A=0, B={ \d_flags [31:8] 6'001101 \d_flags [1] 1'0 }, Y=$procmux$5655_Y
+      New ports: A=26'00000000000000000000000000, B={ \d_flags [31:8] 1'1 \d_flags [1] }, Y={ $procmux$5655_Y [31:8] $procmux$5655_Y [2:1] }
+      New connections: { $procmux$5655_Y [7:3] $procmux$5655_Y [0] } = { 2'00 $procmux$5655_Y [2] $procmux$5655_Y [2] 2'00 }
+    Consolidated identical input bits for $mux cell $procmux$6024:
+      Old ports: A=17'00000000000000000, B={ $add$vsoc_dma_accel.v:538$745_Y [16:2] 2'x }, Y=$procmux$6024_Y
+      New ports: A=16'0000000000000000, B={ $add$vsoc_dma_accel.v:538$745_Y [16:2] 1'x }, Y={ $procmux$6024_Y [16:2] $procmux$6024_Y [0] }
+      New connections: $procmux$6024_Y [1] = $procmux$6024_Y [0]
+    New ctrl vector for $pmux cell $procmux$6213: $auto$opt_reduce.cc:134:opt_pmux$7454
+    New ctrl vector for $pmux cell $procmux$6269: { $procmux$5580_CMP $auto$opt_reduce.cc:134:opt_pmux$7456 }
+    Consolidated identical input bits for $mux cell $procmux$6296:
+      Old ports: A=4'0011, B=4'0010, Y=$procmux$6296_Y
+      New ports: A=1'1, B=1'0, Y=$procmux$6296_Y [0]
+      New connections: $procmux$6296_Y [3:1] = 3'001
+    Consolidated identical input bits for $mux cell $procmux$6311:
+      Old ports: A=3'110, B=3'000, Y=$auto$wreduce.cc:461:run$7116 [2:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:461:run$7116 [1]
+      New connections: { $auto$wreduce.cc:461:run$7116 [2] $auto$wreduce.cc:461:run$7116 [0] } = { $auto$wreduce.cc:461:run$7116 [1] 1'0 }
+    Consolidated identical input bits for $mux cell $procmux$6360:
+      Old ports: A=4'1000, B=4'0111, Y=$procmux$6360_Y
+      New ports: A=2'10, B=2'01, Y={ $procmux$6360_Y [3] $procmux$6360_Y [0] }
+      New connections: $procmux$6360_Y [2:1] = { $procmux$6360_Y [0] $procmux$6360_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$6394:
+      Old ports: A=2'00, B=2'11, Y=$auto$wreduce.cc:461:run$7121 [1:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$7121 [0]
+      New connections: $auto$wreduce.cc:461:run$7121 [1] = $auto$wreduce.cc:461:run$7121 [0]
+    Consolidated identical input bits for $mux cell $procmux$6400:
+      Old ports: A=3'011, B=3'111, Y=$auto$wreduce.cc:461:run$7122 [2:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$7122 [2]
+      New connections: $auto$wreduce.cc:461:run$7122 [1:0] = 2'11
+    Consolidated identical input bits for $mux cell $procmux$6414:
+      Old ports: A=4'0010, B=4'1000, Y=$procmux$6414_Y
+      New ports: A=2'01, B=2'10, Y={ $procmux$6414_Y [3] $procmux$6414_Y [1] }
+      New connections: { $procmux$6414_Y [2] $procmux$6414_Y [0] } = 2'00
+    Consolidated identical input bits for $mux cell $procmux$6421:
+      Old ports: A=4'1000, B=4'0001, Y=$procmux$6421_Y
+      New ports: A=2'10, B=2'01, Y={ $procmux$6421_Y [3] $procmux$6421_Y [0] }
+      New connections: $procmux$6421_Y [2:1] = 2'00
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$584:
+      Old ports: A={ 1'0 \crc [31:8] $auto$opt_expr.cc:205:group_cell_inputs$7305 [7:1] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7308 [12:11] \crc [29] $auto$opt_expr.cc:205:group_cell_inputs$7308 [10:9] \crc [26] $auto$opt_expr.cc:205:group_cell_inputs$7308 [8:7] \crc [23] $auto$opt_expr.cc:205:group_cell_inputs$7308 [6:4] \crc [19:17] $auto$opt_expr.cc:205:group_cell_inputs$7308 [3] \crc [15:11] $auto$opt_expr.cc:205:group_cell_inputs$7308 [2:1] \crc [8] $auto$opt_expr.cc:205:group_cell_inputs$7305 [7] $auto$opt_expr.cc:205:group_cell_inputs$7308 [0] $auto$opt_expr.cc:205:group_cell_inputs$7305 [5:1] }, Y={ $auto$wreduce.cc:461:run$7125 [30:0] $ternary$vsoc_dma_accel.v:204$584_Y [0] }
+      New ports: A={ 1'0 \crc [31:30] \crc [28:27] \crc [25:24] \crc [22:20] \crc [16] \crc [10:9] $auto$opt_expr.cc:205:group_cell_inputs$7305 [6] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7308 }, Y={ $auto$wreduce.cc:461:run$7125 [30:28] $auto$wreduce.cc:461:run$7125 [26:25] $auto$wreduce.cc:461:run$7125 [23:22] $auto$wreduce.cc:461:run$7125 [20:18] $auto$wreduce.cc:461:run$7125 [14] $auto$wreduce.cc:461:run$7125 [8:7] $auto$wreduce.cc:461:run$7125 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7125 [27] $auto$wreduce.cc:461:run$7125 [24] $auto$wreduce.cc:461:run$7125 [21] $auto$wreduce.cc:461:run$7125 [17:15] $auto$wreduce.cc:461:run$7125 [13:9] $auto$wreduce.cc:461:run$7125 [6:5] $auto$wreduce.cc:461:run$7125 [3:0] $ternary$vsoc_dma_accel.v:204$584_Y [0] } = { \crc [29] \crc [26] \crc [23] \crc [19:17] \crc [15:11] \crc [8] $auto$opt_expr.cc:205:group_cell_inputs$7305 [7] $auto$opt_expr.cc:205:group_cell_inputs$7305 [5:1] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$588:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7125 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7312 [12:11] $auto$wreduce.cc:461:run$7125 [28] $auto$opt_expr.cc:205:group_cell_inputs$7312 [10:9] $auto$wreduce.cc:461:run$7125 [25] $auto$opt_expr.cc:205:group_cell_inputs$7312 [8:7] $auto$wreduce.cc:461:run$7125 [22] $auto$opt_expr.cc:205:group_cell_inputs$7312 [6:4] $auto$wreduce.cc:461:run$7125 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7312 [3] $auto$wreduce.cc:461:run$7125 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7312 [2:1] $auto$wreduce.cc:461:run$7125 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7312 [0] $auto$wreduce.cc:461:run$7125 [4:0] }, Y={ $auto$wreduce.cc:461:run$7126 [30:0] $auto$wreduce.cc:461:run$7156 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7125 [30:29] $auto$wreduce.cc:461:run$7125 [27:26] $auto$wreduce.cc:461:run$7125 [24:23] $auto$wreduce.cc:461:run$7125 [21:19] $auto$wreduce.cc:461:run$7125 [15] $auto$wreduce.cc:461:run$7125 [9:8] $auto$wreduce.cc:461:run$7125 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7312 }, Y={ $auto$wreduce.cc:461:run$7126 [30:28] $auto$wreduce.cc:461:run$7126 [26:25] $auto$wreduce.cc:461:run$7126 [23:22] $auto$wreduce.cc:461:run$7126 [20:18] $auto$wreduce.cc:461:run$7126 [14] $auto$wreduce.cc:461:run$7126 [8:7] $auto$wreduce.cc:461:run$7126 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7126 [27] $auto$wreduce.cc:461:run$7126 [24] $auto$wreduce.cc:461:run$7126 [21] $auto$wreduce.cc:461:run$7126 [17:15] $auto$wreduce.cc:461:run$7126 [13:9] $auto$wreduce.cc:461:run$7126 [6:5] $auto$wreduce.cc:461:run$7126 [3:0] $auto$wreduce.cc:461:run$7156 [0] } = { $auto$wreduce.cc:461:run$7125 [28] $auto$wreduce.cc:461:run$7125 [25] $auto$wreduce.cc:461:run$7125 [22] $auto$wreduce.cc:461:run$7125 [18:16] $auto$wreduce.cc:461:run$7125 [14:10] $auto$wreduce.cc:461:run$7125 [7:6] $auto$wreduce.cc:461:run$7125 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$592:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7126 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7318 [12:11] $auto$wreduce.cc:461:run$7126 [28] $auto$opt_expr.cc:205:group_cell_inputs$7318 [10:9] $auto$wreduce.cc:461:run$7126 [25] $auto$opt_expr.cc:205:group_cell_inputs$7318 [8:7] $auto$wreduce.cc:461:run$7126 [22] $auto$opt_expr.cc:205:group_cell_inputs$7318 [6:4] $auto$wreduce.cc:461:run$7126 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7318 [3] $auto$wreduce.cc:461:run$7126 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7318 [2:1] $auto$wreduce.cc:461:run$7126 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7318 [0] $auto$wreduce.cc:461:run$7126 [4:0] }, Y={ $auto$wreduce.cc:461:run$7127 [30:0] $auto$wreduce.cc:461:run$7157 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7126 [30:29] $auto$wreduce.cc:461:run$7126 [27:26] $auto$wreduce.cc:461:run$7126 [24:23] $auto$wreduce.cc:461:run$7126 [21:19] $auto$wreduce.cc:461:run$7126 [15] $auto$wreduce.cc:461:run$7126 [9:8] $auto$wreduce.cc:461:run$7126 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7318 }, Y={ $auto$wreduce.cc:461:run$7127 [30:28] $auto$wreduce.cc:461:run$7127 [26:25] $auto$wreduce.cc:461:run$7127 [23:22] $auto$wreduce.cc:461:run$7127 [20:18] $auto$wreduce.cc:461:run$7127 [14] $auto$wreduce.cc:461:run$7127 [8:7] $auto$wreduce.cc:461:run$7127 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7127 [27] $auto$wreduce.cc:461:run$7127 [24] $auto$wreduce.cc:461:run$7127 [21] $auto$wreduce.cc:461:run$7127 [17:15] $auto$wreduce.cc:461:run$7127 [13:9] $auto$wreduce.cc:461:run$7127 [6:5] $auto$wreduce.cc:461:run$7127 [3:0] $auto$wreduce.cc:461:run$7157 [0] } = { $auto$wreduce.cc:461:run$7126 [28] $auto$wreduce.cc:461:run$7126 [25] $auto$wreduce.cc:461:run$7126 [22] $auto$wreduce.cc:461:run$7126 [18:16] $auto$wreduce.cc:461:run$7126 [14:10] $auto$wreduce.cc:461:run$7126 [7:6] $auto$wreduce.cc:461:run$7126 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$596:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7127 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7322 [12:11] $auto$wreduce.cc:461:run$7127 [28] $auto$opt_expr.cc:205:group_cell_inputs$7322 [10:9] $auto$wreduce.cc:461:run$7127 [25] $auto$opt_expr.cc:205:group_cell_inputs$7322 [8:7] $auto$wreduce.cc:461:run$7127 [22] $auto$opt_expr.cc:205:group_cell_inputs$7322 [6:4] $auto$wreduce.cc:461:run$7127 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7322 [3] $auto$wreduce.cc:461:run$7127 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7322 [2:1] $auto$wreduce.cc:461:run$7127 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7322 [0] $auto$wreduce.cc:461:run$7127 [4:0] }, Y={ $auto$wreduce.cc:461:run$7128 [30:0] $auto$wreduce.cc:461:run$7158 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7127 [30:29] $auto$wreduce.cc:461:run$7127 [27:26] $auto$wreduce.cc:461:run$7127 [24:23] $auto$wreduce.cc:461:run$7127 [21:19] $auto$wreduce.cc:461:run$7127 [15] $auto$wreduce.cc:461:run$7127 [9:8] $auto$wreduce.cc:461:run$7127 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7322 }, Y={ $auto$wreduce.cc:461:run$7128 [30:28] $auto$wreduce.cc:461:run$7128 [26:25] $auto$wreduce.cc:461:run$7128 [23:22] $auto$wreduce.cc:461:run$7128 [20:18] $auto$wreduce.cc:461:run$7128 [14] $auto$wreduce.cc:461:run$7128 [8:7] $auto$wreduce.cc:461:run$7128 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7128 [27] $auto$wreduce.cc:461:run$7128 [24] $auto$wreduce.cc:461:run$7128 [21] $auto$wreduce.cc:461:run$7128 [17:15] $auto$wreduce.cc:461:run$7128 [13:9] $auto$wreduce.cc:461:run$7128 [6:5] $auto$wreduce.cc:461:run$7128 [3:0] $auto$wreduce.cc:461:run$7158 [0] } = { $auto$wreduce.cc:461:run$7127 [28] $auto$wreduce.cc:461:run$7127 [25] $auto$wreduce.cc:461:run$7127 [22] $auto$wreduce.cc:461:run$7127 [18:16] $auto$wreduce.cc:461:run$7127 [14:10] $auto$wreduce.cc:461:run$7127 [7:6] $auto$wreduce.cc:461:run$7127 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$600:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7128 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7326 [12:11] $auto$wreduce.cc:461:run$7128 [28] $auto$opt_expr.cc:205:group_cell_inputs$7326 [10:9] $auto$wreduce.cc:461:run$7128 [25] $auto$opt_expr.cc:205:group_cell_inputs$7326 [8:7] $auto$wreduce.cc:461:run$7128 [22] $auto$opt_expr.cc:205:group_cell_inputs$7326 [6:4] $auto$wreduce.cc:461:run$7128 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7326 [3] $auto$wreduce.cc:461:run$7128 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7326 [2:1] $auto$wreduce.cc:461:run$7128 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7326 [0] $auto$wreduce.cc:461:run$7128 [4:0] }, Y={ $auto$wreduce.cc:461:run$7129 [30:0] $ternary$vsoc_dma_accel.v:204$600_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7128 [30:29] $auto$wreduce.cc:461:run$7128 [27:26] $auto$wreduce.cc:461:run$7128 [24:23] $auto$wreduce.cc:461:run$7128 [21:19] $auto$wreduce.cc:461:run$7128 [15] $auto$wreduce.cc:461:run$7128 [9:8] $auto$wreduce.cc:461:run$7128 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7326 }, Y={ $auto$wreduce.cc:461:run$7129 [30:28] $auto$wreduce.cc:461:run$7129 [26:25] $auto$wreduce.cc:461:run$7129 [23:22] $auto$wreduce.cc:461:run$7129 [20:18] $auto$wreduce.cc:461:run$7129 [14] $auto$wreduce.cc:461:run$7129 [8:7] $auto$wreduce.cc:461:run$7129 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7129 [27] $auto$wreduce.cc:461:run$7129 [24] $auto$wreduce.cc:461:run$7129 [21] $auto$wreduce.cc:461:run$7129 [17:15] $auto$wreduce.cc:461:run$7129 [13:9] $auto$wreduce.cc:461:run$7129 [6:5] $auto$wreduce.cc:461:run$7129 [3:0] $ternary$vsoc_dma_accel.v:204$600_Y [0] } = { $auto$wreduce.cc:461:run$7128 [28] $auto$wreduce.cc:461:run$7128 [25] $auto$wreduce.cc:461:run$7128 [22] $auto$wreduce.cc:461:run$7128 [18:16] $auto$wreduce.cc:461:run$7128 [14:10] $auto$wreduce.cc:461:run$7128 [7:6] $auto$wreduce.cc:461:run$7128 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$604:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7129 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7330 [12:11] $auto$wreduce.cc:461:run$7129 [28] $auto$opt_expr.cc:205:group_cell_inputs$7330 [10:9] $auto$wreduce.cc:461:run$7129 [25] $auto$opt_expr.cc:205:group_cell_inputs$7330 [8:7] $auto$wreduce.cc:461:run$7129 [22] $auto$opt_expr.cc:205:group_cell_inputs$7330 [6:4] $auto$wreduce.cc:461:run$7129 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7330 [3] $auto$wreduce.cc:461:run$7129 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7330 [2:1] $auto$wreduce.cc:461:run$7129 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7330 [0] $auto$wreduce.cc:461:run$7129 [4:0] }, Y={ $auto$wreduce.cc:461:run$7130 [30:0] $auto$wreduce.cc:461:run$7159 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7129 [30:29] $auto$wreduce.cc:461:run$7129 [27:26] $auto$wreduce.cc:461:run$7129 [24:23] $auto$wreduce.cc:461:run$7129 [21:19] $auto$wreduce.cc:461:run$7129 [15] $auto$wreduce.cc:461:run$7129 [9:8] $auto$wreduce.cc:461:run$7129 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7330 }, Y={ $auto$wreduce.cc:461:run$7130 [30:28] $auto$wreduce.cc:461:run$7130 [26:25] $auto$wreduce.cc:461:run$7130 [23:22] $auto$wreduce.cc:461:run$7130 [20:18] $auto$wreduce.cc:461:run$7130 [14] $auto$wreduce.cc:461:run$7130 [8:7] $auto$wreduce.cc:461:run$7130 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7130 [27] $auto$wreduce.cc:461:run$7130 [24] $auto$wreduce.cc:461:run$7130 [21] $auto$wreduce.cc:461:run$7130 [17:15] $auto$wreduce.cc:461:run$7130 [13:9] $auto$wreduce.cc:461:run$7130 [6:5] $auto$wreduce.cc:461:run$7130 [3:0] $auto$wreduce.cc:461:run$7159 [0] } = { $auto$wreduce.cc:461:run$7129 [28] $auto$wreduce.cc:461:run$7129 [25] $auto$wreduce.cc:461:run$7129 [22] $auto$wreduce.cc:461:run$7129 [18:16] $auto$wreduce.cc:461:run$7129 [14:10] $auto$wreduce.cc:461:run$7129 [7:6] $auto$wreduce.cc:461:run$7129 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$608:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7130 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7334 [12:11] $auto$wreduce.cc:461:run$7130 [28] $auto$opt_expr.cc:205:group_cell_inputs$7334 [10:9] $auto$wreduce.cc:461:run$7130 [25] $auto$opt_expr.cc:205:group_cell_inputs$7334 [8:7] $auto$wreduce.cc:461:run$7130 [22] $auto$opt_expr.cc:205:group_cell_inputs$7334 [6:4] $auto$wreduce.cc:461:run$7130 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7334 [3] $auto$wreduce.cc:461:run$7130 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7334 [2:1] $auto$wreduce.cc:461:run$7130 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7334 [0] $auto$wreduce.cc:461:run$7130 [4:0] }, Y={ $auto$wreduce.cc:461:run$7131 [30:0] $auto$wreduce.cc:461:run$7160 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7130 [30:29] $auto$wreduce.cc:461:run$7130 [27:26] $auto$wreduce.cc:461:run$7130 [24:23] $auto$wreduce.cc:461:run$7130 [21:19] $auto$wreduce.cc:461:run$7130 [15] $auto$wreduce.cc:461:run$7130 [9:8] $auto$wreduce.cc:461:run$7130 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7334 }, Y={ $auto$wreduce.cc:461:run$7131 [30:28] $auto$wreduce.cc:461:run$7131 [26:25] $auto$wreduce.cc:461:run$7131 [23:22] $auto$wreduce.cc:461:run$7131 [20:18] $auto$wreduce.cc:461:run$7131 [14] $auto$wreduce.cc:461:run$7131 [8:7] $auto$wreduce.cc:461:run$7131 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7131 [27] $auto$wreduce.cc:461:run$7131 [24] $auto$wreduce.cc:461:run$7131 [21] $auto$wreduce.cc:461:run$7131 [17:15] $auto$wreduce.cc:461:run$7131 [13:9] $auto$wreduce.cc:461:run$7131 [6:5] $auto$wreduce.cc:461:run$7131 [3:0] $auto$wreduce.cc:461:run$7160 [0] } = { $auto$wreduce.cc:461:run$7130 [28] $auto$wreduce.cc:461:run$7130 [25] $auto$wreduce.cc:461:run$7130 [22] $auto$wreduce.cc:461:run$7130 [18:16] $auto$wreduce.cc:461:run$7130 [14:10] $auto$wreduce.cc:461:run$7130 [7:6] $auto$wreduce.cc:461:run$7130 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$612:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7131 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7338 [12:11] $auto$wreduce.cc:461:run$7131 [28] $auto$opt_expr.cc:205:group_cell_inputs$7338 [10:9] $auto$wreduce.cc:461:run$7131 [25] $auto$opt_expr.cc:205:group_cell_inputs$7338 [8:7] $auto$wreduce.cc:461:run$7131 [22] $auto$opt_expr.cc:205:group_cell_inputs$7338 [6:4] $auto$wreduce.cc:461:run$7131 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7338 [3] $auto$wreduce.cc:461:run$7131 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7338 [2:1] $auto$wreduce.cc:461:run$7131 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7338 [0] $auto$wreduce.cc:461:run$7131 [4:0] }, Y={ $auto$opt_expr.cc:205:group_cell_inputs$7344 $ternary$vsoc_dma_accel.v:204$612_Y [7:0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7131 [30:29] $auto$wreduce.cc:461:run$7131 [27:26] $auto$wreduce.cc:461:run$7131 [24:23] $auto$wreduce.cc:461:run$7131 [21:19] $auto$wreduce.cc:461:run$7131 [15] $auto$wreduce.cc:461:run$7131 [9:8] $auto$wreduce.cc:461:run$7131 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7338 }, Y={ $auto$opt_expr.cc:205:group_cell_inputs$7344 [23:21] $auto$opt_expr.cc:205:group_cell_inputs$7344 [19:18] $auto$opt_expr.cc:205:group_cell_inputs$7344 [16:15] $auto$opt_expr.cc:205:group_cell_inputs$7344 [13:11] $auto$opt_expr.cc:205:group_cell_inputs$7344 [7] $auto$opt_expr.cc:205:group_cell_inputs$7344 [1:0] $ternary$vsoc_dma_accel.v:204$612_Y [5] }
+      New connections: { $auto$opt_expr.cc:205:group_cell_inputs$7344 [20] $auto$opt_expr.cc:205:group_cell_inputs$7344 [17] $auto$opt_expr.cc:205:group_cell_inputs$7344 [14] $auto$opt_expr.cc:205:group_cell_inputs$7344 [10:8] $auto$opt_expr.cc:205:group_cell_inputs$7344 [6:2] $ternary$vsoc_dma_accel.v:204$612_Y [7:6] $ternary$vsoc_dma_accel.v:204$612_Y [4:0] } = { $auto$wreduce.cc:461:run$7131 [28] $auto$wreduce.cc:461:run$7131 [25] $auto$wreduce.cc:461:run$7131 [22] $auto$wreduce.cc:461:run$7131 [18:16] $auto$wreduce.cc:461:run$7131 [14:10] $auto$wreduce.cc:461:run$7131 [7:6] $auto$wreduce.cc:461:run$7131 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$617:
+      Old ports: A={ 1'0 $auto$opt_expr.cc:205:group_cell_inputs$7344 $auto$opt_expr.cc:205:group_cell_inputs$7342 [7:1] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7345 [12:11] $auto$opt_expr.cc:205:group_cell_inputs$7344 [21] $auto$opt_expr.cc:205:group_cell_inputs$7345 [10:9] $auto$opt_expr.cc:205:group_cell_inputs$7344 [18] $auto$opt_expr.cc:205:group_cell_inputs$7345 [8:7] $auto$opt_expr.cc:205:group_cell_inputs$7344 [15] $auto$opt_expr.cc:205:group_cell_inputs$7345 [6:4] $auto$opt_expr.cc:205:group_cell_inputs$7344 [11:9] $auto$opt_expr.cc:205:group_cell_inputs$7345 [3] $auto$opt_expr.cc:205:group_cell_inputs$7344 [7:3] $auto$opt_expr.cc:205:group_cell_inputs$7345 [2:1] $auto$opt_expr.cc:205:group_cell_inputs$7344 [0] $auto$opt_expr.cc:205:group_cell_inputs$7342 [7] $auto$opt_expr.cc:205:group_cell_inputs$7345 [0] $auto$opt_expr.cc:205:group_cell_inputs$7342 [5:1] }, Y={ $auto$wreduce.cc:461:run$7133 [30:0] $auto$wreduce.cc:461:run$7161 [0] }
+      New ports: A={ 1'0 $auto$opt_expr.cc:205:group_cell_inputs$7344 [23:22] $auto$opt_expr.cc:205:group_cell_inputs$7344 [20:19] $auto$opt_expr.cc:205:group_cell_inputs$7344 [17:16] $auto$opt_expr.cc:205:group_cell_inputs$7344 [14:12] $auto$opt_expr.cc:205:group_cell_inputs$7344 [8] $auto$opt_expr.cc:205:group_cell_inputs$7344 [2:1] $auto$opt_expr.cc:205:group_cell_inputs$7342 [6] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7345 }, Y={ $auto$wreduce.cc:461:run$7133 [30:28] $auto$wreduce.cc:461:run$7133 [26:25] $auto$wreduce.cc:461:run$7133 [23:22] $auto$wreduce.cc:461:run$7133 [20:18] $auto$wreduce.cc:461:run$7133 [14] $auto$wreduce.cc:461:run$7133 [8:7] $auto$wreduce.cc:461:run$7133 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7133 [27] $auto$wreduce.cc:461:run$7133 [24] $auto$wreduce.cc:461:run$7133 [21] $auto$wreduce.cc:461:run$7133 [17:15] $auto$wreduce.cc:461:run$7133 [13:9] $auto$wreduce.cc:461:run$7133 [6:5] $auto$wreduce.cc:461:run$7133 [3:0] $auto$wreduce.cc:461:run$7161 [0] } = { $auto$opt_expr.cc:205:group_cell_inputs$7344 [21] $auto$opt_expr.cc:205:group_cell_inputs$7344 [18] $auto$opt_expr.cc:205:group_cell_inputs$7344 [15] $auto$opt_expr.cc:205:group_cell_inputs$7344 [11:9] $auto$opt_expr.cc:205:group_cell_inputs$7344 [7:3] $auto$opt_expr.cc:205:group_cell_inputs$7344 [0] $auto$opt_expr.cc:205:group_cell_inputs$7342 [7] $auto$opt_expr.cc:205:group_cell_inputs$7342 [5:1] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$621:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7133 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7349 [12:11] $auto$wreduce.cc:461:run$7133 [28] $auto$opt_expr.cc:205:group_cell_inputs$7349 [10:9] $auto$wreduce.cc:461:run$7133 [25] $auto$opt_expr.cc:205:group_cell_inputs$7349 [8:7] $auto$wreduce.cc:461:run$7133 [22] $auto$opt_expr.cc:205:group_cell_inputs$7349 [6:4] $auto$wreduce.cc:461:run$7133 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7349 [3] $auto$wreduce.cc:461:run$7133 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7349 [2:1] $auto$wreduce.cc:461:run$7133 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7349 [0] $auto$wreduce.cc:461:run$7133 [4:0] }, Y={ $auto$wreduce.cc:461:run$7134 [30:0] $auto$wreduce.cc:461:run$7162 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7133 [30:29] $auto$wreduce.cc:461:run$7133 [27:26] $auto$wreduce.cc:461:run$7133 [24:23] $auto$wreduce.cc:461:run$7133 [21:19] $auto$wreduce.cc:461:run$7133 [15] $auto$wreduce.cc:461:run$7133 [9:8] $auto$wreduce.cc:461:run$7133 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7349 }, Y={ $auto$wreduce.cc:461:run$7134 [30:28] $auto$wreduce.cc:461:run$7134 [26:25] $auto$wreduce.cc:461:run$7134 [23:22] $auto$wreduce.cc:461:run$7134 [20:18] $auto$wreduce.cc:461:run$7134 [14] $auto$wreduce.cc:461:run$7134 [8:7] $auto$wreduce.cc:461:run$7134 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7134 [27] $auto$wreduce.cc:461:run$7134 [24] $auto$wreduce.cc:461:run$7134 [21] $auto$wreduce.cc:461:run$7134 [17:15] $auto$wreduce.cc:461:run$7134 [13:9] $auto$wreduce.cc:461:run$7134 [6:5] $auto$wreduce.cc:461:run$7134 [3:0] $auto$wreduce.cc:461:run$7162 [0] } = { $auto$wreduce.cc:461:run$7133 [28] $auto$wreduce.cc:461:run$7133 [25] $auto$wreduce.cc:461:run$7133 [22] $auto$wreduce.cc:461:run$7133 [18:16] $auto$wreduce.cc:461:run$7133 [14:10] $auto$wreduce.cc:461:run$7133 [7:6] $auto$wreduce.cc:461:run$7133 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$625:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7134 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7353 [12:11] $auto$wreduce.cc:461:run$7134 [28] $auto$opt_expr.cc:205:group_cell_inputs$7353 [10:9] $auto$wreduce.cc:461:run$7134 [25] $auto$opt_expr.cc:205:group_cell_inputs$7353 [8:7] $auto$wreduce.cc:461:run$7134 [22] $auto$opt_expr.cc:205:group_cell_inputs$7353 [6:4] $auto$wreduce.cc:461:run$7134 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7353 [3] $auto$wreduce.cc:461:run$7134 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7353 [2:1] $auto$wreduce.cc:461:run$7134 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7353 [0] $auto$wreduce.cc:461:run$7134 [4:0] }, Y={ $auto$wreduce.cc:461:run$7135 [30:0] $auto$wreduce.cc:461:run$7163 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7134 [30:29] $auto$wreduce.cc:461:run$7134 [27:26] $auto$wreduce.cc:461:run$7134 [24:23] $auto$wreduce.cc:461:run$7134 [21:19] $auto$wreduce.cc:461:run$7134 [15] $auto$wreduce.cc:461:run$7134 [9:8] $auto$wreduce.cc:461:run$7134 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7353 }, Y={ $auto$wreduce.cc:461:run$7135 [30:28] $auto$wreduce.cc:461:run$7135 [26:25] $auto$wreduce.cc:461:run$7135 [23:22] $auto$wreduce.cc:461:run$7135 [20:18] $auto$wreduce.cc:461:run$7135 [14] $auto$wreduce.cc:461:run$7135 [8:7] $auto$wreduce.cc:461:run$7135 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7135 [27] $auto$wreduce.cc:461:run$7135 [24] $auto$wreduce.cc:461:run$7135 [21] $auto$wreduce.cc:461:run$7135 [17:15] $auto$wreduce.cc:461:run$7135 [13:9] $auto$wreduce.cc:461:run$7135 [6:5] $auto$wreduce.cc:461:run$7135 [3:0] $auto$wreduce.cc:461:run$7163 [0] } = { $auto$wreduce.cc:461:run$7134 [28] $auto$wreduce.cc:461:run$7134 [25] $auto$wreduce.cc:461:run$7134 [22] $auto$wreduce.cc:461:run$7134 [18:16] $auto$wreduce.cc:461:run$7134 [14:10] $auto$wreduce.cc:461:run$7134 [7:6] $auto$wreduce.cc:461:run$7134 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$629:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7135 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7357 [12:11] $auto$wreduce.cc:461:run$7135 [28] $auto$opt_expr.cc:205:group_cell_inputs$7357 [10:9] $auto$wreduce.cc:461:run$7135 [25] $auto$opt_expr.cc:205:group_cell_inputs$7357 [8:7] $auto$wreduce.cc:461:run$7135 [22] $auto$opt_expr.cc:205:group_cell_inputs$7357 [6:4] $auto$wreduce.cc:461:run$7135 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7357 [3] $auto$wreduce.cc:461:run$7135 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7357 [2:1] $auto$wreduce.cc:461:run$7135 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7357 [0] $auto$wreduce.cc:461:run$7135 [4:0] }, Y={ $auto$wreduce.cc:461:run$7136 [30:0] $auto$wreduce.cc:461:run$7164 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7135 [30:29] $auto$wreduce.cc:461:run$7135 [27:26] $auto$wreduce.cc:461:run$7135 [24:23] $auto$wreduce.cc:461:run$7135 [21:19] $auto$wreduce.cc:461:run$7135 [15] $auto$wreduce.cc:461:run$7135 [9:8] $auto$wreduce.cc:461:run$7135 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7357 }, Y={ $auto$wreduce.cc:461:run$7136 [30:28] $auto$wreduce.cc:461:run$7136 [26:25] $auto$wreduce.cc:461:run$7136 [23:22] $auto$wreduce.cc:461:run$7136 [20:18] $auto$wreduce.cc:461:run$7136 [14] $auto$wreduce.cc:461:run$7136 [8:7] $auto$wreduce.cc:461:run$7136 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7136 [27] $auto$wreduce.cc:461:run$7136 [24] $auto$wreduce.cc:461:run$7136 [21] $auto$wreduce.cc:461:run$7136 [17:15] $auto$wreduce.cc:461:run$7136 [13:9] $auto$wreduce.cc:461:run$7136 [6:5] $auto$wreduce.cc:461:run$7136 [3:0] $auto$wreduce.cc:461:run$7164 [0] } = { $auto$wreduce.cc:461:run$7135 [28] $auto$wreduce.cc:461:run$7135 [25] $auto$wreduce.cc:461:run$7135 [22] $auto$wreduce.cc:461:run$7135 [18:16] $auto$wreduce.cc:461:run$7135 [14:10] $auto$wreduce.cc:461:run$7135 [7:6] $auto$wreduce.cc:461:run$7135 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$633:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7136 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7361 [12:11] $auto$wreduce.cc:461:run$7136 [28] $auto$opt_expr.cc:205:group_cell_inputs$7361 [10:9] $auto$wreduce.cc:461:run$7136 [25] $auto$opt_expr.cc:205:group_cell_inputs$7361 [8:7] $auto$wreduce.cc:461:run$7136 [22] $auto$opt_expr.cc:205:group_cell_inputs$7361 [6:4] $auto$wreduce.cc:461:run$7136 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7361 [3] $auto$wreduce.cc:461:run$7136 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7361 [2:1] $auto$wreduce.cc:461:run$7136 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7361 [0] $auto$wreduce.cc:461:run$7136 [4:0] }, Y={ $auto$wreduce.cc:461:run$7137 [30:0] $auto$wreduce.cc:461:run$7165 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7136 [30:29] $auto$wreduce.cc:461:run$7136 [27:26] $auto$wreduce.cc:461:run$7136 [24:23] $auto$wreduce.cc:461:run$7136 [21:19] $auto$wreduce.cc:461:run$7136 [15] $auto$wreduce.cc:461:run$7136 [9:8] $auto$wreduce.cc:461:run$7136 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7361 }, Y={ $auto$wreduce.cc:461:run$7137 [30:28] $auto$wreduce.cc:461:run$7137 [26:25] $auto$wreduce.cc:461:run$7137 [23:22] $auto$wreduce.cc:461:run$7137 [20:18] $auto$wreduce.cc:461:run$7137 [14] $auto$wreduce.cc:461:run$7137 [8:7] $auto$wreduce.cc:461:run$7137 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7137 [27] $auto$wreduce.cc:461:run$7137 [24] $auto$wreduce.cc:461:run$7137 [21] $auto$wreduce.cc:461:run$7137 [17:15] $auto$wreduce.cc:461:run$7137 [13:9] $auto$wreduce.cc:461:run$7137 [6:5] $auto$wreduce.cc:461:run$7137 [3:0] $auto$wreduce.cc:461:run$7165 [0] } = { $auto$wreduce.cc:461:run$7136 [28] $auto$wreduce.cc:461:run$7136 [25] $auto$wreduce.cc:461:run$7136 [22] $auto$wreduce.cc:461:run$7136 [18:16] $auto$wreduce.cc:461:run$7136 [14:10] $auto$wreduce.cc:461:run$7136 [7:6] $auto$wreduce.cc:461:run$7136 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$637:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7137 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7365 [12:11] $auto$wreduce.cc:461:run$7137 [28] $auto$opt_expr.cc:205:group_cell_inputs$7365 [10:9] $auto$wreduce.cc:461:run$7137 [25] $auto$opt_expr.cc:205:group_cell_inputs$7365 [8:7] $auto$wreduce.cc:461:run$7137 [22] $auto$opt_expr.cc:205:group_cell_inputs$7365 [6:4] $auto$wreduce.cc:461:run$7137 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7365 [3] $auto$wreduce.cc:461:run$7137 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7365 [2:1] $auto$wreduce.cc:461:run$7137 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7365 [0] $auto$wreduce.cc:461:run$7137 [4:0] }, Y={ $auto$wreduce.cc:461:run$7138 [30:0] $ternary$vsoc_dma_accel.v:204$637_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7137 [30:29] $auto$wreduce.cc:461:run$7137 [27:26] $auto$wreduce.cc:461:run$7137 [24:23] $auto$wreduce.cc:461:run$7137 [21:19] $auto$wreduce.cc:461:run$7137 [15] $auto$wreduce.cc:461:run$7137 [9:8] $auto$wreduce.cc:461:run$7137 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7365 }, Y={ $auto$wreduce.cc:461:run$7138 [30:28] $auto$wreduce.cc:461:run$7138 [26:25] $auto$wreduce.cc:461:run$7138 [23:22] $auto$wreduce.cc:461:run$7138 [20:18] $auto$wreduce.cc:461:run$7138 [14] $auto$wreduce.cc:461:run$7138 [8:7] $auto$wreduce.cc:461:run$7138 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7138 [27] $auto$wreduce.cc:461:run$7138 [24] $auto$wreduce.cc:461:run$7138 [21] $auto$wreduce.cc:461:run$7138 [17:15] $auto$wreduce.cc:461:run$7138 [13:9] $auto$wreduce.cc:461:run$7138 [6:5] $auto$wreduce.cc:461:run$7138 [3:0] $ternary$vsoc_dma_accel.v:204$637_Y [0] } = { $auto$wreduce.cc:461:run$7137 [28] $auto$wreduce.cc:461:run$7137 [25] $auto$wreduce.cc:461:run$7137 [22] $auto$wreduce.cc:461:run$7137 [18:16] $auto$wreduce.cc:461:run$7137 [14:10] $auto$wreduce.cc:461:run$7137 [7:6] $auto$wreduce.cc:461:run$7137 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$641:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7138 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7369 [12:11] $auto$wreduce.cc:461:run$7138 [28] $auto$opt_expr.cc:205:group_cell_inputs$7369 [10:9] $auto$wreduce.cc:461:run$7138 [25] $auto$opt_expr.cc:205:group_cell_inputs$7369 [8:7] $auto$wreduce.cc:461:run$7138 [22] $auto$opt_expr.cc:205:group_cell_inputs$7369 [6:4] $auto$wreduce.cc:461:run$7138 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7369 [3] $auto$wreduce.cc:461:run$7138 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7369 [2:1] $auto$wreduce.cc:461:run$7138 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7369 [0] $auto$wreduce.cc:461:run$7138 [4:0] }, Y={ $auto$wreduce.cc:461:run$7139 [30:0] $auto$wreduce.cc:461:run$7166 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7138 [30:29] $auto$wreduce.cc:461:run$7138 [27:26] $auto$wreduce.cc:461:run$7138 [24:23] $auto$wreduce.cc:461:run$7138 [21:19] $auto$wreduce.cc:461:run$7138 [15] $auto$wreduce.cc:461:run$7138 [9:8] $auto$wreduce.cc:461:run$7138 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7369 }, Y={ $auto$wreduce.cc:461:run$7139 [30:28] $auto$wreduce.cc:461:run$7139 [26:25] $auto$wreduce.cc:461:run$7139 [23:22] $auto$wreduce.cc:461:run$7139 [20:18] $auto$wreduce.cc:461:run$7139 [14] $auto$wreduce.cc:461:run$7139 [8:7] $auto$wreduce.cc:461:run$7139 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7139 [27] $auto$wreduce.cc:461:run$7139 [24] $auto$wreduce.cc:461:run$7139 [21] $auto$wreduce.cc:461:run$7139 [17:15] $auto$wreduce.cc:461:run$7139 [13:9] $auto$wreduce.cc:461:run$7139 [6:5] $auto$wreduce.cc:461:run$7139 [3:0] $auto$wreduce.cc:461:run$7166 [0] } = { $auto$wreduce.cc:461:run$7138 [28] $auto$wreduce.cc:461:run$7138 [25] $auto$wreduce.cc:461:run$7138 [22] $auto$wreduce.cc:461:run$7138 [18:16] $auto$wreduce.cc:461:run$7138 [14:10] $auto$wreduce.cc:461:run$7138 [7:6] $auto$wreduce.cc:461:run$7138 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$645:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7139 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7373 [12:11] $auto$wreduce.cc:461:run$7139 [28] $auto$opt_expr.cc:205:group_cell_inputs$7373 [10:9] $auto$wreduce.cc:461:run$7139 [25] $auto$opt_expr.cc:205:group_cell_inputs$7373 [8:7] $auto$wreduce.cc:461:run$7139 [22] $auto$opt_expr.cc:205:group_cell_inputs$7373 [6:4] $auto$wreduce.cc:461:run$7139 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7373 [3] $auto$wreduce.cc:461:run$7139 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7373 [2:1] $auto$wreduce.cc:461:run$7139 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7373 [0] $auto$wreduce.cc:461:run$7139 [4:0] }, Y={ $auto$opt_expr.cc:205:group_cell_inputs$7379 $ternary$vsoc_dma_accel.v:204$645_Y [7:0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7139 [30:29] $auto$wreduce.cc:461:run$7139 [27:26] $auto$wreduce.cc:461:run$7139 [24:23] $auto$wreduce.cc:461:run$7139 [21:19] $auto$wreduce.cc:461:run$7139 [15] $auto$wreduce.cc:461:run$7139 [9:8] $auto$wreduce.cc:461:run$7139 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7373 }, Y={ $auto$opt_expr.cc:205:group_cell_inputs$7379 [23:21] $auto$opt_expr.cc:205:group_cell_inputs$7379 [19:18] $auto$opt_expr.cc:205:group_cell_inputs$7379 [16:15] $auto$opt_expr.cc:205:group_cell_inputs$7379 [13:11] $auto$opt_expr.cc:205:group_cell_inputs$7379 [7] $auto$opt_expr.cc:205:group_cell_inputs$7379 [1:0] $ternary$vsoc_dma_accel.v:204$645_Y [5] }
+      New connections: { $auto$opt_expr.cc:205:group_cell_inputs$7379 [20] $auto$opt_expr.cc:205:group_cell_inputs$7379 [17] $auto$opt_expr.cc:205:group_cell_inputs$7379 [14] $auto$opt_expr.cc:205:group_cell_inputs$7379 [10:8] $auto$opt_expr.cc:205:group_cell_inputs$7379 [6:2] $ternary$vsoc_dma_accel.v:204$645_Y [7:6] $ternary$vsoc_dma_accel.v:204$645_Y [4:0] } = { $auto$wreduce.cc:461:run$7139 [28] $auto$wreduce.cc:461:run$7139 [25] $auto$wreduce.cc:461:run$7139 [22] $auto$wreduce.cc:461:run$7139 [18:16] $auto$wreduce.cc:461:run$7139 [14:10] $auto$wreduce.cc:461:run$7139 [7:6] $auto$wreduce.cc:461:run$7139 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$650:
+      Old ports: A={ 1'0 $auto$opt_expr.cc:205:group_cell_inputs$7379 $auto$opt_expr.cc:205:group_cell_inputs$7377 [7:1] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7380 [12:11] $auto$opt_expr.cc:205:group_cell_inputs$7379 [21] $auto$opt_expr.cc:205:group_cell_inputs$7380 [10:9] $auto$opt_expr.cc:205:group_cell_inputs$7379 [18] $auto$opt_expr.cc:205:group_cell_inputs$7380 [8:7] $auto$opt_expr.cc:205:group_cell_inputs$7379 [15] $auto$opt_expr.cc:205:group_cell_inputs$7380 [6:4] $auto$opt_expr.cc:205:group_cell_inputs$7379 [11:9] $auto$opt_expr.cc:205:group_cell_inputs$7380 [3] $auto$opt_expr.cc:205:group_cell_inputs$7379 [7:3] $auto$opt_expr.cc:205:group_cell_inputs$7380 [2:1] $auto$opt_expr.cc:205:group_cell_inputs$7379 [0] $auto$opt_expr.cc:205:group_cell_inputs$7377 [7] $auto$opt_expr.cc:205:group_cell_inputs$7380 [0] $auto$opt_expr.cc:205:group_cell_inputs$7377 [5:1] }, Y={ $auto$wreduce.cc:461:run$7141 [30:0] $ternary$vsoc_dma_accel.v:204$650_Y [0] }
+      New ports: A={ 1'0 $auto$opt_expr.cc:205:group_cell_inputs$7379 [23:22] $auto$opt_expr.cc:205:group_cell_inputs$7379 [20:19] $auto$opt_expr.cc:205:group_cell_inputs$7379 [17:16] $auto$opt_expr.cc:205:group_cell_inputs$7379 [14:12] $auto$opt_expr.cc:205:group_cell_inputs$7379 [8] $auto$opt_expr.cc:205:group_cell_inputs$7379 [2:1] $auto$opt_expr.cc:205:group_cell_inputs$7377 [6] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7380 }, Y={ $auto$wreduce.cc:461:run$7141 [30:28] $auto$wreduce.cc:461:run$7141 [26:25] $auto$wreduce.cc:461:run$7141 [23:22] $auto$wreduce.cc:461:run$7141 [20:18] $auto$wreduce.cc:461:run$7141 [14] $auto$wreduce.cc:461:run$7141 [8:7] $auto$wreduce.cc:461:run$7141 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7141 [27] $auto$wreduce.cc:461:run$7141 [24] $auto$wreduce.cc:461:run$7141 [21] $auto$wreduce.cc:461:run$7141 [17:15] $auto$wreduce.cc:461:run$7141 [13:9] $auto$wreduce.cc:461:run$7141 [6:5] $auto$wreduce.cc:461:run$7141 [3:0] $ternary$vsoc_dma_accel.v:204$650_Y [0] } = { $auto$opt_expr.cc:205:group_cell_inputs$7379 [21] $auto$opt_expr.cc:205:group_cell_inputs$7379 [18] $auto$opt_expr.cc:205:group_cell_inputs$7379 [15] $auto$opt_expr.cc:205:group_cell_inputs$7379 [11:9] $auto$opt_expr.cc:205:group_cell_inputs$7379 [7:3] $auto$opt_expr.cc:205:group_cell_inputs$7379 [0] $auto$opt_expr.cc:205:group_cell_inputs$7377 [7] $auto$opt_expr.cc:205:group_cell_inputs$7377 [5:1] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$654:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7141 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7384 [12:11] $auto$wreduce.cc:461:run$7141 [28] $auto$opt_expr.cc:205:group_cell_inputs$7384 [10:9] $auto$wreduce.cc:461:run$7141 [25] $auto$opt_expr.cc:205:group_cell_inputs$7384 [8:7] $auto$wreduce.cc:461:run$7141 [22] $auto$opt_expr.cc:205:group_cell_inputs$7384 [6:4] $auto$wreduce.cc:461:run$7141 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7384 [3] $auto$wreduce.cc:461:run$7141 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7384 [2:1] $auto$wreduce.cc:461:run$7141 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7384 [0] $auto$wreduce.cc:461:run$7141 [4:0] }, Y={ $auto$wreduce.cc:461:run$7142 [30:0] $ternary$vsoc_dma_accel.v:204$654_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7141 [30:29] $auto$wreduce.cc:461:run$7141 [27:26] $auto$wreduce.cc:461:run$7141 [24:23] $auto$wreduce.cc:461:run$7141 [21:19] $auto$wreduce.cc:461:run$7141 [15] $auto$wreduce.cc:461:run$7141 [9:8] $auto$wreduce.cc:461:run$7141 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7384 }, Y={ $auto$wreduce.cc:461:run$7142 [30:28] $auto$wreduce.cc:461:run$7142 [26:25] $auto$wreduce.cc:461:run$7142 [23:22] $auto$wreduce.cc:461:run$7142 [20:18] $auto$wreduce.cc:461:run$7142 [14] $auto$wreduce.cc:461:run$7142 [8:7] $auto$wreduce.cc:461:run$7142 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7142 [27] $auto$wreduce.cc:461:run$7142 [24] $auto$wreduce.cc:461:run$7142 [21] $auto$wreduce.cc:461:run$7142 [17:15] $auto$wreduce.cc:461:run$7142 [13:9] $auto$wreduce.cc:461:run$7142 [6:5] $auto$wreduce.cc:461:run$7142 [3:0] $ternary$vsoc_dma_accel.v:204$654_Y [0] } = { $auto$wreduce.cc:461:run$7141 [28] $auto$wreduce.cc:461:run$7141 [25] $auto$wreduce.cc:461:run$7141 [22] $auto$wreduce.cc:461:run$7141 [18:16] $auto$wreduce.cc:461:run$7141 [14:10] $auto$wreduce.cc:461:run$7141 [7:6] $auto$wreduce.cc:461:run$7141 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$658:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7142 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7388 [12:11] $auto$wreduce.cc:461:run$7142 [28] $auto$opt_expr.cc:205:group_cell_inputs$7388 [10:9] $auto$wreduce.cc:461:run$7142 [25] $auto$opt_expr.cc:205:group_cell_inputs$7388 [8:7] $auto$wreduce.cc:461:run$7142 [22] $auto$opt_expr.cc:205:group_cell_inputs$7388 [6:4] $auto$wreduce.cc:461:run$7142 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7388 [3] $auto$wreduce.cc:461:run$7142 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7388 [2:1] $auto$wreduce.cc:461:run$7142 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7388 [0] $auto$wreduce.cc:461:run$7142 [4:0] }, Y={ $auto$wreduce.cc:461:run$7143 [30:0] $ternary$vsoc_dma_accel.v:204$658_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7142 [30:29] $auto$wreduce.cc:461:run$7142 [27:26] $auto$wreduce.cc:461:run$7142 [24:23] $auto$wreduce.cc:461:run$7142 [21:19] $auto$wreduce.cc:461:run$7142 [15] $auto$wreduce.cc:461:run$7142 [9:8] $auto$wreduce.cc:461:run$7142 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7388 }, Y={ $auto$wreduce.cc:461:run$7143 [30:28] $auto$wreduce.cc:461:run$7143 [26:25] $auto$wreduce.cc:461:run$7143 [23:22] $auto$wreduce.cc:461:run$7143 [20:18] $auto$wreduce.cc:461:run$7143 [14] $auto$wreduce.cc:461:run$7143 [8:7] $auto$wreduce.cc:461:run$7143 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7143 [27] $auto$wreduce.cc:461:run$7143 [24] $auto$wreduce.cc:461:run$7143 [21] $auto$wreduce.cc:461:run$7143 [17:15] $auto$wreduce.cc:461:run$7143 [13:9] $auto$wreduce.cc:461:run$7143 [6:5] $auto$wreduce.cc:461:run$7143 [3:0] $ternary$vsoc_dma_accel.v:204$658_Y [0] } = { $auto$wreduce.cc:461:run$7142 [28] $auto$wreduce.cc:461:run$7142 [25] $auto$wreduce.cc:461:run$7142 [22] $auto$wreduce.cc:461:run$7142 [18:16] $auto$wreduce.cc:461:run$7142 [14:10] $auto$wreduce.cc:461:run$7142 [7:6] $auto$wreduce.cc:461:run$7142 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$662:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7143 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7392 [12:11] $auto$wreduce.cc:461:run$7143 [28] $auto$opt_expr.cc:205:group_cell_inputs$7392 [10:9] $auto$wreduce.cc:461:run$7143 [25] $auto$opt_expr.cc:205:group_cell_inputs$7392 [8:7] $auto$wreduce.cc:461:run$7143 [22] $auto$opt_expr.cc:205:group_cell_inputs$7392 [6:4] $auto$wreduce.cc:461:run$7143 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7392 [3] $auto$wreduce.cc:461:run$7143 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7392 [2:1] $auto$wreduce.cc:461:run$7143 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7392 [0] $auto$wreduce.cc:461:run$7143 [4:0] }, Y={ $auto$wreduce.cc:461:run$7144 [30:0] $auto$wreduce.cc:461:run$7167 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7143 [30:29] $auto$wreduce.cc:461:run$7143 [27:26] $auto$wreduce.cc:461:run$7143 [24:23] $auto$wreduce.cc:461:run$7143 [21:19] $auto$wreduce.cc:461:run$7143 [15] $auto$wreduce.cc:461:run$7143 [9:8] $auto$wreduce.cc:461:run$7143 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7392 }, Y={ $auto$wreduce.cc:461:run$7144 [30:28] $auto$wreduce.cc:461:run$7144 [26:25] $auto$wreduce.cc:461:run$7144 [23:22] $auto$wreduce.cc:461:run$7144 [20:18] $auto$wreduce.cc:461:run$7144 [14] $auto$wreduce.cc:461:run$7144 [8:7] $auto$wreduce.cc:461:run$7144 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7144 [27] $auto$wreduce.cc:461:run$7144 [24] $auto$wreduce.cc:461:run$7144 [21] $auto$wreduce.cc:461:run$7144 [17:15] $auto$wreduce.cc:461:run$7144 [13:9] $auto$wreduce.cc:461:run$7144 [6:5] $auto$wreduce.cc:461:run$7144 [3:0] $auto$wreduce.cc:461:run$7167 [0] } = { $auto$wreduce.cc:461:run$7143 [28] $auto$wreduce.cc:461:run$7143 [25] $auto$wreduce.cc:461:run$7143 [22] $auto$wreduce.cc:461:run$7143 [18:16] $auto$wreduce.cc:461:run$7143 [14:10] $auto$wreduce.cc:461:run$7143 [7:6] $auto$wreduce.cc:461:run$7143 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$666:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7144 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7396 [12:11] $auto$wreduce.cc:461:run$7144 [28] $auto$opt_expr.cc:205:group_cell_inputs$7396 [10:9] $auto$wreduce.cc:461:run$7144 [25] $auto$opt_expr.cc:205:group_cell_inputs$7396 [8:7] $auto$wreduce.cc:461:run$7144 [22] $auto$opt_expr.cc:205:group_cell_inputs$7396 [6:4] $auto$wreduce.cc:461:run$7144 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7396 [3] $auto$wreduce.cc:461:run$7144 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7396 [2:1] $auto$wreduce.cc:461:run$7144 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7396 [0] $auto$wreduce.cc:461:run$7144 [4:0] }, Y={ $auto$wreduce.cc:461:run$7145 [30:0] $auto$wreduce.cc:461:run$7168 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7144 [30:29] $auto$wreduce.cc:461:run$7144 [27:26] $auto$wreduce.cc:461:run$7144 [24:23] $auto$wreduce.cc:461:run$7144 [21:19] $auto$wreduce.cc:461:run$7144 [15] $auto$wreduce.cc:461:run$7144 [9:8] $auto$wreduce.cc:461:run$7144 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7396 }, Y={ $auto$wreduce.cc:461:run$7145 [30:28] $auto$wreduce.cc:461:run$7145 [26:25] $auto$wreduce.cc:461:run$7145 [23:22] $auto$wreduce.cc:461:run$7145 [20:18] $auto$wreduce.cc:461:run$7145 [14] $auto$wreduce.cc:461:run$7145 [8:7] $auto$wreduce.cc:461:run$7145 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7145 [27] $auto$wreduce.cc:461:run$7145 [24] $auto$wreduce.cc:461:run$7145 [21] $auto$wreduce.cc:461:run$7145 [17:15] $auto$wreduce.cc:461:run$7145 [13:9] $auto$wreduce.cc:461:run$7145 [6:5] $auto$wreduce.cc:461:run$7145 [3:0] $auto$wreduce.cc:461:run$7168 [0] } = { $auto$wreduce.cc:461:run$7144 [28] $auto$wreduce.cc:461:run$7144 [25] $auto$wreduce.cc:461:run$7144 [22] $auto$wreduce.cc:461:run$7144 [18:16] $auto$wreduce.cc:461:run$7144 [14:10] $auto$wreduce.cc:461:run$7144 [7:6] $auto$wreduce.cc:461:run$7144 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$670:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7145 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7400 [12:11] $auto$wreduce.cc:461:run$7145 [28] $auto$opt_expr.cc:205:group_cell_inputs$7400 [10:9] $auto$wreduce.cc:461:run$7145 [25] $auto$opt_expr.cc:205:group_cell_inputs$7400 [8:7] $auto$wreduce.cc:461:run$7145 [22] $auto$opt_expr.cc:205:group_cell_inputs$7400 [6:4] $auto$wreduce.cc:461:run$7145 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7400 [3] $auto$wreduce.cc:461:run$7145 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7400 [2:1] $auto$wreduce.cc:461:run$7145 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7400 [0] $auto$wreduce.cc:461:run$7145 [4:0] }, Y={ $auto$wreduce.cc:461:run$7146 [30:0] $auto$wreduce.cc:461:run$7169 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7145 [30:29] $auto$wreduce.cc:461:run$7145 [27:26] $auto$wreduce.cc:461:run$7145 [24:23] $auto$wreduce.cc:461:run$7145 [21:19] $auto$wreduce.cc:461:run$7145 [15] $auto$wreduce.cc:461:run$7145 [9:8] $auto$wreduce.cc:461:run$7145 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7400 }, Y={ $auto$wreduce.cc:461:run$7146 [30:28] $auto$wreduce.cc:461:run$7146 [26:25] $auto$wreduce.cc:461:run$7146 [23:22] $auto$wreduce.cc:461:run$7146 [20:18] $auto$wreduce.cc:461:run$7146 [14] $auto$wreduce.cc:461:run$7146 [8:7] $auto$wreduce.cc:461:run$7146 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7146 [27] $auto$wreduce.cc:461:run$7146 [24] $auto$wreduce.cc:461:run$7146 [21] $auto$wreduce.cc:461:run$7146 [17:15] $auto$wreduce.cc:461:run$7146 [13:9] $auto$wreduce.cc:461:run$7146 [6:5] $auto$wreduce.cc:461:run$7146 [3:0] $auto$wreduce.cc:461:run$7169 [0] } = { $auto$wreduce.cc:461:run$7145 [28] $auto$wreduce.cc:461:run$7145 [25] $auto$wreduce.cc:461:run$7145 [22] $auto$wreduce.cc:461:run$7145 [18:16] $auto$wreduce.cc:461:run$7145 [14:10] $auto$wreduce.cc:461:run$7145 [7:6] $auto$wreduce.cc:461:run$7145 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$674:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7146 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7404 [12:11] $auto$wreduce.cc:461:run$7146 [28] $auto$opt_expr.cc:205:group_cell_inputs$7404 [10:9] $auto$wreduce.cc:461:run$7146 [25] $auto$opt_expr.cc:205:group_cell_inputs$7404 [8:7] $auto$wreduce.cc:461:run$7146 [22] $auto$opt_expr.cc:205:group_cell_inputs$7404 [6:4] $auto$wreduce.cc:461:run$7146 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7404 [3] $auto$wreduce.cc:461:run$7146 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7404 [2:1] $auto$wreduce.cc:461:run$7146 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7404 [0] $auto$wreduce.cc:461:run$7146 [4:0] }, Y={ $auto$wreduce.cc:461:run$7147 [30:0] $ternary$vsoc_dma_accel.v:204$674_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7146 [30:29] $auto$wreduce.cc:461:run$7146 [27:26] $auto$wreduce.cc:461:run$7146 [24:23] $auto$wreduce.cc:461:run$7146 [21:19] $auto$wreduce.cc:461:run$7146 [15] $auto$wreduce.cc:461:run$7146 [9:8] $auto$wreduce.cc:461:run$7146 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7404 }, Y={ $auto$wreduce.cc:461:run$7147 [30:28] $auto$wreduce.cc:461:run$7147 [26:25] $auto$wreduce.cc:461:run$7147 [23:22] $auto$wreduce.cc:461:run$7147 [20:18] $auto$wreduce.cc:461:run$7147 [14] $auto$wreduce.cc:461:run$7147 [8:7] $auto$wreduce.cc:461:run$7147 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7147 [27] $auto$wreduce.cc:461:run$7147 [24] $auto$wreduce.cc:461:run$7147 [21] $auto$wreduce.cc:461:run$7147 [17:15] $auto$wreduce.cc:461:run$7147 [13:9] $auto$wreduce.cc:461:run$7147 [6:5] $auto$wreduce.cc:461:run$7147 [3:0] $ternary$vsoc_dma_accel.v:204$674_Y [0] } = { $auto$wreduce.cc:461:run$7146 [28] $auto$wreduce.cc:461:run$7146 [25] $auto$wreduce.cc:461:run$7146 [22] $auto$wreduce.cc:461:run$7146 [18:16] $auto$wreduce.cc:461:run$7146 [14:10] $auto$wreduce.cc:461:run$7146 [7:6] $auto$wreduce.cc:461:run$7146 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$678:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7147 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7408 [12:11] $auto$wreduce.cc:461:run$7147 [28] $auto$opt_expr.cc:205:group_cell_inputs$7408 [10:9] $auto$wreduce.cc:461:run$7147 [25] $auto$opt_expr.cc:205:group_cell_inputs$7408 [8:7] $auto$wreduce.cc:461:run$7147 [22] $auto$opt_expr.cc:205:group_cell_inputs$7408 [6:4] $auto$wreduce.cc:461:run$7147 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7408 [3] $auto$wreduce.cc:461:run$7147 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7408 [2:1] $auto$wreduce.cc:461:run$7147 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7408 [0] $auto$wreduce.cc:461:run$7147 [4:0] }, Y={ $auto$opt_expr.cc:205:group_cell_inputs$7414 $ternary$vsoc_dma_accel.v:204$678_Y [7:0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7147 [30:29] $auto$wreduce.cc:461:run$7147 [27:26] $auto$wreduce.cc:461:run$7147 [24:23] $auto$wreduce.cc:461:run$7147 [21:19] $auto$wreduce.cc:461:run$7147 [15] $auto$wreduce.cc:461:run$7147 [9:8] $auto$wreduce.cc:461:run$7147 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7408 }, Y={ $auto$opt_expr.cc:205:group_cell_inputs$7414 [23:21] $auto$opt_expr.cc:205:group_cell_inputs$7414 [19:18] $auto$opt_expr.cc:205:group_cell_inputs$7414 [16:15] $auto$opt_expr.cc:205:group_cell_inputs$7414 [13:11] $auto$opt_expr.cc:205:group_cell_inputs$7414 [7] $auto$opt_expr.cc:205:group_cell_inputs$7414 [1:0] $ternary$vsoc_dma_accel.v:204$678_Y [5] }
+      New connections: { $auto$opt_expr.cc:205:group_cell_inputs$7414 [20] $auto$opt_expr.cc:205:group_cell_inputs$7414 [17] $auto$opt_expr.cc:205:group_cell_inputs$7414 [14] $auto$opt_expr.cc:205:group_cell_inputs$7414 [10:8] $auto$opt_expr.cc:205:group_cell_inputs$7414 [6:2] $ternary$vsoc_dma_accel.v:204$678_Y [7:6] $ternary$vsoc_dma_accel.v:204$678_Y [4:0] } = { $auto$wreduce.cc:461:run$7147 [28] $auto$wreduce.cc:461:run$7147 [25] $auto$wreduce.cc:461:run$7147 [22] $auto$wreduce.cc:461:run$7147 [18:16] $auto$wreduce.cc:461:run$7147 [14:10] $auto$wreduce.cc:461:run$7147 [7:6] $auto$wreduce.cc:461:run$7147 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$683:
+      Old ports: A={ 1'0 $auto$opt_expr.cc:205:group_cell_inputs$7414 $auto$opt_expr.cc:205:group_cell_inputs$7412 [7:1] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7415 [12:11] $auto$opt_expr.cc:205:group_cell_inputs$7414 [21] $auto$opt_expr.cc:205:group_cell_inputs$7415 [10:9] $auto$opt_expr.cc:205:group_cell_inputs$7414 [18] $auto$opt_expr.cc:205:group_cell_inputs$7415 [8:7] $auto$opt_expr.cc:205:group_cell_inputs$7414 [15] $auto$opt_expr.cc:205:group_cell_inputs$7415 [6:4] $auto$opt_expr.cc:205:group_cell_inputs$7414 [11:9] $auto$opt_expr.cc:205:group_cell_inputs$7415 [3] $auto$opt_expr.cc:205:group_cell_inputs$7414 [7:3] $auto$opt_expr.cc:205:group_cell_inputs$7415 [2:1] $auto$opt_expr.cc:205:group_cell_inputs$7414 [0] $auto$opt_expr.cc:205:group_cell_inputs$7412 [7] $auto$opt_expr.cc:205:group_cell_inputs$7415 [0] $auto$opt_expr.cc:205:group_cell_inputs$7412 [5:1] }, Y={ $auto$wreduce.cc:461:run$7149 [30:0] $auto$wreduce.cc:461:run$7170 [0] }
+      New ports: A={ 1'0 $auto$opt_expr.cc:205:group_cell_inputs$7414 [23:22] $auto$opt_expr.cc:205:group_cell_inputs$7414 [20:19] $auto$opt_expr.cc:205:group_cell_inputs$7414 [17:16] $auto$opt_expr.cc:205:group_cell_inputs$7414 [14:12] $auto$opt_expr.cc:205:group_cell_inputs$7414 [8] $auto$opt_expr.cc:205:group_cell_inputs$7414 [2:1] $auto$opt_expr.cc:205:group_cell_inputs$7412 [6] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7415 }, Y={ $auto$wreduce.cc:461:run$7149 [30:28] $auto$wreduce.cc:461:run$7149 [26:25] $auto$wreduce.cc:461:run$7149 [23:22] $auto$wreduce.cc:461:run$7149 [20:18] $auto$wreduce.cc:461:run$7149 [14] $auto$wreduce.cc:461:run$7149 [8:7] $auto$wreduce.cc:461:run$7149 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7149 [27] $auto$wreduce.cc:461:run$7149 [24] $auto$wreduce.cc:461:run$7149 [21] $auto$wreduce.cc:461:run$7149 [17:15] $auto$wreduce.cc:461:run$7149 [13:9] $auto$wreduce.cc:461:run$7149 [6:5] $auto$wreduce.cc:461:run$7149 [3:0] $auto$wreduce.cc:461:run$7170 [0] } = { $auto$opt_expr.cc:205:group_cell_inputs$7414 [21] $auto$opt_expr.cc:205:group_cell_inputs$7414 [18] $auto$opt_expr.cc:205:group_cell_inputs$7414 [15] $auto$opt_expr.cc:205:group_cell_inputs$7414 [11:9] $auto$opt_expr.cc:205:group_cell_inputs$7414 [7:3] $auto$opt_expr.cc:205:group_cell_inputs$7414 [0] $auto$opt_expr.cc:205:group_cell_inputs$7412 [7] $auto$opt_expr.cc:205:group_cell_inputs$7412 [5:1] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$687:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7149 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7419 [12:11] $auto$wreduce.cc:461:run$7149 [28] $auto$opt_expr.cc:205:group_cell_inputs$7419 [10:9] $auto$wreduce.cc:461:run$7149 [25] $auto$opt_expr.cc:205:group_cell_inputs$7419 [8:7] $auto$wreduce.cc:461:run$7149 [22] $auto$opt_expr.cc:205:group_cell_inputs$7419 [6:4] $auto$wreduce.cc:461:run$7149 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7419 [3] $auto$wreduce.cc:461:run$7149 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7419 [2:1] $auto$wreduce.cc:461:run$7149 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7419 [0] $auto$wreduce.cc:461:run$7149 [4:0] }, Y={ $auto$wreduce.cc:461:run$7150 [30:0] $auto$wreduce.cc:461:run$7171 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7149 [30:29] $auto$wreduce.cc:461:run$7149 [27:26] $auto$wreduce.cc:461:run$7149 [24:23] $auto$wreduce.cc:461:run$7149 [21:19] $auto$wreduce.cc:461:run$7149 [15] $auto$wreduce.cc:461:run$7149 [9:8] $auto$wreduce.cc:461:run$7149 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7419 }, Y={ $auto$wreduce.cc:461:run$7150 [30:28] $auto$wreduce.cc:461:run$7150 [26:25] $auto$wreduce.cc:461:run$7150 [23:22] $auto$wreduce.cc:461:run$7150 [20:18] $auto$wreduce.cc:461:run$7150 [14] $auto$wreduce.cc:461:run$7150 [8:7] $auto$wreduce.cc:461:run$7150 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7150 [27] $auto$wreduce.cc:461:run$7150 [24] $auto$wreduce.cc:461:run$7150 [21] $auto$wreduce.cc:461:run$7150 [17:15] $auto$wreduce.cc:461:run$7150 [13:9] $auto$wreduce.cc:461:run$7150 [6:5] $auto$wreduce.cc:461:run$7150 [3:0] $auto$wreduce.cc:461:run$7171 [0] } = { $auto$wreduce.cc:461:run$7149 [28] $auto$wreduce.cc:461:run$7149 [25] $auto$wreduce.cc:461:run$7149 [22] $auto$wreduce.cc:461:run$7149 [18:16] $auto$wreduce.cc:461:run$7149 [14:10] $auto$wreduce.cc:461:run$7149 [7:6] $auto$wreduce.cc:461:run$7149 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$691:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7150 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7423 [12:11] $auto$wreduce.cc:461:run$7150 [28] $auto$opt_expr.cc:205:group_cell_inputs$7423 [10:9] $auto$wreduce.cc:461:run$7150 [25] $auto$opt_expr.cc:205:group_cell_inputs$7423 [8:7] $auto$wreduce.cc:461:run$7150 [22] $auto$opt_expr.cc:205:group_cell_inputs$7423 [6:4] $auto$wreduce.cc:461:run$7150 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7423 [3] $auto$wreduce.cc:461:run$7150 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7423 [2:1] $auto$wreduce.cc:461:run$7150 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7423 [0] $auto$wreduce.cc:461:run$7150 [4:0] }, Y={ $auto$wreduce.cc:461:run$7151 [30:0] $auto$wreduce.cc:461:run$7172 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7150 [30:29] $auto$wreduce.cc:461:run$7150 [27:26] $auto$wreduce.cc:461:run$7150 [24:23] $auto$wreduce.cc:461:run$7150 [21:19] $auto$wreduce.cc:461:run$7150 [15] $auto$wreduce.cc:461:run$7150 [9:8] $auto$wreduce.cc:461:run$7150 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7423 }, Y={ $auto$wreduce.cc:461:run$7151 [30:28] $auto$wreduce.cc:461:run$7151 [26:25] $auto$wreduce.cc:461:run$7151 [23:22] $auto$wreduce.cc:461:run$7151 [20:18] $auto$wreduce.cc:461:run$7151 [14] $auto$wreduce.cc:461:run$7151 [8:7] $auto$wreduce.cc:461:run$7151 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7151 [27] $auto$wreduce.cc:461:run$7151 [24] $auto$wreduce.cc:461:run$7151 [21] $auto$wreduce.cc:461:run$7151 [17:15] $auto$wreduce.cc:461:run$7151 [13:9] $auto$wreduce.cc:461:run$7151 [6:5] $auto$wreduce.cc:461:run$7151 [3:0] $auto$wreduce.cc:461:run$7172 [0] } = { $auto$wreduce.cc:461:run$7150 [28] $auto$wreduce.cc:461:run$7150 [25] $auto$wreduce.cc:461:run$7150 [22] $auto$wreduce.cc:461:run$7150 [18:16] $auto$wreduce.cc:461:run$7150 [14:10] $auto$wreduce.cc:461:run$7150 [7:6] $auto$wreduce.cc:461:run$7150 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$695:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7151 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7427 [12:11] $auto$wreduce.cc:461:run$7151 [28] $auto$opt_expr.cc:205:group_cell_inputs$7427 [10:9] $auto$wreduce.cc:461:run$7151 [25] $auto$opt_expr.cc:205:group_cell_inputs$7427 [8:7] $auto$wreduce.cc:461:run$7151 [22] $auto$opt_expr.cc:205:group_cell_inputs$7427 [6:4] $auto$wreduce.cc:461:run$7151 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7427 [3] $auto$wreduce.cc:461:run$7151 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7427 [2:1] $auto$wreduce.cc:461:run$7151 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7427 [0] $auto$wreduce.cc:461:run$7151 [4:0] }, Y={ $auto$wreduce.cc:461:run$7152 [30:0] $auto$wreduce.cc:461:run$7173 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7151 [30:29] $auto$wreduce.cc:461:run$7151 [27:26] $auto$wreduce.cc:461:run$7151 [24:23] $auto$wreduce.cc:461:run$7151 [21:19] $auto$wreduce.cc:461:run$7151 [15] $auto$wreduce.cc:461:run$7151 [9:8] $auto$wreduce.cc:461:run$7151 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7427 }, Y={ $auto$wreduce.cc:461:run$7152 [30:28] $auto$wreduce.cc:461:run$7152 [26:25] $auto$wreduce.cc:461:run$7152 [23:22] $auto$wreduce.cc:461:run$7152 [20:18] $auto$wreduce.cc:461:run$7152 [14] $auto$wreduce.cc:461:run$7152 [8:7] $auto$wreduce.cc:461:run$7152 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7152 [27] $auto$wreduce.cc:461:run$7152 [24] $auto$wreduce.cc:461:run$7152 [21] $auto$wreduce.cc:461:run$7152 [17:15] $auto$wreduce.cc:461:run$7152 [13:9] $auto$wreduce.cc:461:run$7152 [6:5] $auto$wreduce.cc:461:run$7152 [3:0] $auto$wreduce.cc:461:run$7173 [0] } = { $auto$wreduce.cc:461:run$7151 [28] $auto$wreduce.cc:461:run$7151 [25] $auto$wreduce.cc:461:run$7151 [22] $auto$wreduce.cc:461:run$7151 [18:16] $auto$wreduce.cc:461:run$7151 [14:10] $auto$wreduce.cc:461:run$7151 [7:6] $auto$wreduce.cc:461:run$7151 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$699:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7152 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7431 [12:11] $auto$wreduce.cc:461:run$7152 [28] $auto$opt_expr.cc:205:group_cell_inputs$7431 [10:9] $auto$wreduce.cc:461:run$7152 [25] $auto$opt_expr.cc:205:group_cell_inputs$7431 [8:7] $auto$wreduce.cc:461:run$7152 [22] $auto$opt_expr.cc:205:group_cell_inputs$7431 [6:4] $auto$wreduce.cc:461:run$7152 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7431 [3] $auto$wreduce.cc:461:run$7152 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7431 [2:1] $auto$wreduce.cc:461:run$7152 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7431 [0] $auto$wreduce.cc:461:run$7152 [4:0] }, Y={ $auto$wreduce.cc:461:run$7153 [30:0] $auto$wreduce.cc:461:run$7174 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7152 [30:29] $auto$wreduce.cc:461:run$7152 [27:26] $auto$wreduce.cc:461:run$7152 [24:23] $auto$wreduce.cc:461:run$7152 [21:19] $auto$wreduce.cc:461:run$7152 [15] $auto$wreduce.cc:461:run$7152 [9:8] $auto$wreduce.cc:461:run$7152 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7431 }, Y={ $auto$wreduce.cc:461:run$7153 [30:28] $auto$wreduce.cc:461:run$7153 [26:25] $auto$wreduce.cc:461:run$7153 [23:22] $auto$wreduce.cc:461:run$7153 [20:18] $auto$wreduce.cc:461:run$7153 [14] $auto$wreduce.cc:461:run$7153 [8:7] $auto$wreduce.cc:461:run$7153 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7153 [27] $auto$wreduce.cc:461:run$7153 [24] $auto$wreduce.cc:461:run$7153 [21] $auto$wreduce.cc:461:run$7153 [17:15] $auto$wreduce.cc:461:run$7153 [13:9] $auto$wreduce.cc:461:run$7153 [6:5] $auto$wreduce.cc:461:run$7153 [3:0] $auto$wreduce.cc:461:run$7174 [0] } = { $auto$wreduce.cc:461:run$7152 [28] $auto$wreduce.cc:461:run$7152 [25] $auto$wreduce.cc:461:run$7152 [22] $auto$wreduce.cc:461:run$7152 [18:16] $auto$wreduce.cc:461:run$7152 [14:10] $auto$wreduce.cc:461:run$7152 [7:6] $auto$wreduce.cc:461:run$7152 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$703:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7153 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7435 [12:11] $auto$wreduce.cc:461:run$7153 [28] $auto$opt_expr.cc:205:group_cell_inputs$7435 [10:9] $auto$wreduce.cc:461:run$7153 [25] $auto$opt_expr.cc:205:group_cell_inputs$7435 [8:7] $auto$wreduce.cc:461:run$7153 [22] $auto$opt_expr.cc:205:group_cell_inputs$7435 [6:4] $auto$wreduce.cc:461:run$7153 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7435 [3] $auto$wreduce.cc:461:run$7153 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7435 [2:1] $auto$wreduce.cc:461:run$7153 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7435 [0] $auto$wreduce.cc:461:run$7153 [4:0] }, Y={ $auto$wreduce.cc:461:run$7154 [30:0] $auto$wreduce.cc:461:run$7175 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7153 [30:29] $auto$wreduce.cc:461:run$7153 [27:26] $auto$wreduce.cc:461:run$7153 [24:23] $auto$wreduce.cc:461:run$7153 [21:19] $auto$wreduce.cc:461:run$7153 [15] $auto$wreduce.cc:461:run$7153 [9:8] $auto$wreduce.cc:461:run$7153 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7435 }, Y={ $auto$wreduce.cc:461:run$7154 [30:28] $auto$wreduce.cc:461:run$7154 [26:25] $auto$wreduce.cc:461:run$7154 [23:22] $auto$wreduce.cc:461:run$7154 [20:18] $auto$wreduce.cc:461:run$7154 [14] $auto$wreduce.cc:461:run$7154 [8:7] $auto$wreduce.cc:461:run$7154 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7154 [27] $auto$wreduce.cc:461:run$7154 [24] $auto$wreduce.cc:461:run$7154 [21] $auto$wreduce.cc:461:run$7154 [17:15] $auto$wreduce.cc:461:run$7154 [13:9] $auto$wreduce.cc:461:run$7154 [6:5] $auto$wreduce.cc:461:run$7154 [3:0] $auto$wreduce.cc:461:run$7175 [0] } = { $auto$wreduce.cc:461:run$7153 [28] $auto$wreduce.cc:461:run$7153 [25] $auto$wreduce.cc:461:run$7153 [22] $auto$wreduce.cc:461:run$7153 [18:16] $auto$wreduce.cc:461:run$7153 [14:10] $auto$wreduce.cc:461:run$7153 [7:6] $auto$wreduce.cc:461:run$7153 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$707:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7154 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7439 [12:11] $auto$wreduce.cc:461:run$7154 [28] $auto$opt_expr.cc:205:group_cell_inputs$7439 [10:9] $auto$wreduce.cc:461:run$7154 [25] $auto$opt_expr.cc:205:group_cell_inputs$7439 [8:7] $auto$wreduce.cc:461:run$7154 [22] $auto$opt_expr.cc:205:group_cell_inputs$7439 [6:4] $auto$wreduce.cc:461:run$7154 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7439 [3] $auto$wreduce.cc:461:run$7154 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7439 [2:1] $auto$wreduce.cc:461:run$7154 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7439 [0] $auto$wreduce.cc:461:run$7154 [4:0] }, Y={ $auto$wreduce.cc:461:run$7155 [30:0] $auto$wreduce.cc:461:run$7176 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7154 [30:29] $auto$wreduce.cc:461:run$7154 [27:26] $auto$wreduce.cc:461:run$7154 [24:23] $auto$wreduce.cc:461:run$7154 [21:19] $auto$wreduce.cc:461:run$7154 [15] $auto$wreduce.cc:461:run$7154 [9:8] $auto$wreduce.cc:461:run$7154 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7439 }, Y={ $auto$wreduce.cc:461:run$7155 [30:28] $auto$wreduce.cc:461:run$7155 [26:25] $auto$wreduce.cc:461:run$7155 [23:22] $auto$wreduce.cc:461:run$7155 [20:18] $auto$wreduce.cc:461:run$7155 [14] $auto$wreduce.cc:461:run$7155 [8:7] $auto$wreduce.cc:461:run$7155 [4] }
+      New connections: { $auto$wreduce.cc:461:run$7155 [27] $auto$wreduce.cc:461:run$7155 [24] $auto$wreduce.cc:461:run$7155 [21] $auto$wreduce.cc:461:run$7155 [17:15] $auto$wreduce.cc:461:run$7155 [13:9] $auto$wreduce.cc:461:run$7155 [6:5] $auto$wreduce.cc:461:run$7155 [3:0] $auto$wreduce.cc:461:run$7176 [0] } = { $auto$wreduce.cc:461:run$7154 [28] $auto$wreduce.cc:461:run$7154 [25] $auto$wreduce.cc:461:run$7154 [22] $auto$wreduce.cc:461:run$7154 [18:16] $auto$wreduce.cc:461:run$7154 [14:10] $auto$wreduce.cc:461:run$7154 [7:6] $auto$wreduce.cc:461:run$7154 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$vsoc_dma_accel.v:204$711:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7155 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7443 [12:11] $auto$wreduce.cc:461:run$7155 [28] $auto$opt_expr.cc:205:group_cell_inputs$7443 [10:9] $auto$wreduce.cc:461:run$7155 [25] $auto$opt_expr.cc:205:group_cell_inputs$7443 [8:7] $auto$wreduce.cc:461:run$7155 [22] $auto$opt_expr.cc:205:group_cell_inputs$7443 [6:4] $auto$wreduce.cc:461:run$7155 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$7443 [3] $auto$wreduce.cc:461:run$7155 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$7443 [2:1] $auto$wreduce.cc:461:run$7155 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$7443 [0] $auto$wreduce.cc:461:run$7155 [4:0] }, Y=$procmux$5987_Y
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$7155 [30:29] $auto$wreduce.cc:461:run$7155 [27:26] $auto$wreduce.cc:461:run$7155 [24:23] $auto$wreduce.cc:461:run$7155 [21:19] $auto$wreduce.cc:461:run$7155 [15] $auto$wreduce.cc:461:run$7155 [9:8] $auto$wreduce.cc:461:run$7155 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$7443 }, Y={ $procmux$5987_Y [31:29] $procmux$5987_Y [27:26] $procmux$5987_Y [24:23] $procmux$5987_Y [21:19] $procmux$5987_Y [15] $procmux$5987_Y [9:8] $procmux$5987_Y [5] }
+      New connections: { $procmux$5987_Y [28] $procmux$5987_Y [25] $procmux$5987_Y [22] $procmux$5987_Y [18:16] $procmux$5987_Y [14:10] $procmux$5987_Y [7:6] $procmux$5987_Y [4:0] } = { $auto$wreduce.cc:461:run$7155 [28] $auto$wreduce.cc:461:run$7155 [25] $auto$wreduce.cc:461:run$7155 [22] $auto$wreduce.cc:461:run$7155 [18:16] $auto$wreduce.cc:461:run$7155 [14:10] $auto$wreduce.cc:461:run$7155 [7:6] $auto$wreduce.cc:461:run$7155 [4:0] }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:128:opt_pmux$7453: { $procmux$5580_CMP $procmux$5570_CMP $procmux$5563_CMP $procmux$5546_CMP $procmux$3887_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:128:opt_pmux$7455: { $procmux$6270_CMP $procmux$5570_CMP $procmux$5563_CMP $procmux$5546_CMP $procmux$3887_CMP }
+  Optimizing cells in module \vsoc_dma_accel.
+    Consolidated identical input bits for $mux cell $procmux$5658:
+      Old ports: A=$procmux$5655_Y, B={ \d_flags [31:8] 6'001001 \d_flags [1] 1'0 }, Y=$procmux$5658_Y
+      New ports: A={ $procmux$5655_Y [31:8] $procmux$5655_Y [2] $procmux$5655_Y [2:1] }, B={ \d_flags [31:8] 2'01 \d_flags [1] }, Y={ $procmux$5658_Y [31:8] $procmux$5658_Y [4] $procmux$5658_Y [2:1] }
+      New connections: { $procmux$5658_Y [7:5] $procmux$5658_Y [3] $procmux$5658_Y [0] } = { 2'00 $procmux$5658_Y [2] 2'00 }
+    Consolidated identical input bits for $mux cell $procmux$6299:
+      Old ports: A=4'0001, B=$procmux$6296_Y, Y=$procmux$6299_Y
+      New ports: A=2'01, B={ 1'1 $procmux$6296_Y [0] }, Y=$procmux$6299_Y [1:0]
+      New connections: $procmux$6299_Y [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $procmux$6313:
+      Old ports: A=3'000, B=$auto$wreduce.cc:461:run$7116 [2:0], Y=$auto$wreduce.cc:461:run$7117 [2:0]
+      New ports: A=1'0, B=$auto$wreduce.cc:461:run$7116 [1], Y=$auto$wreduce.cc:461:run$7117 [1]
+      New connections: { $auto$wreduce.cc:461:run$7117 [2] $auto$wreduce.cc:461:run$7117 [0] } = { $auto$wreduce.cc:461:run$7117 [1] 1'0 }
+    Consolidated identical input bits for $mux cell $procmux$6403:
+      Old ports: A=$auto$wreduce.cc:461:run$7122 [2:0], B=3'111, Y=$auto$wreduce.cc:461:run$7123 [2:0]
+      New ports: A=$auto$wreduce.cc:461:run$7122 [2], B=1'1, Y=$auto$wreduce.cc:461:run$7123 [2]
+      New connections: $auto$wreduce.cc:461:run$7123 [1:0] = 2'11
+    Consolidated identical input bits for $mux cell $procmux$6431:
+      Old ports: A=$procmux$6360_Y, B=4'1001, Y=$procmux$6431_Y
+      New ports: A={ $procmux$6360_Y [3] $procmux$6360_Y [0] $procmux$6360_Y [0] }, B=3'101, Y={ $procmux$6431_Y [3] $procmux$6431_Y [1:0] }
+      New connections: $procmux$6431_Y [2] = $procmux$6431_Y [1]
+  Optimizing cells in module \vsoc_dma_accel.
+    Consolidated identical input bits for $pmux cell $procmux$6269:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$7117 [2:0] }, B={ $procmux$6299_Y 4'0100 }, Y=$procmux$6269_Y
+      New ports: A={ $auto$wreduce.cc:461:run$7117 [1] $auto$wreduce.cc:461:run$7117 [1] 1'0 }, B={ 1'0 $procmux$6299_Y [1:0] 3'100 }, Y=$procmux$6269_Y [2:0]
+      New connections: $procmux$6269_Y [3] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$6406:
+      Old ports: A=4'1000, B={ 1'0 $auto$wreduce.cc:461:run$7123 [2:0] }, Y=$procmux$6406_Y
+      New ports: A=3'100, B={ 1'0 $auto$wreduce.cc:461:run$7123 [2] 1'1 }, Y={ $procmux$6406_Y [3:2] $procmux$6406_Y [0] }
+      New connections: $procmux$6406_Y [1] = $procmux$6406_Y [0]
+  Optimizing cells in module \vsoc_dma_accel.
+    Consolidated identical input bits for $mux cell $procmux$6317:
+      Old ports: A=$procmux$6269_Y, B=4'0101, Y=$procmux$6317_Y
+      New ports: A=$procmux$6269_Y [2:0], B=3'101, Y=$procmux$6317_Y [2:0]
+      New connections: $procmux$6317_Y [3] = 1'0
+  Optimizing cells in module \vsoc_dma_accel.
+Performed a total of 55 changes.
+
+2.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.20.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $pmux $procmux$5787 in front of them:
+        $procmux$5792
+        $procmux$5796
+
+    Found cells that share an operand and can be merged by moving the $pmux $procmux$5870 in front of them:
+        $procmux$5875
+        $procmux$5879
+        $procmux$5906
+
+2.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+Removed 0 unused cells and 34 unused wires.
+<suppressed ~1 debug messages>
+
+2.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+<suppressed ~9 debug messages>
+
+2.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vsoc_dma_accel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~66 debug messages>
+
+2.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vsoc_dma_accel.
+    New ctrl vector for $pmux cell $procmux$5787: { $eq$vsoc_dma_accel.v:322$160_Y $procmux$3887_CMP $procmux$5580_CMP $procmux$5563_CMP $auto$opt_reduce.cc:134:opt_pmux$7464 $procmux$5539_CMP }
+    New ctrl vector for $pmux cell $procmux$5870: { $eq$vsoc_dma_accel.v:322$160_Y $procmux$3887_CMP $procmux$5563_CMP $auto$opt_reduce.cc:134:opt_pmux$7466 $procmux$5539_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:128:opt_pmux$7463: { $procmux$5570_CMP $procmux$5550_CMP $procmux$5546_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:128:opt_pmux$7465: { $procmux$5580_CMP $procmux$5570_CMP $procmux$5550_CMP $procmux$5546_CMP }
+  Optimizing cells in module \vsoc_dma_accel.
+Performed a total of 4 changes.
+
+2.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+2.20.14. Executing OPT_SHARE pass.
+
+2.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 3 on $auto$ff.cc:266:slice$7024 ($sdffe) from module vsoc_dma_accel.
+
+2.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+2.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+<suppressed ~2 debug messages>
+
+2.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vsoc_dma_accel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~66 debug messages>
+
+2.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vsoc_dma_accel.
+Performed a total of 0 changes.
+
+2.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+Removed a total of 0 cells.
+
+2.20.22. Executing OPT_SHARE pass.
+
+2.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 3 on $auto$ff.cc:266:slice$7040 ($sdffe) from module vsoc_dma_accel.
+
+2.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+
+2.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+
+2.20.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.20.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vsoc_dma_accel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~66 debug messages>
+
+2.20.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vsoc_dma_accel.
+Performed a total of 0 changes.
+
+2.20.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+Removed a total of 0 cells.
+
+2.20.30. Executing OPT_SHARE pass.
+
+2.20.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.20.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+
+2.20.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+
+2.20.34. Finished OPT passes. (There is nothing left to do.)
+
+2.21. Executing TECHMAP pass (map to technology primitives).
+
+2.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+2.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$d4fbf181fbf74ad2c33c84c81168c20bdbe88f93\_90_alu for cells of type $alu.
+Using template $paramod$29d742e9f95d1fa6836ac6af694584a1f724b1d1\_90_alu for cells of type $alu.
+Using template $paramod$dd7e7d5c03aea134912316b6b5bb7a107010ead9\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper maccmap for cells of type $macc.
+  add \d_src (64 bits, unsigned)
+  add \off (17 bits, unsigned)
+  add 64'0000000000000000000000000000000000000000000000000000000000000100 (64 bits, unsigned)
+Using template $paramod$403a3c2fa431a154c52a6a5429d7a6260b5d144f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$ab313d375496893adcde266216bf525b268f5522\_90_alu for cells of type $alu.
+Using template $paramod$cfcbb97e28b3a957f0a463a64fec87a7e9f92652\_90_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$f85a5b3782ffd76b1c1bfb6c0325dbc1ebf76932\_90_alu for cells of type $alu.
+Using template $paramod$93b49458bab1c00eb32aff458c583f46ff61e60f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdffe.
+Using template $paramod$3b7577489eb4433b1d5620cab7f3794743dee5ea\_90_alu for cells of type $alu.
+Using template $paramod$6177de982a145c5b9397c76cce0d57e0a983739a\_90_alu for cells of type $alu.
+Using template $paramod$6831557730818fb92b11a295f9eb33ff8fa62af1\_90_alu for cells of type $alu.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using template $paramod$754650b284649a026620fc6856e5b6886cbfe794\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdff.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using template $paramod$1eb759649286d7485bd82f4dfc30385bade4b4b3\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$d7387fdb214042e5ef2d69a3f74948694b4bb65e\_90_pmux for cells of type $pmux.
+Using template $paramod$bf8e268f26361094a16ad6650df0ad1ca719658a\_90_pmux for cells of type $pmux.
+Using template $paramod$52bc915be9674d34d3804ad3e1d1b75dad97a6cc\_90_pmux for cells of type $pmux.
+Using template $paramod$eaeb96106163dbf82031649d189817109fe07c69\_90_pmux for cells of type $pmux.
+Using template $paramod$2407ada40cc3dda6c6015be2b49b748cddb5a800\_90_pmux for cells of type $pmux.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod$32e7c4d6f92ff4337599ece53082d2e88a82a9f2\_90_pmux for cells of type $pmux.
+Using template $paramod$4d45682f6d5f8751d24fc75184ef72226da353f7\_90_pmux for cells of type $pmux.
+Using template $paramod$b88c814db3182f0c444e9827cc183ec51bbd865d\_90_alu for cells of type $alu.
+Using template $paramod$7f1d45a92d0221fa6c256845bf4513df30042923\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001000000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000001000000 for cells of type $fa.
+Using template $paramod$039520c137afc9cd69dd56c3fb11a4e1fbe5f664\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000111011 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~4877 debug messages>
+
+2.22. Executing OPT pass (performing simple optimizations).
+
+2.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+<suppressed ~3613 debug messages>
+
+2.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+<suppressed ~1668 debug messages>
+Removed a total of 556 cells.
+
+2.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+Removed 394 unused cells and 2466 unused wires.
+<suppressed ~395 debug messages>
+
+2.22.5. Finished fast OPT passes.
+
+2.23. Executing ABC pass (technology mapping using ABC).
+
+2.23.1. Extracting gate netlist of module `\vsoc_dma_accel' to `<abc-temp-dir>/input.blif'..
+Extracted 7483 gates and 8185 wires to a netlist network with 699 inputs and 378 outputs.
+
+2.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:     2115
+ABC RESULTS:              NAND cells:      278
+ABC RESULTS:              XNOR cells:      145
+ABC RESULTS:               XOR cells:      705
+ABC RESULTS:               NOT cells:      371
+ABC RESULTS:               AND cells:      139
+ABC RESULTS:             ORNOT cells:      206
+ABC RESULTS:               NOR cells:      102
+ABC RESULTS:            ANDNOT cells:     1758
+ABC RESULTS:                OR cells:     1326
+ABC RESULTS:              ZERO cells:        1
+ABC RESULTS:        internal signals:     7108
+ABC RESULTS:           input signals:      699
+ABC RESULTS:          output signals:      378
+Removing temp directory.
+
+2.24. Executing OPT pass (performing simple optimizations).
+
+2.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+<suppressed ~639 debug messages>
+
+2.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+2.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$9141 ($_SDFFE_PP0P_) from module vsoc_dma_accel.
+
+2.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+Removed 9 unused cells and 2238 unused wires.
+<suppressed ~38 debug messages>
+
+2.24.5. Rerunning OPT passes. (Removed registers in this run.)
+
+2.24.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vsoc_dma_accel.
+<suppressed ~8 debug messages>
+
+2.24.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vsoc_dma_accel'.
+Removed a total of 0 cells.
+
+2.24.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.24.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vsoc_dma_accel..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+2.24.10. Finished fast OPT passes.
+
+2.25. Executing HIERARCHY pass (managing design hierarchy).
+
+2.25.1. Analyzing design hierarchy..
+Top module:  \vsoc_dma_accel
+
+2.25.2. Analyzing design hierarchy..
+Top module:  \vsoc_dma_accel
+Removed 0 unused modules.
+
+2.26. Printing statistics.
+
+=== vsoc_dma_accel ===
+
+   Number of wires:               7116
+   Number of wire bits:           8181
+   Number of public wires:          79
+   Number of public wire bits:    1059
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7790
+     $_ANDNOT_                    1756
+     $_AND_                        138
+     $_MUX_                       2115
+     $_NAND_                       278
+     $_NOR_                         92
+     $_NOT_                        372
+     $_ORNOT_                      205
+     $_OR_                        1320
+     $_SDFFE_PN0P_                  63
+     $_SDFFE_PP0P_                 533
+     $_SDFFE_PP1P_                  32
+     $_SDFF_PN0_                    39
+     $_SDFF_PN1_                     3
+     $_XNOR_                       142
+     $_XOR_                        702
+
+2.27. Executing CHECK pass (checking for obvious problems).
+Checking module vsoc_dma_accel...
+Found and reported 0 problems.
+
+3. Executing CHECK pass (checking for obvious problems).
+Checking module vsoc_dma_accel...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== vsoc_dma_accel ===
+
+   Number of wires:               7116
+   Number of wire bits:           8181
+   Number of public wires:          79
+   Number of public wire bits:    1059
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7790
+     $_ANDNOT_                    1756
+     $_AND_                        138
+     $_MUX_                       2115
+     $_NAND_                       278
+     $_NOR_                         92
+     $_NOT_                        372
+     $_ORNOT_                      205
+     $_OR_                        1320
+     $_SDFFE_PN0P_                  63
+     $_SDFFE_PP0P_                 533
+     $_SDFFE_PP1P_                  32
+     $_SDFF_PN0_                    39
+     $_SDFF_PN1_                     3
+     $_XNOR_                       142
+     $_XOR_                        702
+
+End of script. Logfile hash: 0e24877035, CPU: user 4.17s system 0.02s, MEM: 63.20 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 26% 49x opt_expr (1 sec), 13% 36x opt_clean (0 sec), ...

@@ -1,0 +1,11 @@
+VCD info: dumpfile waveforms/tb_icarus.vcd opened for output.
+[1] reset values
+[2] gated engine access
+[3] scratch register
+[4] clock + reset bring-up
+[5] single descriptor DMA, 64 bytes
+[6] W1C acknowledge
+[7] second descriptor, 256 bytes, ring index 1
+[8] descriptor without OWN
+TB RESULT: PASS (23 checks)
+vsoc_dma_accel_tb.v:298: $finish called at 6545000 (1ps)

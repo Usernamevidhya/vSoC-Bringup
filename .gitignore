@@ -34,3 +34,7 @@ __pycache__/
 # machine-specific generated files
 logs/jobs
 logs/env_report.txt
+
+# symlinks/clones of upstream sources (see scripts/fetch_sources.sh)
+boot/src
+qemu/src

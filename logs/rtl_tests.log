@@ -1,0 +1,46 @@
+RUN  reset_values
+TEST reset_values PASS cycles=52
+RUN  csr_rw
+TEST csr_rw PASS cycles=138
+RUN  clock_reset_seq
+TEST clock_reset_seq PASS cycles=93
+RUN  gated_access
+TEST gated_access PASS cycles=49
+RUN  ring_cfg_lock
+TEST ring_cfg_lock PASS cycles=52
+RUN  dma_single
+TEST dma_single PASS cycles=547
+RUN  dma_multi_wrap
+TEST dma_multi_wrap PASS cycles=3723
+RUN  dma_64bit
+TEST dma_64bit PASS cycles=297
+RUN  dma_max_len
+TEST dma_max_len PASS cycles=65598
+RUN  desc_not_owned
+TEST desc_not_owned PASS cycles=527
+RUN  desc_errors
+TEST desc_errors PASS cycles=281
+RUN  bus_error
+TEST bus_error PASS cycles=362
+RUN  crc_vectors
+TEST crc_vectors PASS cycles=10246
+RUN  irq_mask_w1c
+TEST irq_mask_w1c PASS cycles=148
+RUN  irq_set_wins
+TEST irq_set_wins PASS cycles=157
+RUN  watchdog
+TEST watchdog PASS cycles=5448
+RUN  fault_crc_corrupt
+TEST fault_crc_corrupt PASS cycles=283
+RUN  fault_drop_irq
+TEST fault_drop_irq PASS cycles=162
+RUN  fault_delay_done
+    latency: normal 87 cycles, delayed 1111 cycles
+TEST fault_delay_done PASS cycles=1245
+RUN  fault_clkgate_midxfer
+TEST fault_clkgate_midxfer PASS cycles=9273
+RUN  soft_reset_midxfer
+TEST soft_reset_midxfer PASS cycles=654
+RUN  run_stop
+TEST run_stop PASS cycles=3815
+SUMMARY 22/22
