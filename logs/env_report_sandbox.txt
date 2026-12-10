@@ -1,0 +1,21 @@
+== ENV REPORT (cloud build sandbox) ==
+Thu Dec 10 05:54:25 UTC 2026
+Ubuntu 24.04.5 LTS
+6.18.44-fc-v1478
+cores: 2
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       338Mi       7.5Gi        15Mi       223Mi       7.5Gi
+/dev/vda        252G   13G   60G  18% /
+gcc                   gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+make                  GNU Make 4.3
+python3               Python 3.13.18
+git                   git version 2.43.0
+verilator             Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+aarch64-linux-gnu-gcc aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+dtc                   Version: DTC 1.7.0
+bison                 bison (GNU Bison) 3.8.2
+flex                  flex 2.6.4
+pytest                pytest 9.1.1
+iverilog              Icarus Verilog version 12.0 (stable) ()
+gtkwave               3.3.116-1build2 (installed; GUI needs a display)
+qemu-system-aarch64   not installed - built from source in Milestone 3
