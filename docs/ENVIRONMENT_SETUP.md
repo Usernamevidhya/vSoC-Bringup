@@ -5,7 +5,7 @@
 | | Tested | Expected to work |
 |---|---|---|
 | OS | Ubuntu 24.04.5 LTS (cloud build machine, 2 cores, 7.8 GB RAM) | Ubuntu 24.04 under WSL2 on Windows 10/11 |
-| Disk | — | ≥ 15 GB free on the **Linux** filesystem |
+| Disk | 3.4 GB used for sources + builds | ≥ 8 GB free on the **Linux** filesystem (margin included) |
 | RAM | — | ≥ 5 GB visible to Linux for the kernel build |
 
 The reference build for this repository was done on the cloud machine above;
@@ -76,8 +76,12 @@ What it does:
 | `bison flex bc libssl-dev libncurses-dev` | Linux kernel and U-Boot build |
 | `device-tree-compiler`, `u-boot-tools` | inspecting the DTB, `mkimage` |
 | `ninja-build pkg-config libglib2.0-dev libpixman-1-dev libslirp-dev python3-venv` | building QEMU from source |
-| `cpio` | packing the initramfs |
-| `python3-pytest` | regression suite |
+| `cpio`, `file` | packing the initramfs, checking ELF types |
+| `libfdt-dev` | QEMU device-tree support |
+| `zlib1g-dev` | reference CRC-32 in the Verilator testbench |
+| `yosys` | synthesis check of the RTL (no latches) |
+| `gdb-multiarch` | exception-level check through QEMU's gdbstub |
+| `python3-pytest`, `python3-matplotlib` | regression suite; timing diagrams from VCDs |
 
 QEMU is **not** installed from apt: a custom device has to be compiled into
 QEMU's source tree. `scripts/build_qemu.sh` (Milestone 3) builds a pinned
@@ -96,3 +100,15 @@ directly. On Windows 10 either install an X server (e.g. VcXsrv) or copy the
 | `make` killed during kernel link, `dmesg` shows OOM | raise `memory=` / `swap=` in `.wslconfig`, or lower `logs/jobs` to 1 |
 | very slow builds, odd git status in `linux/` | repo is under `/mnt/c`; move it to `~` |
 | `gtkwave: Could not initialize GTK` | no display; see §5 |
+
+## 6. Building and testing after setup
+
+```bash
+make all          # QEMU, boot chain, driver, tool, RTL simulators (incremental)
+make test         # 91 tests, report in logs/test_report.md
+make run          # interactive boot: TF-A -> U-Boot -> Linux, then try:
+                  #   insmod /opt/vsoc/modules/vsoc_pcie.ko
+                  #   vsoc_test info ; vsoc_test dma -n 8 ; vsoc_test registers
+                  #   poweroff -f
+```
+Measured build times are in [ARCHITECTURE.md](ARCHITECTURE.md) §10.

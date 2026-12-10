@@ -44,7 +44,12 @@ PKGS=(
   u-boot-tools             # mkimage
   ninja-build pkg-config libglib2.0-dev libpixman-1-dev libslirp-dev  # QEMU build deps
   python3-venv             # QEMU's configure creates a venv
-  cpio                     # packing the initramfs
+  libfdt-dev               # QEMU device-tree support (system libfdt)
+  cpio file                # packing the initramfs, checking ELF types
+  zlib1g-dev               # reference CRC-32 in the Verilator testbench
+  yosys                    # synthesis check of the RTL (no latches)
+  gdb-multiarch            # exception-level check through QEMU's gdbstub
+  python3-matplotlib       # timing diagrams rendered from VCD files
 )
 # strip comments
 PKG_LIST=()
@@ -81,8 +86,8 @@ SWAP_KB=$(awk '/SwapTotal/ {print $2}' /proc/meminfo)
 DISK_GB=$(df -BG --output=avail "$REPO_ROOT" | tail -1 | tr -dc 0-9)
 MEM_GB=$(( MEM_KB / 1024 / 1024 ))
 echo "  cores=$CORES  ram=${MEM_GB}GB  swap=$((SWAP_KB/1024/1024))GB  free_disk=${DISK_GB}GB"
-(( DISK_GB >= 15 )) && ok "disk: ${DISK_GB} GB free (need ~15 GB for all stages)" \
-                    || warn "disk: only ${DISK_GB} GB free; full project needs ~15 GB"
+(( DISK_GB >= 8 )) && ok "disk: ${DISK_GB} GB free (project uses ~3.4 GB)" \
+                    || warn "disk: only ${DISK_GB} GB free; keep >= 8 GB free (project uses ~3.4 GB)"
 if (( MEM_KB < 5 * 1024 * 1024 )); then
   warn "less than 5 GB RAM visible. Kernel linking may run out of memory."
   if (( IS_WSL )); then
@@ -162,9 +167,10 @@ elif command -v aarch64-linux-gnu-gcc >/dev/null && aarch64-linux-gnu-gcc -stati
   ok "aarch64-linux-gnu-gcc $(aarch64-linux-gnu-gcc -dumpfullversion) builds (install 'file' to check ELF type)"
 else bad "aarch64 cross compiler"; FAILS=$((FAILS+1)); fi
 
-for t in dtc bison flex python3 git make; do
+for t in dtc bison flex python3 git make yosys gdb-multiarch mkimage; do
   command -v $t >/dev/null && ok "$t" || { bad "$t"; FAILS=$((FAILS+1)); }
 done
+python3 -c "import matplotlib" 2>/dev/null && ok "matplotlib" || { bad "matplotlib"; FAILS=$((FAILS+1)); }
 python3 -c "import pytest" 2>/dev/null && ok "pytest $(python3 -m pytest --version 2>&1 | awk '{print $2}')" \
                                       || { bad "pytest"; FAILS=$((FAILS+1)); }
 if command -v gtkwave >/dev/null; then
@@ -173,8 +179,8 @@ if command -v gtkwave >/dev/null; then
 else bad "gtkwave"; FAILS=$((FAILS+1)); fi
 
 # QEMU is built from source in Milestone 3 (custom devices must live in-tree).
-if [[ -x "$REPO_ROOT/qemu/build/qemu-system-aarch64" ]]; then
-  ok "custom qemu: $("$REPO_ROOT/qemu/build/qemu-system-aarch64" --version | head -1)"
+if [[ -x "$REPO_ROOT/qemu/src/build/qemu-system-aarch64" ]]; then
+  ok "custom qemu: $("$REPO_ROOT/qemu/src/build/qemu-system-aarch64" --version | head -1)"
 else
   echo "  [ -- ] custom QEMU not built yet (Milestone 3: scripts/build_qemu.sh)"
 fi
