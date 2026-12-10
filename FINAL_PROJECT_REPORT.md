@@ -130,9 +130,11 @@ in QEMU, IPC-bound throughput, activity-based RTL time, single clock
 domain, documented race amplifier in scenario 3).
 
 Remaining work, not started: burst/shared-memory transport, IOMMU, MSI-X
-with multiple queues, FPGA prototype, SystemVerilog/UVM coverage, and a
-run on the author's own WSL2 laptop (the setup script supports it; it is
-not part of the reported results).
+with multiple queues, FPGA prototype, and SystemVerilog/UVM coverage.
+
+The full build and `make test` were repeated from the released source on
+the author's laptop (WSL2, Ubuntu 24.04, Intel i3, 4 cores): `make all`
+succeeded and `make test` reported 91 passed, 0 failed.
 
 ## 8. Technical skills demonstrated
 

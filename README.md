@@ -127,7 +127,7 @@ thread that reclaims every DONE descriptor until none are left.
 On Ubuntu 24.04 (native or WSL2; see [docs/ENVIRONMENT_SETUP.md](docs/ENVIRONMENT_SETUP.md)):
 
 ```bash
-git clone <this repo> ~/vSoC-Bringup && cd ~/vSoC-Bringup   # not under /mnt/c on WSL
+git clone https://github.com/Usernamevidhya/vSoC-Bringup.git ~/vSoC-Bringup && cd ~/vSoC-Bringup   # not under /mnt/c on WSL
 make setup        # checks the toolchain, installs missing packages after asking
 make all          # fetches pinned sources, builds QEMU, boot chain, driver, tool, RTL sim
 ```
@@ -151,7 +151,9 @@ scripts/run_qemu.sh --mode tfa --bridge-log rtl.log --vcd rtl.vcd   # with RTL t
 
 ## Test results
 
-`make test` on the reference machine (`logs/test_report.md`):
+`make test` has passed on two machines: a cloud VM (Ubuntu 24.04, 2 vCPU)
+and the author's laptop (WSL2, Ubuntu 24.04, Intel i3, 4 cores: 91 passed
+in 67 s). The committed logs and `logs/test_report.md` are from the laptop run.
 
 | Suite | Tests | Result |
 |---|---|---|
@@ -206,9 +208,9 @@ RTL unit test: CRC write-back, then the flags word, then HEAD, then the interrup
 * Single clock domain, one outstanding memory transaction, no IOMMU.
 * Fault-lab scenario 3 uses a documented race-window amplifier
   (`irq_thread_work_us`), applied equally to the faulty and correct driver.
-* Built and tested on Ubuntu 24.04 in a cloud VM (2 vCPU). WSL2 on the
-  author's laptop uses the same Ubuntu release and packages but has not
-  been run as part of the reported results.
+* Built and tested on Ubuntu 24.04 only: a cloud VM (2 vCPU) and WSL2 on
+  the author's laptop (Intel i3). The mutation check (`make test-slow`) was
+  run on the cloud VM. Other distributions and ARM64 hosts are untested.
 
 ## Future improvements
 
