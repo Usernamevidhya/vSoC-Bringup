@@ -1,0 +1,255 @@
+### vSoC-Bringup run 2026-12-10T06:55:06Z mode=tfa run=trace
+### qemu-system-aarch64 -M virt,gic-version=3,secure=on,virtualization=on -cpu cortex-a57 -smp 2 -m 1G -nographic -nic none -no-reboot -device pcie-root-port,id=rp0,chassis=1,addr=1.0 -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-run.c8750a/vsoc.sock -bios /home/claude/vSoC-Bringup/boot/out/flash.bin -device loader,file=/tmp/vsoc-run.c8750a/boot.scr,addr=0x40200000,force-raw=on -device loader,file=/home/claude/vSoC-Bringup/boot/out/Image,addr=0x40400000,force-raw=on -device loader,file=/home/claude/vSoC-Bringup/boot/out/initramfs.uimg,addr=0x44000000,force-raw=on
+qemu-system-aarch64: -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-run.c8750a/vsoc.sock: info: vsoc-pci: connected to RTL simulator at /tmp/vsoc-run.c8750a/vsoc.sock
+NOTICE:  Booting Trusted Firmware
+NOTICE:  BL1: v2.16.0(release):v2.16.0
+NOTICE:  BL1: Built : 12:13:23, Dec 10 2026
+NOTICE:  BL1: Booting BL2
+NOTICE:  BL2: v2.16.0(release):v2.16.0
+NOTICE:  BL2: Built : 12:13:24, Dec 10 2026
+NOTICE:  BL1: Booting BL31
+NOTICE:  BL31: v2.16.0(release):v2.16.0
+NOTICE:  BL31: Built : 12:13:24, Dec 10 2026
+
+
+U-Boot 2026.10 (Dec 10 2026 - 12:04:18 +0530)
+
+DRAM:  1 GiB
+using memory 0x7e44d000-0x7f48d000 for malloc()
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 32 MiB
+Loading Environment from Flash...*** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+No USB controllers found
+Net:   No ethernet found.
+[?25h
+[2KHit any key to stop autoboot: 0
+## Executing script at 40200000
+vsoc: booting Linux from U-Boot
+## Loading init Ramdisk from Legacy Image at 44000000 ...
+   Image Name:   vsoc-initramfs
+   Created:      2026-12-10   6:55:06 UTC
+   Image Type:   AArch64 Linux RAMDisk Image (uncompressed)
+   Data Size:    2556767 Bytes = 2.4 MiB
+   Load Address: 00000000
+   Entry Point:  00000000
+   Verifying Checksum ... OK
+## Flattened Device Tree blob at 7e44aac0
+   Booting using the fdt blob at 0x7e44aac0
+Working FDT set to 7e44aac0
+   Loading Ramdisk to 7d1b9000, end 7d42935f ... OK
+   Loading Device Tree to 000000007d1b3000, end 000000007d1b82b0 ... OK
+Working FDT set to 7d1b3000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+[    0.000000] Linux version 6.18.67 (root@vm) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP Thu Dec 10 12:19:06 IST 2026
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.5
+[    0.000000] percpu: Embedded 26 pages/cpu s69280 r8192 d29024 u106496
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: Spectre-v2
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0 panic=-1 vsoc.run=trace 
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: mapped [mem 0x000000007eb00000-0x000000007ec00000] (1MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 262144
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] ftrace: allocating 13819 entries in 54 pages
+[    0.000000] ftrace: allocated 54 pages with 4 groups
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=2.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 256 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=0
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+[    0.000000] ITS [mem 0x08080000-0x0809ffff]
+[    0.000000] ITS@0x0000000008080000: allocated 8192 Devices @400e0000 (indirect, esz 8, psz 64K, shr 1)
+[    0.000000] ITS@0x0000000008080000: allocated 8192 Interrupt Collections @400f0000 (flat, esz 8, psz 64K, shr 1)
+[    0.000000] GICv3: using LPI property table @0x0000000040100000
+[    0.000000] GICv3: CPU0: using allocated LPI pending table @0x0000000040110000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 62.50MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000068] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.006895] Console: colour dummy device 80x25
+[    0.008285] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.008439] pid_max: default: 32768 minimum: 301
+[    0.010362] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.010403] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.037887] rcu: Hierarchical SRCU implementation.
+[    0.037921] rcu: 	Max phase no-delay instances is 1000.
+[    0.039217] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.042004] smp: Bringing up secondary CPUs ...
+[    0.047622] Detected PIPT I-cache on CPU1
+[    0.048391] GICv3: CPU1: found redistributor 1 region 0:0x00000000080c0000
+[    0.048591] GICv3: CPU1: using allocated LPI pending table @0x0000000040120000
+[    0.049002] CPU1: Booted secondary processor 0x0000000001 [0x411fd070]
+[    0.051561] smp: Brought up 1 node, 2 CPUs
+[    0.051613] SMP: Total of 2 processors activated.
+[    0.051637] CPU: All CPU(s) started at EL2
+[    0.052256] CPU features: detected: 32-bit EL0 Support
+[    0.052349] CPU features: detected: CRC32 instructions
+[    0.061305] alternatives: applying system-wide alternatives
+[    0.093799] Memory: 1012448K/1048576K available (3648K kernel code, 902K rwdata, 1064K rodata, 1600K init, 637K bss, 31920K reserved, 0K cma-reserved)
+[    0.107684] devtmpfs: initialized
+[    0.129843] DMA-API: preallocated 65536 debug entries
+[    0.129882] DMA-API: debugging enabled by kernel config
+[    0.130753] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.130976] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.131380] 30752 pages in range for non-PLT usage
+[    0.131421] 522272 pages in range for PLT usage
+[    0.136633] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.136915] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.136990] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.139686] ASID allocator initialised with 65536 entries
+[    0.139923] Serial: AMBA PL011 UART driver
+[    0.164546] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 14, base_baud = 0) is a PL011 rev1
+[    0.166427] printk: console [ttyAMA0] enabled
+[    0.203855] vgaarb: loaded
+[    0.205409] clocksource: Switched to clocksource arch_sys_counter
+[    0.231758] PCI: CLS 0 bytes, default 64
+[    0.236357] Unpacking initramfs...
+[    0.241779] workingset: timestamp_bits=62 max_order=18 bucket_order=0
+[    0.247459] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    0.248159] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    0.248686] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    0.248750] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    0.249624] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.251602] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.253207] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    0.253538] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.253608] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.253660] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    0.253669] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    0.254828] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.258442] pci 0000:00:01.0: [1b36:000c] type 01 class 0x060400 PCIe Root Port
+[    0.260123] pci 0000:00:01.0: BAR 0 [mem 0x10000000-0x10000fff]
+[    0.260270] pci 0000:00:01.0: PCI bridge to [bus 01]
+[    0.260416] pci 0000:00:01.0:   bridge window [mem 0x10100000-0x101fffff]
+[    0.261382] pci 0000:00:01.0: enabling Extended Tags
+[    0.265597] pci 0000:01:00.0: [1234:5643] type 00 class 0x088000 PCIe Endpoint
+[    0.266082] pci 0000:01:00.0: BAR 0 [mem 0x10100000-0x10100fff]
+[    0.266251] pci 0000:01:00.0: enabling Extended Tags
+[    0.267667] pci 0000:01:00.0: ASPM: default states L0s
+[    0.268441] pci_bus 0000:01: busn_res: [bus 01-ff] end is updated to 01
+[    0.269996] pci 0000:00:01.0: bridge window [io  0x1000-0x0fff] to [bus 01] add_size 1000
+[    0.270373] pci 0000:00:01.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 01] add_size 200000 add_align 100000
+[    0.270695] pci 0000:00:01.0: bridge window [mem 0x00100000-0x001fffff] to [bus 01] add_size 100000 add_align 100000
+[    0.271798] pci 0000:00:01.0: bridge window [mem 0x10000000-0x101fffff]: assigned
+[    0.271955] pci 0000:00:01.0: bridge window [mem 0x8000000000-0x80001fffff 64bit pref]: assigned
+[    0.272002] pci 0000:00:01.0: BAR 0 [mem 0x10200000-0x10200fff]: assigned
+[    0.274315] pci 0000:00:01.0: bridge window [io  0x1000-0x1fff]: assigned
+[    0.274578] pci 0000:01:00.0: BAR 0 [mem 0x10000000-0x10000fff]: assigned
+[    0.274997] pci 0000:00:01.0: PCI bridge to [bus 01]
+[    0.275075] pci 0000:00:01.0:   bridge window [io  0x1000-0x1fff]
+[    0.275746] pci 0000:00:01.0:   bridge window [mem 0x10000000-0x101fffff]
+[    0.276240] pci 0000:00:01.0:   bridge window [mem 0x8000000000-0x80001fffff 64bit pref]
+[    0.277804] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.278192] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    0.278442] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    0.278696] pci_bus 0000:01: resource 0 [io  0x1000-0x1fff]
+[    0.279017] pci_bus 0000:01: resource 1 [mem 0x10000000-0x101fffff]
+[    0.279345] pci_bus 0000:01: resource 2 [mem 0x8000000000-0x80001fffff 64bit pref]
+[    0.302964] clk: Disabling unused clocks
+[    0.321368] Freeing initrd memory: 2496K
+[    0.352342] Freeing unused kernel memory: 1600K
+[    0.356705] Run /init as init process
+vsoc-init: Linux 6.18.67 on aarch64, 2 CPU(s)
+vsoc-init: cmdline: console=ttyAMA0 panic=-1 vsoc.run=trace 
+VSOC-AUTORUN-BEGIN trace
+[    0.523729] vsoc_pcie: loading out-of-tree module taints kernel.
+[    0.554980] vsoc_pcie 0000:01:00.0: vSoC accelerator v1.0: BAR0 [mem 0x10000000-0x10000fff], MSI, DMA mask 64-bit, ring 64 x 32 B @ 0x00000000420cd000 -> /dev/vsoc0
+[    0.555175] vsoc_pcie 0000:01:00.0: kernel executing at EL1 (CurrentEL)
+BATCH count=4 len=256 completed=4 data_ok=4 hw_errors=0 timed_out=0 elapsed=22403us
+=== vsoc tracepoints
+vsoc_test-55      [000] .....     0.654286: vsoc_rpm: resume(clock on) clk_rst=0x00000301
+vsoc_test-55      [000] d....     0.655568: vsoc_submit: slot=0 seq=1 len=256 doorbell_tail=1
+vsoc_test-55      [000] d....     0.655644: vsoc_submit: slot=1 seq=2 len=256 doorbell_tail=2
+vsoc_test-55      [000] d....     0.655646: vsoc_submit: slot=2 seq=3 len=256 doorbell_tail=3
+vsoc_test-55      [000] d....     0.655647: vsoc_submit: slot=3 seq=4 len=256 doorbell_tail=4
+<idle>-0       [000] d.h..     0.660664: vsoc_hardirq: irq_status=0x1 acked_in_hardirq=1
+irq/16-vsoc_pci-54      [000] d....     0.661857: vsoc_complete: slot=0 seq=1 hw_err=0 crc=0x79a7d00a latency_ns=4907888
+irq/16-vsoc_pci-54      [000] .....     0.662010: vsoc_thread_done: reclaimed=1 passes=2
+<idle>-0       [000] d.h..     0.667230: vsoc_hardirq: irq_status=0x1 acked_in_hardirq=1
+irq/16-vsoc_pci-54      [000] d....     0.667481: vsoc_complete: slot=1 seq=2 hw_err=0 crc=0xc58eff15 latency_ns=11575808
+irq/16-vsoc_pci-54      [000] .....     0.667501: vsoc_thread_done: reclaimed=1 passes=2
+<idle>-0       [000] d.h..     0.672256: vsoc_hardirq: irq_status=0x1 acked_in_hardirq=1
+irq/16-vsoc_pci-54      [000] d....     0.672440: vsoc_complete: slot=2 seq=3 hw_err=0 crc=0x85690397 latency_ns=16590976
+irq/16-vsoc_pci-54      [000] .....     0.672458: vsoc_thread_done: reclaimed=1 passes=2
+<idle>-0       [000] d.h..     0.677611: vsoc_hardirq: irq_status=0x1 acked_in_hardirq=1
+irq/16-vsoc_pci-54      [000] d....     0.677721: vsoc_complete: slot=3 seq=4 hw_err=0 crc=0x3796731b latency_ns=21897680
+irq/16-vsoc_pci-54      [000] .....     0.677789: vsoc_thread_done: reclaimed=1 passes=2
+TRACE submits=4 completes=4
+=== function_graph: vsoc_hardirq / vsoc_irq_thread
+ 0)               |  vsoc_hardirq [vsoc_pcie]() {
+ 0) ! 322.640 us  |    }
+ 0) ! 661.264 us  |  }
+ 0)               |  vsoc_irq_thread [vsoc_pcie]() {
+ 0)               |    vsoc_reclaim [vsoc_pcie]() {
+ 0)               |      __vsoc_reclaim [vsoc_pcie]() {
+ 0)   5.184 us    |        }
+ 0)               |        complete() {
+ 0) + 20.512 us   |                        }
+ 0) + 25.008 us   |                      }
+ 0) + 28.704 us   |                    }
+ 0) + 31.472 us   |                  }
+ 0) + 34.464 us   |                }
+ 0) + 40.928 us   |              }
+ 0) + 45.072 us   |            }
+ 0) + 55.648 us   |          }
+ 0) + 60.288 us   |        }
+ 0) ! 171.680 us  |      }
+ 0) + 18.288 us   |      }
+ 0)   6.320 us    |      }
+ 0) ! 263.856 us  |    }
+ 0)               |    vsoc_reclaim [vsoc_pcie]() {
+ 0)               |      __vsoc_reclaim [vsoc_pcie]() {
+ 0)   7.840 us    |        }
+ 0) + 13.408 us   |      }
+ 0) + 18.464 us   |    }
+ 0) ! 343.632 us  |  }
+TRACE graph_hits=1
+VSOC-AUTORUN-EXIT trace rc=0
+[    1.744877] reboot: Power down
+ERROR:   QEMU System Power off: with GPIO.
+--- bridge
+vsoc_bridge: listening on /tmp/vsoc-run.c8750a/vsoc.sock
+vsoc_bridge: QEMU connected (mmio+event channels)
+vsoc_bridge: stats cycles=1303 mmio_rd=15 mmio_wr=22 dma_rd=302 dma_wr=282 dma_err=0 msi=5 resets=1

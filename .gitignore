@@ -43,3 +43,5 @@ logs/qemu_build.log
 logs/qemu_configure.log
 logs/boot_build/
 *.qemu-trace
+logs/driver_build.log
+logs/driver_bridge.log
