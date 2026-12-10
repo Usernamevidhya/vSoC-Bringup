@@ -1,17 +1,31 @@
 [         5] RESET  (PCI reset from QEMU)
 [        10] MMIO W CLK_RST      (0x004) <- 0x00000001
-[        28] MMIO R CLK_RST      (0x004) -> 0x00000101
-[        28] MMIO W CLK_RST      (0x004) <- 0x00000003
-[        38] MMIO R CLK_RST      (0x004) -> 0x00000301
-[        38] MMIO W CTRL         (0x008) <- 0x00000000
-[        39] MMIO W RING_BASE_LO (0x018) <- 0x41000000
-[        40] MMIO W RING_BASE_HI (0x01c) <- 0x00000000
-[        41] MMIO W RING_LEN     (0x020) <- 0x00000004
-[        42] MMIO W IRQ_MASK     (0x014) <- 0x00000000
-[        43] MMIO W CTRL         (0x008) <- 0x00000001
-[        44] MMIO W TAIL_PTR     (0x024) <- 0x00000001
-[        47] DMA  R 0x0000000041000000 -> 0x00000000  BUS ERROR
-[        49] MSI    vector 0
-[        49] INTx   level 1
-[        51] MMIO R STATUS       (0x00c) -> 0x0000040d
-[        52] MMIO R IRQ_STATUS   (0x010) -> 0x00000002
+[       524] MMIO R CLK_RST      (0x004) -> 0x00000001
+[       781] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      1038] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      1295] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      1552] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      1809] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      2066] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      2323] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      2580] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      2837] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      3094] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      3351] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      3608] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      3865] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      4108] MMIO R CLK_RST      (0x004) -> 0x00000101
+[      4108] MMIO W CLK_RST      (0x004) <- 0x00000003
+[      4118] MMIO R CLK_RST      (0x004) -> 0x00000301
+[      4118] MMIO W CTRL         (0x008) <- 0x00000000
+[      4119] MMIO W RING_BASE_LO (0x018) <- 0x41000000
+[      4120] MMIO W RING_BASE_HI (0x01c) <- 0x00000000
+[      4121] MMIO W RING_LEN     (0x020) <- 0x00000004
+[      4122] MMIO W IRQ_MASK     (0x014) <- 0x00000000
+[      4123] MMIO W CTRL         (0x008) <- 0x00000001
+[      4124] MMIO W TAIL_PTR     (0x024) <- 0x00000001
+[      4127] DMA  R 0x0000000041000000 -> 0x00000000  BUS ERROR
+[      4129] MSI    vector 0
+[      4129] INTx   level 1
+[      4131] MMIO R STATUS       (0x00c) -> 0x0000040d
+[      4132] MMIO R IRQ_STATUS   (0x010) -> 0x00000002

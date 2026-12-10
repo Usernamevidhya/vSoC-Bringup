@@ -1,11 +1,26 @@
 [         5] RESET  (PCI reset from QEMU)
 [        10] MMIO W CLK_RST      (0x004) <- 0x00000001
-[        28] MMIO R CLK_RST      (0x004) -> 0x00000101
-[        28] MMIO W CLK_RST      (0x004) <- 0x00000003
-[        38] MMIO R CLK_RST      (0x004) -> 0x00000301
-[        38] MMIO W SCRATCH      (0x034) <- 0x5555aaaa
-[        40] MMIO R SCRATCH      (0x034) -> 0x5555aaaa
-[        40] RESET  (PCI reset from QEMU)
-[        46] MMIO R SCRATCH      (0x034) -> 0x00000000
-[        47] MMIO R CLK_RST      (0x004) -> 0x00000000
-[        48] MMIO R ID_VER       (0x000) -> 0x56430100
+[       268] MMIO R CLK_RST      (0x004) -> 0x00000001
+[       525] MMIO R CLK_RST      (0x004) -> 0x00000001
+[       782] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      1039] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      1296] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      1553] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      1810] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      2067] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      2324] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      2581] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      2838] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      3095] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      3352] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      3609] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      3866] MMIO R CLK_RST      (0x004) -> 0x00000001
+[      4108] MMIO R CLK_RST      (0x004) -> 0x00000101
+[      4108] MMIO W CLK_RST      (0x004) <- 0x00000003
+[      4118] MMIO R CLK_RST      (0x004) -> 0x00000301
+[      4118] MMIO W SCRATCH      (0x034) <- 0x5555aaaa
+[      4120] MMIO R SCRATCH      (0x034) -> 0x5555aaaa
+[      4120] RESET  (PCI reset from QEMU)
+[      4126] MMIO R SCRATCH      (0x034) -> 0x00000000
+[      4127] MMIO R CLK_RST      (0x004) -> 0x00000000
+[      4128] MMIO R ID_VER       (0x000) -> 0x56430100

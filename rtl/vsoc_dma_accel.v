@@ -34,6 +34,10 @@
 `include "vsoc_dma_pkg.vh"
 
 module vsoc_dma_accel #(
+    // Modelled PLL / clock-tree settle time after CLK_EN (1..65536 cycles).
+    // 16 keeps unit tests fast; the QEMU co-simulation build uses 4096
+    // (about 41 us at a nominal 100 MHz) so that a driver which does not
+    // wait for PLL_LOCK misbehaves as it would on silicon.
     parameter integer PLL_LOCK_CYCLES = 16,
     parameter integer SOFT_RST_CYCLES = 8
 ) (
@@ -71,7 +75,7 @@ module vsoc_dma_accel #(
     localparam [63:0] OFF_FLAGS = {59'd0, `VSOC_DESC_FLAGS};
     localparam [63:0] OFF_CRC   = {59'd0, `VSOC_DESC_CRC};
     localparam integer PLL_LAST_I = PLL_LOCK_CYCLES - 1;
-    localparam [7:0]  PLL_LAST  = PLL_LAST_I[7:0];
+    localparam [15:0] PLL_LAST  = PLL_LAST_I[15:0];
     localparam [3:0]  SRST_LEN  = SOFT_RST_CYCLES[3:0];
 
     localparam [3:0] S_IDLE     = 4'd0,
@@ -89,7 +93,7 @@ module vsoc_dma_accel #(
     // Always-on registers
     // =========================================================================
     reg         clk_en_r;
-    reg  [7:0]  pll_cnt;
+    reg  [15:0] pll_cnt;
     reg         pll_lock;
     reg  [3:0]  rst_cnt;
     reg         rst_done;
@@ -244,7 +248,7 @@ module vsoc_dma_accel #(
     always @(posedge clk) begin
         if (!rst_n) begin
             clk_en_r     <= 1'b0;
-            pll_cnt      <= 8'd0;
+            pll_cnt      <= 16'd0;
             pll_lock     <= 1'b0;
             rst_cnt      <= 4'd0;
             rst_done     <= 1'b0;
@@ -256,11 +260,11 @@ module vsoc_dma_accel #(
             if (wr_clkrst)
                 clk_en_r <= wd[`VSOC_CLKRST_CLK_EN];
             if (!clk_en_r) begin
-                pll_cnt  <= 8'd0;
+                pll_cnt  <= 16'd0;
                 pll_lock <= 1'b0;
             end else if (!pll_lock) begin
                 if (pll_cnt == PLL_LAST) pll_lock <= 1'b1;
-                else                                pll_cnt  <= pll_cnt + 8'd1;
+                else                                pll_cnt  <= pll_cnt + 16'd1;
             end
 
             // soft reset: only takes effect while the engine clock runs

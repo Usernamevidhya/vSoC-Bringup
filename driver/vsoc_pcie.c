@@ -21,15 +21,17 @@
  *   ring_len=N    descriptors in the ring (power of two, 2..1024, default 64)
  *   force_intx=1  do not use MSI
  *   fault_lab=N   enable one deliberately wrong code path (docs/fault-lab):
- *                 1 = register access without a clock guarantee,
+ *                 1 = engine reset requested before its clock is stable,
  *                 2 = wrong-direction DMA sync before reading the payload,
- *                 3 = interrupt acknowledged after processing, no drain loop
+ *                 3 = interrupt acknowledged after processing, no drain loop,
+ *                 4 = register dump without a runtime-PM reference
  *
  * Copyright (c) 2026 Vidhyashree K Shetty
  */
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 
 #include <linux/cdev.h>
+#include <linux/delay.h>
 #include <linux/crc32.h>
 #include <linux/debugfs.h>
 #include <linux/dma-mapping.h>
@@ -73,9 +75,15 @@ static bool force_intx;
 module_param(force_intx, bool, 0444);
 MODULE_PARM_DESC(force_intx, "use INTx instead of MSI");
 
+static unsigned int irq_thread_work_us;
+module_param(irq_thread_work_us, uint, 0644);
+MODULE_PARM_DESC(irq_thread_work_us,
+		 "simulated extra work (us) in the IRQ thread after draining the ring; "
+		 "fault-lab race-window amplifier, applies to correct and faulty drivers alike");
+
 static unsigned int fault_lab;
 module_param(fault_lab, uint, 0444);
-MODULE_PARM_DESC(fault_lab, "fault-lab scenario: 0=off 1=clock sequencing 2=DMA sync 3=IRQ ack race");
+MODULE_PARM_DESC(fault_lab, "fault-lab scenario: 0=off 1=clock/reset sequencing 2=DMA sync 3=IRQ ack race 4=runtime-PM reference");
 
 /* hardware descriptor, little-endian, 32 bytes (docs/ARCHITECTURE.md 4.1) */
 struct vsoc_desc {
@@ -99,6 +107,7 @@ struct vsoc_req {
 	ktime_t t_submit;
 	bool completed;         /* reclaimed from the ring (vd->lock) */
 	bool aborted;           /* given back by recovery (vd->lock) */
+	bool leak;              /* device may still access the buffers: never free them */
 };
 
 /* a payload buffer pair and its streaming DMA mappings */
@@ -192,7 +201,7 @@ static int vsoc_hw_bringup(struct vsoc_dev *vd)
 	}
 
 	ret = readl_poll_timeout(vd->regs + VSOC_REG_CLK_RST, v,
-				 v & VSOC_CLKRST_PLL_LOCK, 1, 10000);
+				 v & VSOC_CLKRST_PLL_LOCK, 10, 100000);
 	if (ret) {
 		dev_err(vd->dev, "engine clock did not lock (CLK_RST=0x%08x)\n", v);
 		return ret;
@@ -200,7 +209,7 @@ static int vsoc_hw_bringup(struct vsoc_dev *vd)
 	/* reset the engine and clear any stale GATED_ACCESS flag (W1C) */
 	wr(vd, VSOC_REG_CLK_RST, VSOC_CLKRST_CLK_EN | VSOC_CLKRST_SOFT_RST | VSOC_CLKRST_GATED);
 	ret = readl_poll_timeout(vd->regs + VSOC_REG_CLK_RST, v,
-				 v & VSOC_CLKRST_RST_DONE, 1, 10000);
+				 v & VSOC_CLKRST_RST_DONE, 10, 100000);
 	if (ret) {
 		dev_err(vd->dev, "engine reset did not complete (CLK_RST=0x%08x)\n", v);
 		return ret;
@@ -360,6 +369,8 @@ static irqreturn_t vsoc_irq_thread(int irq, void *data)
 		 */
 		total = vsoc_reclaim(vd);
 		passes = 1;
+		if (irq_thread_work_us)
+			fsleep(irq_thread_work_us);
 		wr(vd, VSOC_REG_IRQ_STATUS, ~0u);
 	} else {
 		do {
@@ -367,6 +378,9 @@ static irqreturn_t vsoc_irq_thread(int irq, void *data)
 			total += n;
 			passes++;
 		} while (n);
+		/* same extra work; harmless because the ack happened in hardirq */
+		if (irq_thread_work_us)
+			fsleep(irq_thread_work_us);
 	}
 	trace_vsoc_thread_done(total, passes);
 
@@ -404,6 +418,10 @@ static int vsoc_submit(struct vsoc_dev *vd, struct vsoc_req *rq,
 
 	for (;;) {
 		spin_lock_irqsave(&vd->lock, fl);
+		if (vd->gone) {
+			spin_unlock_irqrestore(&vd->lock, fl);
+			return -ENODEV;
+		}
 		if (!vd->recovering && ((vd->tail + 1) & vd->mask) != vd->clean)
 			break;
 		spin_unlock_irqrestore(&vd->lock, fl);
@@ -485,9 +503,31 @@ static int vsoc_recover(struct vsoc_dev *vd, const char *why)
 	ret = readl_poll_timeout(vd->regs + VSOC_REG_STATUS, v,
 				 v != ~0u && (v & VSOC_STATUS_IDLE), 100, 500000);
 	if (ret) {
-		/* never free memory a busy DMA engine may still write */
+		/*
+		 * The device cannot be proven idle, so it may still read or write
+		 * the payload buffers. Wake every waiter with an error, but mark
+		 * the requests so their buffers are leaked rather than freed:
+		 * freed memory reused by the kernel could be corrupted by a late
+		 * DMA write.
+		 */
 		dev_err(vd->dev, "engine not idle after stop (STATUS=0x%08x); device disabled\n", v);
-		vd->gone = true;
+		spin_lock_irqsave(&vd->lock, fl);
+		for (slot = vd->clean; slot != vd->tail; slot = (slot + 1) & vd->mask) {
+			struct vsoc_req *rq = vd->slot_req[slot];
+
+			vd->slot_req[slot] = NULL;
+			if (rq) {
+				rq->aborted = true;
+				rq->leak = true;
+				rq->hw_err = 0xFF;
+				complete(&rq->done);
+			}
+		}
+		vd->st.timeouts += outstanding;
+		WRITE_ONCE(vd->gone, true);
+		spin_unlock_irqrestore(&vd->lock, fl);
+		wake_up_interruptible(&vd->space_wq);
+		wake_up_interruptible(&vd->event_wq);
 		mutex_unlock(&vd->recover_lock);
 		return -EIO;
 	}
@@ -532,11 +572,13 @@ static int vsoc_wait(struct vsoc_dev *vd, struct vsoc_req *rq, unsigned int ms)
 		return rq->aborted ? -ETIMEDOUT : 0;
 
 	vsoc_recover(vd, "request timeout");
+	/* recovery (successful or not) completes every outstanding request */
+	wait_for_completion(&rq->done);
 	spin_lock_irqsave(&vd->lock, fl);
 	done = rq->completed;
 	spin_unlock_irqrestore(&vd->lock, fl);
-	/* recovery completed (or aborted) every outstanding request */
-	wait_for_completion(&rq->done);
+	if (rq->leak)
+		return -EIO;
 	return done ? -ETIMEDOUT : -EIO;
 }
 
@@ -642,8 +684,8 @@ static int vsoc_read_regs(struct vsoc_dev *vd, struct vsoc_regs *r)
 {
 	int ret;
 
-	if (fault_lab == VSOC_FL_CLK_SEQ) {
-		/* FAULT LAB 1 (wrong): no runtime-PM reference -> clock may be gated */
+	if (fault_lab == VSOC_FL_RPM) {
+		/* FAULT LAB 4 (wrong): no runtime-PM reference -> clock may be gated */
 		vsoc_snapshot_regs(vd, r);
 		return 0;
 	}
@@ -687,6 +729,14 @@ static long vsoc_ioc_xfer(struct vsoc_dev *vd, void __user *uarg)
 	ret = vsoc_submit(vd, &b.rq, b.src_dma, b.dst_dma, x.len, true);
 	if (!ret)
 		ret = vsoc_wait(vd, &b.rq, VSOC_XFER_TIMEOUT);
+	if (b.rq.leak) {
+		/* device may still own the buffers: leak them deliberately */
+		dev_err_ratelimited(vd->dev, "leaking 2 x %u bytes of DMA buffers owned by an unresponsive device\n",
+				    x.len);
+		pm_runtime_put_autosuspend(vd->dev);
+		kfree(out);
+		return -EIO;
+	}
 	/* after completion or recovery the device no longer owns the buffers */
 	x.sw_crc = vsoc_buf_finish(vd, &b, out);
 	x.crc = b.rq.crc;
@@ -774,13 +824,23 @@ static long vsoc_ioc_batch(struct vsoc_dev *vd, void __user *uarg)
 	ret = submitted == bt.count ? 0 : ret;
 unmap:
 	for (j = 0; j < i && j < bt.count; j++) {
-		u32 sw = vsoc_buf_finish(vd, &bufs[j], NULL);
+		u32 sw;
+
+		if (bufs[j].rq.leak) {
+			/* device may still own them: never unmap or free */
+			bufs[j].src = bufs[j].dst = NULL;
+			ret = -EIO;
+			continue;
+		}
+		sw = vsoc_buf_finish(vd, &bufs[j], NULL);
 
 		if (j < submitted && bufs[j].rq.completed && !bufs[j].rq.hw_err &&
 		    sw == bufs[j].rq.crc && !memcmp(bufs[j].src, bufs[j].dst, bt.len))
 			bt.data_ok++;
 	}
 	pm_runtime_put_autosuspend(vd->dev);
+	if (ret == -EIO)
+		dev_err_ratelimited(vd->dev, "batch: leaking DMA buffers owned by an unresponsive device\n");
 	if (!ret && copy_to_user(uarg, &bt, sizeof(bt)))
 		ret = -EFAULT;
 free:
@@ -1072,10 +1132,16 @@ static int vsoc_runtime_resume(struct device *dev)
 	int ret;
 
 	wr(vd, VSOC_REG_CLK_RST, VSOC_CLKRST_CLK_EN);
-	ret = readl_poll_timeout(vd->regs + VSOC_REG_CLK_RST, v, v & VSOC_CLKRST_PLL_LOCK, 1, 10000);
-	if (ret) {
-		dev_err(dev, "runtime resume: clock did not lock (CLK_RST=0x%08x)\n", v);
-		return ret;
+	if (fault_lab == VSOC_FL_CLK_SEQ) {
+		/* FAULT LAB 1 (wrong): use the engine as soon as the clock is requested */
+		v = rd(vd, VSOC_REG_CLK_RST);
+	} else {
+		ret = readl_poll_timeout(vd->regs + VSOC_REG_CLK_RST, v,
+					 v & VSOC_CLKRST_PLL_LOCK, 10, 100000);
+		if (ret) {
+			dev_err(dev, "runtime resume: clock did not lock (CLK_RST=0x%08x)\n", v);
+			return ret;
+		}
 	}
 	if (!(v & VSOC_CLKRST_RST_DONE)) {
 		/* engine lost its state (should not happen with clock gating) */

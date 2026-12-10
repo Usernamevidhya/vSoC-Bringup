@@ -106,8 +106,9 @@ struct vsoc_event {
 
 /* driver fault-lab scenarios (module parameter fault_lab=) */
 #define VSOC_FL_NONE          0
-#define VSOC_FL_CLK_SEQ       1   /* scenario 1: register access without clock guarantee */
+#define VSOC_FL_CLK_SEQ       1   /* scenario 1a: reset requested before PLL lock, no read-back */
 #define VSOC_FL_DMA_SYNC      2   /* scenario 2: wrong-direction sync before reading payload */
 #define VSOC_FL_IRQ_ACK       3   /* scenario 3: ack-all after processing, no drain loop */
+#define VSOC_FL_RPM           4   /* scenario 1b: register dump without a runtime-PM reference */
 
 #endif /* VSOC_UAPI_H */

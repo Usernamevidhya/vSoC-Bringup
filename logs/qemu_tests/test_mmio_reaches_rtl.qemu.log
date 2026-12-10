@@ -1,61 +1,106 @@
-[I 0.000001] OPENED
-qemu-system-aarch64: -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-qt-0pz66h_3/vsoc.sock: info: vsoc-pci: connected to RTL simulator at /tmp/vsoc-qt-0pz66h_3/vsoc.sock
+[I 0.000000] OPENED
+qemu-system-aarch64: -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-qt-2nfj9mfr/vsoc.sock: info: vsoc-pci: connected to RTL simulator at /tmp/vsoc-qt-2nfj9mfr/vsoc.sock
 vsoc_reset PCI reset forwarded to RTL
-[R +0.009971] writel 0x4010008018 0x10100
-[S +0.009982] OK
-[R +0.010016] writel 0x4010008020 0x10001000
-[S +0.010093] OK
-[R +0.010122] writel 0x4010008004 0x6
-[S +0.010289] OK
-[R +0.010316] writel 0x4010100010 0x10000000
-[S +0.010320] OK
-[R +0.010345] writel 0x4010100004 0x6
-[S +0.010493] OK
-[R +0.010528] readl 0x10000000
+[R +0.015349] writel 0x4010008018 0x10100
+[S +0.015362] OK
+[R +0.015431] writel 0x4010008020 0x10001000
+[S +0.015543] OK
+[R +0.015700] writel 0x4010008004 0x6
+[S +0.015893] OK
+[R +0.015920] writel 0x4010100010 0x10000000
+[S +0.015923] OK
+[R +0.015937] writel 0x4010100004 0x6
+[S +0.016113] OK
+[R +0.016140] readl 0x10000000
 vsoc_mmio_read off=0x000 val=0x56430100
-[S +0.010551] OK 0x0000000056430100
-[R +0.010609] writel 0x10000034 0xdeadbeef
+[S +0.016218] OK 0x0000000056430100
+[R +0.016240] writel 0x10000034 0xdeadbeef
 vsoc_mmio_write off=0x034 val=0xdeadbeef
-[S +0.010642] OK
-[R +0.010672] readl 0x10000034
+[S +0.016270] OK
+[R +0.016294] readl 0x10000034
 vsoc_mmio_read off=0x034 val=0xdeadbeef
-[S +0.010709] OK 0x00000000deadbeef
-[R +0.010735] writel 0x10000034 0x0
+[S +0.016324] OK 0x00000000deadbeef
+[R +0.016343] writel 0x10000034 0x0
 vsoc_mmio_write off=0x034 val=0x00000000
-[S +0.010764] OK
-[R +0.010788] readl 0x10000034
+[S +0.016372] OK
+[R +0.016389] readl 0x10000034
 vsoc_mmio_read off=0x034 val=0x00000000
-[S +0.010838] OK 0x0000000000000000
-[R +0.010869] writel 0x10000034 0x12345678
+[S +0.016418] OK 0x0000000000000000
+[R +0.016436] writel 0x10000034 0x12345678
 vsoc_mmio_write off=0x034 val=0x12345678
-[S +0.010897] OK
-[R +0.010924] readl 0x10000034
+[S +0.016465] OK
+[R +0.016481] readl 0x10000034
 vsoc_mmio_read off=0x034 val=0x12345678
-[S +0.010960] OK 0x0000000012345678
-[R +0.010985] readl 0x1000000c
+[S +0.016511] OK 0x0000000012345678
+[R +0.016529] readl 0x1000000c
 vsoc_mmio_read off=0x00c val=0xffffffff
-[S +0.011020] OK 0x00000000ffffffff
-[R +0.011045] readl 0x10000004
+[S +0.016558] OK 0x00000000ffffffff
+[R +0.016575] readl 0x10000004
 vsoc_mmio_read off=0x004 val=0x00010000
-[S +0.011080] OK 0x0000000000010000
-[R +0.011107] writel 0x10000004 0x1
+[S +0.016604] OK 0x0000000000010000
+[R +0.016622] writel 0x10000004 0x1
 vsoc_mmio_write off=0x004 val=0x00000001
-[S +0.011141] OK
-[R +0.011168] readl 0x10000004
+[S +0.016650] OK
+[R +0.016670] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.016714] OK 0x0000000000010001
+[R +0.016730] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.016774] OK 0x0000000000010001
+[R +0.016818] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.016866] OK 0x0000000000010001
+[R +0.016883] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.016935] OK 0x0000000000010001
+[R +0.016968] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.017042] OK 0x0000000000010001
+[R +0.017059] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.017091] OK 0x0000000000010001
+[R +0.017108] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.017149] OK 0x0000000000010001
+[R +0.017165] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.017222] OK 0x0000000000010001
+[R +0.017238] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.017303] OK 0x0000000000010001
+[R +0.017319] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.017358] OK 0x0000000000010001
+[R +0.017374] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.017426] OK 0x0000000000010001
+[R +0.017441] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.017485] OK 0x0000000000010001
+[R +0.017501] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.017542] OK 0x0000000000010001
+[R +0.017558] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.017615] OK 0x0000000000010001
+[R +0.017631] readl 0x10000004
+vsoc_mmio_read off=0x004 val=0x00010001
+[S +0.017670] OK 0x0000000000010001
+[R +0.017686] readl 0x10000004
 vsoc_mmio_read off=0x004 val=0x00010101
-[S +0.011203] OK 0x0000000000010101
-[R +0.011227] writel 0x10000004 0x3
+[S +0.017737] OK 0x0000000000010101
+[R +0.017754] writel 0x10000004 0x3
 vsoc_mmio_write off=0x004 val=0x00000003
-[S +0.011264] OK
-[R +0.011290] readl 0x10000004
+[S +0.017780] OK
+[R +0.017799] readl 0x10000004
 vsoc_mmio_read off=0x004 val=0x00010301
-[S +0.011325] OK 0x0000000000010301
-[R +0.011350] readl 0x1000000c
+[S +0.017837] OK 0x0000000000010301
+[R +0.017854] readl 0x1000000c
 vsoc_mmio_read off=0x00c val=0x00000001
-[S +0.011385] OK 0x0000000000000001
-[I +0.012470] CLOSED
+[S +0.017890] OK 0x0000000000000001
+[I +0.018977] CLOSED
 
 --- bridge ---
-vsoc_bridge: listening on /tmp/vsoc-qt-0pz66h_3/vsoc.sock
+vsoc_bridge: listening on /tmp/vsoc-qt-2nfj9mfr/vsoc.sock
 vsoc_bridge: QEMU connected (mmio+event channels)
-vsoc_bridge: stats cycles=48 mmio_rd=9 mmio_wr=5 dma_rd=0 dma_wr=0 dma_err=0 msi=0 resets=1
+vsoc_bridge: stats cycles=4128 mmio_rd=24 mmio_wr=5 dma_rd=0 dma_wr=0 dma_err=0 msi=0 resets=1
