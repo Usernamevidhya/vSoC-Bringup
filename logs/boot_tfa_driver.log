@@ -1,18 +1,18 @@
-### vSoC-Bringup run 2026-12-10T08:31:29Z mode=tfa run=driver
-### qemu-system-aarch64 -M virt,gic-version=3,secure=on,virtualization=on -cpu cortex-a57 -smp 2 -m 1G -nographic -nic none -no-reboot -device pcie-root-port,id=rp0,chassis=1,addr=1.0 -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-run.RzwAAh/vsoc.sock -bios /home/claude/vSoC-Bringup/boot/out/flash.bin -device loader,file=/tmp/vsoc-run.RzwAAh/boot.scr,addr=0x40200000,force-raw=on -device loader,file=/home/claude/vSoC-Bringup/boot/out/Image,addr=0x40400000,force-raw=on -device loader,file=/home/claude/vSoC-Bringup/boot/out/initramfs.uimg,addr=0x44000000,force-raw=on
-qemu-system-aarch64: -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-run.RzwAAh/vsoc.sock: info: vsoc-pci: connected to RTL simulator at /tmp/vsoc-run.RzwAAh/vsoc.sock
+### vSoC-Bringup run 2026-12-10T09:55:54Z mode=tfa run=driver
+### qemu-system-aarch64 -M virt,gic-version=3,secure=on,virtualization=on -cpu cortex-a57 -smp 2 -m 1G -nographic -nic none -no-reboot -device pcie-root-port,id=rp0,chassis=1,addr=1.0 -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-run.0173P5/vsoc.sock -bios /home/vidhyavidhya_0407/vSoC-Bringup/boot/out/flash.bin -device loader,file=/tmp/vsoc-run.0173P5/boot.scr,addr=0x40200000,force-raw=on -device loader,file=/home/vidhyavidhya_0407/vSoC-Bringup/boot/out/Image,addr=0x40400000,force-raw=on -device loader,file=/home/vidhyavidhya_0407/vSoC-Bringup/boot/out/initramfs.uimg,addr=0x44000000,force-raw=on
+qemu-system-aarch64: -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-run.0173P5/vsoc.sock: info: vsoc-pci: connected to RTL simulator at /tmp/vsoc-run.0173P5/vsoc.sock
 NOTICE:  Booting Trusted Firmware
 NOTICE:  BL1: v2.16.0(release):v2.16.0
-NOTICE:  BL1: Built : 12:13:23, Dec 10 2026
+NOTICE:  BL1: Built : 09:39:55, Dec 10 2026
 NOTICE:  BL1: Booting BL2
 NOTICE:  BL2: v2.16.0(release):v2.16.0
-NOTICE:  BL2: Built : 12:13:24, Dec 10 2026
+NOTICE:  BL2: Built : 09:39:57, Dec 10 2026
 NOTICE:  BL1: Booting BL31
 NOTICE:  BL31: v2.16.0(release):v2.16.0
-NOTICE:  BL31: Built : 12:13:24, Dec 10 2026
+NOTICE:  BL31: Built : 09:39:58, Dec 10 2026
 
 
-U-Boot 2026.10 (Dec 10 2026 - 12:04:18 +0530)
+U-Boot 2026.10 (Dec 10 2026 - 09:38:55 +0000)
 
 DRAM:  1 GiB
 using memory 0x7e44d000-0x7f48d000 for malloc()
@@ -31,23 +31,23 @@ Net:   No ethernet found.
 vsoc: booting Linux from U-Boot
 ## Loading init Ramdisk from Legacy Image at 44000000 ...
    Image Name:   vsoc-initramfs
-   Created:      2026-12-10   7:06:24 UTC
+   Created:      2026-12-10   9:40:04 UTC
    Image Type:   AArch64 Linux RAMDisk Image (uncompressed)
-   Data Size:    2558671 Bytes = 2.4 MiB
+   Data Size:    2889408 Bytes = 2.8 MiB
    Load Address: 00000000
    Entry Point:  00000000
    Verifying Checksum ... OK
 ## Flattened Device Tree blob at 7e44aac0
    Booting using the fdt blob at 0x7e44aac0
 Working FDT set to 7e44aac0
-   Loading Ramdisk to 7d1b9000, end 7d429acf ... OK
-   Loading Device Tree to 000000007d1b3000, end 000000007d1b82b0 ... OK
-Working FDT set to 7d1b3000
+   Loading Ramdisk to 7d168000, end 7d4296c0 ... OK
+   Loading Device Tree to 000000007d162000, end 000000007d1672b0 ... OK
+Working FDT set to 7d162000
 
 Starting kernel ...
 
 [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
-[    0.000000] Linux version 6.18.67 (root@vm) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP Thu Dec 10 12:19:06 IST 2026
+[    0.000000] Linux version 6.18.67 (vidhyavidhya_0407@DESKTOP-5Q42C2I) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP Thu Dec 10 09:37:46 UTC 2026
 [    0.000000] random: crng init done
 [    0.000000] Machine model: linux,dummy-virt
 [    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
@@ -107,102 +107,102 @@ Starting kernel ...
 [    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
 [    0.000000] arch_timer: cp15 timer running at 62.50MHz (phys).
 [    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
-[    0.000068] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
-[    0.006997] Console: colour dummy device 80x25
-[    0.008429] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
-[    0.008597] pid_max: default: 32768 minimum: 301
-[    0.010651] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
-[    0.010718] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
-[    0.040863] rcu: Hierarchical SRCU implementation.
-[    0.040922] rcu: 	Max phase no-delay instances is 1000.
-[    0.042270] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
-[    0.045425] smp: Bringing up secondary CPUs ...
-[    0.049414] Detected PIPT I-cache on CPU1
-[    0.050198] GICv3: CPU1: found redistributor 1 region 0:0x00000000080c0000
-[    0.050425] GICv3: CPU1: using allocated LPI pending table @0x0000000040120000
-[    0.050933] CPU1: Booted secondary processor 0x0000000001 [0x411fd070]
-[    0.053942] smp: Brought up 1 node, 2 CPUs
-[    0.053998] SMP: Total of 2 processors activated.
-[    0.054021] CPU: All CPU(s) started at EL2
-[    0.054082] CPU features: detected: 32-bit EL0 Support
-[    0.054128] CPU features: detected: CRC32 instructions
-[    0.061927] alternatives: applying system-wide alternatives
-[    0.103204] Memory: 1011484K/1048576K available (3648K kernel code, 902K rwdata, 1064K rodata, 1600K init, 637K bss, 31920K reserved, 0K cma-reserved)
-[    0.117578] devtmpfs: initialized
-[    0.144294] DMA-API: preallocated 65536 debug entries
-[    0.144360] DMA-API: debugging enabled by kernel config
-[    0.145282] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
-[    0.145520] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
-[    0.145943] 30752 pages in range for non-PLT usage
-[    0.145985] 522272 pages in range for PLT usage
-[    0.151852] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
-[    0.152179] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
-[    0.152258] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
-[    0.155084] ASID allocator initialised with 65536 entries
-[    0.155327] Serial: AMBA PL011 UART driver
-[    0.181808] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 14, base_baud = 0) is a PL011 rev1
-[    0.183801] printk: console [ttyAMA0] enabled
-[    0.218966] vgaarb: loaded
-[    0.221071] clocksource: Switched to clocksource arch_sys_counter
-[    0.240221] PCI: CLS 0 bytes, default 64
-[    0.247532] Unpacking initramfs...
-[    0.251749] workingset: timestamp_bits=62 max_order=18 bucket_order=0
-[    0.262850] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
-[    0.263765] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
-[    0.264290] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
-[    0.264338] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
-[    0.265185] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
-[    0.266597] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
-[    0.267995] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
-[    0.268211] pci_bus 0000:00: root bus resource [bus 00-ff]
-[    0.268269] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
-[    0.268304] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
-[    0.268312] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
-[    0.269750] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
-[    0.274609] pci 0000:00:01.0: [1b36:000c] type 01 class 0x060400 PCIe Root Port
-[    0.276574] pci 0000:00:01.0: BAR 0 [mem 0x10000000-0x10000fff]
-[    0.276963] pci 0000:00:01.0: PCI bridge to [bus 01]
-[    0.277115] pci 0000:00:01.0:   bridge window [mem 0x10100000-0x101fffff]
-[    0.277862] pci 0000:00:01.0: enabling Extended Tags
-[    0.281619] pci 0000:01:00.0: [1234:5643] type 00 class 0x088000 PCIe Endpoint
-[    0.282183] pci 0000:01:00.0: BAR 0 [mem 0x10100000-0x10100fff]
-[    0.282362] pci 0000:01:00.0: enabling Extended Tags
-[    0.283855] pci 0000:01:00.0: ASPM: default states L0s
-[    0.284606] pci_bus 0000:01: busn_res: [bus 01-ff] end is updated to 01
-[    0.285752] pci 0000:00:01.0: bridge window [io  0x1000-0x0fff] to [bus 01] add_size 1000
-[    0.286111] pci 0000:00:01.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 01] add_size 200000 add_align 100000
-[    0.286349] pci 0000:00:01.0: bridge window [mem 0x00100000-0x001fffff] to [bus 01] add_size 100000 add_align 100000
-[    0.288995] pci 0000:00:01.0: bridge window [mem 0x10000000-0x101fffff]: assigned
-[    0.289156] pci 0000:00:01.0: bridge window [mem 0x8000000000-0x80001fffff 64bit pref]: assigned
-[    0.289193] pci 0000:00:01.0: BAR 0 [mem 0x10200000-0x10200fff]: assigned
-[    0.289858] pci 0000:00:01.0: bridge window [io  0x1000-0x1fff]: assigned
-[    0.290325] pci 0000:01:00.0: BAR 0 [mem 0x10000000-0x10000fff]: assigned
-[    0.290812] pci 0000:00:01.0: PCI bridge to [bus 01]
-[    0.290898] pci 0000:00:01.0:   bridge window [io  0x1000-0x1fff]
-[    0.291580] pci 0000:00:01.0:   bridge window [mem 0x10000000-0x101fffff]
-[    0.292091] pci 0000:00:01.0:   bridge window [mem 0x8000000000-0x80001fffff 64bit pref]
-[    0.293627] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
-[    0.293682] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
-[    0.293693] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
-[    0.293753] pci_bus 0000:01: resource 0 [io  0x1000-0x1fff]
-[    0.293763] pci_bus 0000:01: resource 1 [mem 0x10000000-0x101fffff]
-[    0.293770] pci_bus 0000:01: resource 2 [mem 0x8000000000-0x80001fffff 64bit pref]
-[    0.324584] clk: Disabling unused clocks
-[    0.338645] Freeing initrd memory: 2496K
-[    0.378687] Freeing unused kernel memory: 1600K
-[    0.383471] Run /init as init process
+[    0.000075] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.007293] Console: colour dummy device 80x25
+[    0.008984] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.009162] pid_max: default: 32768 minimum: 301
+[    0.011297] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.011338] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.047591] rcu: Hierarchical SRCU implementation.
+[    0.047636] rcu: 	Max phase no-delay instances is 1000.
+[    0.049056] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.052049] smp: Bringing up secondary CPUs ...
+[    0.055611] Detected PIPT I-cache on CPU1
+[    0.056556] GICv3: CPU1: found redistributor 1 region 0:0x00000000080c0000
+[    0.056774] GICv3: CPU1: using allocated LPI pending table @0x0000000040120000
+[    0.057350] CPU1: Booted secondary processor 0x0000000001 [0x411fd070]
+[    0.062130] smp: Brought up 1 node, 2 CPUs
+[    0.062197] SMP: Total of 2 processors activated.
+[    0.062224] CPU: All CPU(s) started at EL2
+[    0.062286] CPU features: detected: 32-bit EL0 Support
+[    0.062340] CPU features: detected: CRC32 instructions
+[    0.070683] alternatives: applying system-wide alternatives
+[    0.108773] Memory: 1012124K/1048576K available (3648K kernel code, 902K rwdata, 1064K rodata, 1600K init, 637K bss, 32244K reserved, 0K cma-reserved)
+[    0.125770] devtmpfs: initialized
+[    0.152798] DMA-API: preallocated 65536 debug entries
+[    0.152857] DMA-API: debugging enabled by kernel config
+[    0.153946] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.154193] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.154665] 30752 pages in range for non-PLT usage
+[    0.154713] 522272 pages in range for PLT usage
+[    0.160821] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.161138] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.161225] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.168068] ASID allocator initialised with 65536 entries
+[    0.168438] Serial: AMBA PL011 UART driver
+[    0.196990] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 14, base_baud = 0) is a PL011 rev1
+[    0.200098] printk: console [ttyAMA0] enabled
+[    0.257764] vgaarb: loaded
+[    0.262447] clocksource: Switched to clocksource arch_sys_counter
+[    0.288277] PCI: CLS 0 bytes, default 64
+[    0.293557] Unpacking initramfs...
+[    0.308132] workingset: timestamp_bits=62 max_order=18 bucket_order=0
+[    0.311715] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    0.312659] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    0.313189] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    0.313244] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    0.313847] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.315032] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.316995] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    0.317222] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.317283] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.317324] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    0.317334] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    0.321677] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.326033] pci 0000:00:01.0: [1b36:000c] type 01 class 0x060400 PCIe Root Port
+[    0.331097] pci 0000:00:01.0: BAR 0 [mem 0x10000000-0x10000fff]
+[    0.333148] pci 0000:00:01.0: PCI bridge to [bus 01]
+[    0.333329] pci 0000:00:01.0:   bridge window [mem 0x10100000-0x101fffff]
+[    0.334532] pci 0000:00:01.0: enabling Extended Tags
+[    0.345103] pci 0000:01:00.0: [1234:5643] type 00 class 0x088000 PCIe Endpoint
+[    0.345595] pci 0000:01:00.0: BAR 0 [mem 0x10100000-0x10100fff]
+[    0.345788] pci 0000:01:00.0: enabling Extended Tags
+[    0.348779] pci 0000:01:00.0: ASPM: default states L0s
+[    0.349564] pci_bus 0000:01: busn_res: [bus 01-ff] end is updated to 01
+[    0.350964] pci 0000:00:01.0: bridge window [io  0x1000-0x0fff] to [bus 01] add_size 1000
+[    0.351540] pci 0000:00:01.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 01] add_size 200000 add_align 100000
+[    0.351855] pci 0000:00:01.0: bridge window [mem 0x00100000-0x001fffff] to [bus 01] add_size 100000 add_align 100000
+[    0.352868] pci 0000:00:01.0: bridge window [mem 0x10000000-0x101fffff]: assigned
+[    0.353019] pci 0000:00:01.0: bridge window [mem 0x8000000000-0x80001fffff 64bit pref]: assigned
+[    0.353061] pci 0000:00:01.0: BAR 0 [mem 0x10200000-0x10200fff]: assigned
+[    0.353756] pci 0000:00:01.0: bridge window [io  0x1000-0x1fff]: assigned
+[    0.354542] pci 0000:01:00.0: BAR 0 [mem 0x10000000-0x10000fff]: assigned
+[    0.355013] pci 0000:00:01.0: PCI bridge to [bus 01]
+[    0.355146] pci 0000:00:01.0:   bridge window [io  0x1000-0x1fff]
+[    0.356296] pci 0000:00:01.0:   bridge window [mem 0x10000000-0x101fffff]
+[    0.357306] pci 0000:00:01.0:   bridge window [mem 0x8000000000-0x80001fffff 64bit pref]
+[    0.364101] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.367380] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    0.367660] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    0.369831] pci_bus 0000:01: resource 0 [io  0x1000-0x1fff]
+[    0.369860] pci_bus 0000:01: resource 1 [mem 0x10000000-0x101fffff]
+[    0.370065] pci_bus 0000:01: resource 2 [mem 0x8000000000-0x80001fffff 64bit pref]
+[    0.411121] clk: Disabling unused clocks
+[    0.472846] Freeing initrd memory: 2820K
+[    0.506408] Freeing unused kernel memory: 1600K
+[    0.510388] Run /init as init process
 vsoc-init: Linux 6.18.67 on aarch64, 2 CPU(s)
 vsoc-init: cmdline: console=ttyAMA0 panic=-1 vsoc.run=driver 
 VSOC-AUTORUN-BEGIN driver
 === insmod: insmod /opt/vsoc/modules/vsoc_pcie.ko
-[    0.556859] vsoc_pcie: loading out-of-tree module taints kernel.
-[    0.584538] vsoc_pcie 0000:01:00.0: vSoC accelerator v1.0: BAR0 [mem 0x10000000-0x10000fff], MSI, DMA mask 64-bit, ring 64 x 32 B @ 0x0000000041950000 -> /dev/vsoc0
-[    0.584666] vsoc_pcie 0000:01:00.0: kernel executing at EL1 (CurrentEL)
+[    0.737987] vsoc_pcie: loading out-of-tree module taints kernel.
+[    0.777802] vsoc_pcie 0000:01:00.0: vSoC accelerator v1.0: BAR0 [mem 0x10000000-0x10000fff], MSI, DMA mask 64-bit, ring 64 x 32 B @ 0x000000004192e000 -> /dev/vsoc0
+[    0.777957] vsoc_pcie 0000:01:00.0: kernel executing at EL1 (CurrentEL)
 CHECK insmod PASS
 [    0.000000] Kernel command line: console=ttyAMA0 panic=-1 vsoc.run=driver 
-[    0.556859] vsoc_pcie: loading out-of-tree module taints kernel.
-[    0.584538] vsoc_pcie 0000:01:00.0: vSoC accelerator v1.0: BAR0 [mem 0x10000000-0x10000fff], MSI, DMA mask 64-bit, ring 64 x 32 B @ 0x0000000041950000 -> /dev/vsoc0
-[    0.584666] vsoc_pcie 0000:01:00.0: kernel executing at EL1 (CurrentEL)
+[    0.737987] vsoc_pcie: loading out-of-tree module taints kernel.
+[    0.777802] vsoc_pcie 0000:01:00.0: vSoC accelerator v1.0: BAR0 [mem 0x10000000-0x10000fff], MSI, DMA mask 64-bit, ring 64 x 32 B @ 0x000000004192e000 -> /dev/vsoc0
+[    0.777957] vsoc_pcie 0000:01:00.0: kernel executing at EL1 (CurrentEL)
 === devnode: test -c /dev/vsoc0
 CHECK devnode PASS
 === bound: sh -c readlink /sys/bus/pci/devices/0000:01:00.0/driver | grep -q vsoc_pcie
@@ -215,7 +215,7 @@ id_ver         0x56430100 (v1.0)
 bar0           0x10000000 size 4096
 irq            MSI
 dma mask       64-bit
-ring           64 descriptors at bus address 0x41950000
+ring           64 descriptors at bus address 0x4192e000
 max transfer   65536 bytes
 uapi           v1
 fault_lab      0
@@ -227,7 +227,7 @@ CHECK info PASS
   0x0c STATUS        0x00000009  IDLE=1 BUSY=0 HALTED=0 RUN=1 state=0 last_err=0
   0x10 IRQ_STATUS    0x00000000
   0x14 IRQ_MASK      0x00000000
-  0x18 RING_BASE_LO  0x41950000
+  0x18 RING_BASE_LO  0x4192e000
   0x1c RING_BASE_HI  0x00000000
   0x20 RING_LEN      0x00000040
   0x24 TAIL_PTR      0x00000000
@@ -238,103 +238,104 @@ CHECK info PASS
   0x38 DONE_COUNT    0x00000000
 CHECK registers PASS
 === dma_random: vsoc_test dma -n 24
-DMA 24/24 transfers verified (1.59 s wall clock, emulated system)
+[    2.090304] hrtimer: interrupt took 14877392 ns
+DMA 24/24 transfers verified (2.45 s wall clock, emulated system)
 CHECK dma_random PASS
 === dma_max: vsoc_test dma -n 2 -l 65536
-  len=65536  hw_crc=0x5f17f34b sw_crc=0x5f17f34b ref_crc=0x5f17f34b data=match err=0 latency=873603us OK
-  len=65536  hw_crc=0x37652a19 sw_crc=0x37652a19 ref_crc=0x37652a19 data=match err=0 latency=839046us OK
-DMA 2/2 transfers verified (1.72 s wall clock, emulated system)
+  len=65536  hw_crc=0x5f17f34b sw_crc=0x5f17f34b ref_crc=0x5f17f34b data=match err=0 latency=1504932us OK
+  len=65536  hw_crc=0x37652a19 sw_crc=0x37652a19 ref_crc=0x37652a19 data=match err=0 latency=1523148us OK
+DMA 2/2 transfers verified (3.03 s wall clock, emulated system)
 CHECK dma_max PASS
 === dma_min: vsoc_test dma -n 4 -l 4
-  len=4      hw_crc=0x1e36022f sw_crc=0x1e36022f ref_crc=0x1e36022f data=match err=0 latency=400us OK
-  len=4      hw_crc=0xd47dabaf sw_crc=0xd47dabaf ref_crc=0xd47dabaf data=match err=0 latency=498us OK
-  len=4      hw_crc=0x7d56f359 sw_crc=0x7d56f359 ref_crc=0x7d56f359 data=match err=0 latency=453us OK
-  len=4      hw_crc=0x99f3a20c sw_crc=0x99f3a20c ref_crc=0x99f3a20c data=match err=0 latency=436us OK
-DMA 4/4 transfers verified (0.00 s wall clock, emulated system)
+  len=4      hw_crc=0x1e36022f sw_crc=0x1e36022f ref_crc=0x1e36022f data=match err=0 latency=846us OK
+  len=4      hw_crc=0xd47dabaf sw_crc=0xd47dabaf ref_crc=0xd47dabaf data=match err=0 latency=717us OK
+  len=4      hw_crc=0x7d56f359 sw_crc=0x7d56f359 ref_crc=0x7d56f359 data=match err=0 latency=747us OK
+  len=4      hw_crc=0x99f3a20c sw_crc=0x99f3a20c ref_crc=0x99f3a20c data=match err=0 latency=838us OK
+DMA 4/4 transfers verified (0.01 s wall clock, emulated system)
 CHECK dma_min PASS
 === batch: vsoc_test batch -n 32 -l 2048
-BATCH count=32 len=2048 completed=32 data_ok=32 hw_errors=0 timed_out=0 elapsed=942445us
+BATCH count=32 len=2048 completed=32 data_ok=32 hw_errors=0 timed_out=0 elapsed=1327836us
 CHECK batch PASS
 === irq_poll: vsoc_test irq -n 24
-  event seq=63   len=256   crc=0x84896764 err=0 latency=4567us
-  event seq=64   len=256   crc=0x3d5ac25d err=0 latency=5561us
-  event seq=65   len=256   crc=0xbbfceb82 err=0 latency=4992us
-  event seq=66   len=256   crc=0x3b496e8e err=0 latency=5038us
-  event seq=67   len=256   crc=0x13422456 err=0 latency=5018us
-  event seq=68   len=256   crc=0xf304eaee err=0 latency=5210us
-  event seq=69   len=256   crc=0x9567e7e6 err=0 latency=5099us
-  event seq=70   len=256   crc=0x5de0b9cb err=0 latency=5061us
+  event seq=63   len=256   crc=0x84896764 err=0 latency=5995us
+  event seq=64   len=256   crc=0x3d5ac25d err=0 latency=5204us
+  event seq=65   len=256   crc=0xbbfceb82 err=0 latency=5170us
+  event seq=66   len=256   crc=0x3b496e8e err=0 latency=6220us
+  event seq=67   len=256   crc=0x13422456 err=0 latency=6122us
+  event seq=68   len=256   crc=0xf304eaee err=0 latency=7155us
+  event seq=69   len=256   crc=0x9567e7e6 err=0 latency=7016us
+  event seq=70   len=256   crc=0x5de0b9cb err=0 latency=6823us
   ...
-  event seq=86   len=256   crc=0x767ba7f3 err=0 latency=4853us
+  event seq=86   len=256   crc=0x767ba7f3 err=0 latency=5627us
 IRQ events=24/24 transfers_ok=24/24 irqs=24 spurious=0 (driver counters)
 CHECK irq_poll PASS
 === ring_mmap: vsoc_test ring
-ring: 64 descriptors, bus address 0x41950000 (read-only mmap via dma_mmap_coherent)
+ring: 64 descriptors, bus address 0x4192e000 (read-only mmap via dma_mmap_coherent)
   slot  src                 dst                 len     flags       crc
-     0  0x0000000041dde300  0x0000000041dde400     256  0x00000006  0xbbfceb82  IOC DONE err=0
-     1  0x0000000041dde400  0x0000000041dde300     256  0x00000006  0x3b496e8e  IOC DONE err=0
-     2  0x0000000041dde300  0x0000000041dde400     256  0x00000006  0x13422456  IOC DONE err=0
-     3  0x0000000041dde400  0x0000000041dde300     256  0x00000006  0xf304eaee  IOC DONE err=0
-     4  0x0000000041dde300  0x0000000041dde400     256  0x00000006  0x9567e7e6  IOC DONE err=0
-     5  0x0000000041dde400  0x0000000041dde300     256  0x00000006  0x5de0b9cb  IOC DONE err=0
-     6  0x0000000041dde300  0x0000000041dde400     256  0x00000006  0xbbae2359  IOC DONE err=0
-     7  0x0000000041dde400  0x0000000041dde300     256  0x00000006  0x1262d7ac  IOC DONE err=0
-     8  0x0000000041dde300  0x0000000041dde400     256  0x00000006  0x4d46778d  IOC DONE err=0
-     9  0x0000000041dde400  0x0000000041dde300     256  0x00000006  0x06476886  IOC DONE err=0
-    10  0x0000000041dde300  0x0000000041dde400     256  0x00000006  0x32d1d9bc  IOC DONE err=0
-    11  0x0000000041dde400  0x0000000041dde300     256  0x00000006  0xe81883c6  IOC DONE err=0
-    12  0x0000000041dde300  0x0000000041dde400     256  0x00000006  0x69a5cf0f  IOC DONE err=0
-    13  0x0000000041dde400  0x0000000041dde300     256  0x00000006  0x4870a6ce  IOC DONE err=0
-    14  0x0000000041dde300  0x0000000041dde400     256  0x00000006  0x9ca700e4  IOC DONE err=0
-    15  0x0000000041dde400  0x0000000041dde300     256  0x00000006  0xec6bfccf  IOC DONE err=0
-    16  0x0000000041dde300  0x0000000041dde400     256  0x00000006  0x0afc6678  IOC DONE err=0
-    17  0x0000000041dde400  0x0000000041dde300     256  0x00000006  0xe59cc1a4  IOC DONE err=0
-    18  0x0000000041dde300  0x0000000041dde400     256  0x00000006  0xcc13bd81  IOC DONE err=0
-    19  0x0000000041dde400  0x0000000041dde300     256  0x00000006  0x50715f91  IOC DONE err=0
-    20  0x0000000041dde300  0x0000000041dde400     256  0x00000006  0xc1802494  IOC DONE err=0
-    21  0x0000000041dde400  0x0000000041dde300     256  0x00000006  0x767ba7f3  IOC DONE err=0
-    22  0x0000000040348000  0x0000000040349000    3224  0x00000006  0xf8c9a2c3  IOC DONE err=0
-    23  0x0000000040352000  0x0000000040350000    7756  0x00000006  0x21a32777  IOC DONE err=0
-    24  0x0000000042070000  0x0000000042080000   65536  0x00000006  0x5f17f34b  IOC DONE err=0
-    25  0x0000000042070000  0x0000000042080000   65536  0x00000006  0x37652a19  IOC DONE err=0
-    26  0x00000000417a86f0  0x00000000417a8818       4  0x00000006  0x1e36022f  IOC DONE err=0
-    27  0x00000000417a8818  0x00000000417a86f0       4  0x00000006  0xd47dabaf  IOC DONE err=0
-    28  0x00000000417a86f0  0x00000000417a8818       4  0x00000006  0x7d56f359  IOC DONE err=0
-    29  0x00000000417a8818  0x00000000417a86f0       4  0x00000006  0x99f3a20c  IOC DONE err=0
-    30  0x0000000041e6a000  0x0000000041e6a800    2048  0x00000006  0xf89b8d26  IOC DONE err=0
-    31  0x0000000041e6b000  0x0000000041e6b800    2048  0x00000006  0xef890b1b  IOC DONE err=0
-    32  0x0000000041e6c000  0x0000000041e6c800    2048  0x00000006  0x65f0b455  IOC DONE err=0
-    33  0x0000000041e6d000  0x0000000041e6d800    2048  0x00000006  0x994d4a91  IOC DONE err=0
-    34  0x0000000041e6e000  0x0000000041e6e800    2048  0x00000006  0xd03e9097  IOC DONE err=0
-    35  0x0000000041e6f000  0x0000000041e6f800    2048  0x00000006  0x9405f4ca  IOC DONE err=0
-    36  0x0000000042040000  0x0000000042040800    2048  0x00000006  0x41ad9da3  IOC DONE err=0
-    37  0x0000000042041000  0x0000000042041800    2048  0x00000006  0xeff65077  IOC DONE err=0
-    38  0x0000000042042000  0x0000000042042800    2048  0x00000006  0x7c0f4022  IOC DONE err=0
-    39  0x0000000042043000  0x0000000042043800    2048  0x00000006  0x2d3999b3  IOC DONE err=0
-    40  0x0000000042044000  0x0000000042044800    2048  0x00000006  0xb8e5f6ff  IOC DONE err=0
-    41  0x0000000042045000  0x0000000042045800    2048  0x00000006  0x700c7ffc  IOC DONE err=0
-    42  0x0000000042046000  0x0000000042046800    2048  0x00000006  0x10fe8066  IOC DONE err=0
-    43  0x0000000042047000  0x0000000042047800    2048  0x00000006  0x25938af6  IOC DONE err=0
-    44  0x0000000042048000  0x0000000042048800    2048  0x00000006  0xdc6946c9  IOC DONE err=0
-    45  0x0000000042049000  0x0000000042049800    2048  0x00000006  0x8f9a310c  IOC DONE err=0
-    46  0x000000004204a000  0x000000004204a800    2048  0x00000006  0x80472a73  IOC DONE err=0
-    47  0x000000004204b000  0x000000004204b800    2048  0x00000006  0x4da76ddc  IOC DONE err=0
-    48  0x000000004204c000  0x000000004204c800    2048  0x00000006  0xd41ac315  IOC DONE err=0
-    49  0x000000004204d000  0x000000004204d800    2048  0x00000006  0xe0179e98  IOC DONE err=0
-    50  0x000000004204e000  0x000000004204e800    2048  0x00000006  0x7bb72c1f  IOC DONE err=0
-    51  0x000000004204f000  0x000000004204f800    2048  0x00000006  0xb8059177  IOC DONE err=0
-    52  0x0000000042050000  0x0000000042050800    2048  0x00000006  0xd138ae39  IOC DONE err=0
-    53  0x0000000042051000  0x0000000042051800    2048  0x00000006  0x52be4b25  IOC DONE err=0
-    54  0x0000000042052000  0x0000000042052800    2048  0x00000006  0x2f7367b3  IOC DONE err=0
-    55  0x0000000042053000  0x0000000042053800    2048  0x00000006  0x0c7c87e0  IOC DONE err=0
-    56  0x0000000042054000  0x0000000042054800    2048  0x00000006  0xef391b37  IOC DONE err=0
-    57  0x0000000042055000  0x0000000042055800    2048  0x00000006  0xa6b379d4  IOC DONE err=0
-    58  0x0000000042056000  0x0000000042056800    2048  0x00000006  0x7b6fb0e2  IOC DONE err=0
-    59  0x0000000042057000  0x0000000042057800    2048  0x00000006  0x8acb737f  IOC DONE err=0
-    60  0x0000000042058000  0x0000000042058800    2048  0x00000006  0x4d23767b  IOC DONE err=0
-    61  0x0000000042059000  0x0000000042059800    2048  0x00000006  0x93cf5e22  IOC DONE err=0
-    62  0x0000000041dde300  0x0000000041dde400     256  0x00000006  0x84896764  IOC DONE err=0
-    63  0x0000000041dde400  0x0000000041dde300     256  0x00000006  0x3d5ac25d  IOC DONE err=0
+     0  0x00000000417cb500  0x00000000417cb600     256  0x00000006  0xbbfceb82  IOC DONE err=0
+     1  0x00000000417cb600  0x00000000417cb500     256  0x00000006  0x3b496e8e  IOC DONE err=0
+     2  0x00000000417cb500  0x00000000417cb600     256  0x00000006  0x13422456  IOC DONE err=0
+     3  0x00000000417cb600  0x00000000417cb500     256  0x00000006  0xf304eaee  IOC DONE err=0
+     4  0x00000000417cb500  0x00000000417cb600     256  0x00000006  0x9567e7e6  IOC DONE err=0
+     5  0x00000000417cb600  0x00000000417cb500     256  0x00000006  0x5de0b9cb  IOC DONE err=0
+     6  0x00000000417cb500  0x00000000417cb600     256  0x00000006  0xbbae2359  IOC DONE err=0
+     7  0x00000000417cb600  0x00000000417cb500     256  0x00000006  0x1262d7ac  IOC DONE err=0
+     8  0x00000000417cb500  0x00000000417cb600     256  0x00000006  0x4d46778d  IOC DONE err=0
+     9  0x00000000417cb600  0x00000000417cb500     256  0x00000006  0x06476886  IOC DONE err=0
+    10  0x00000000417cb500  0x00000000417cb600     256  0x00000006  0x32d1d9bc  IOC DONE err=0
+    11  0x00000000417cb600  0x00000000417cb500     256  0x00000006  0xe81883c6  IOC DONE err=0
+    12  0x00000000417cb500  0x00000000417cb600     256  0x00000006  0x69a5cf0f  IOC DONE err=0
+    13  0x00000000417cb600  0x00000000417cb500     256  0x00000006  0x4870a6ce  IOC DONE err=0
+    14  0x00000000417cb500  0x00000000417cb600     256  0x00000006  0x9ca700e4  IOC DONE err=0
+    15  0x00000000417cb600  0x00000000417cb500     256  0x00000006  0xec6bfccf  IOC DONE err=0
+    16  0x00000000417cb500  0x00000000417cb600     256  0x00000006  0x0afc6678  IOC DONE err=0
+    17  0x00000000417cb600  0x00000000417cb500     256  0x00000006  0xe59cc1a4  IOC DONE err=0
+    18  0x00000000417cb500  0x00000000417cb600     256  0x00000006  0xcc13bd81  IOC DONE err=0
+    19  0x00000000417cb600  0x00000000417cb500     256  0x00000006  0x50715f91  IOC DONE err=0
+    20  0x00000000417cb500  0x00000000417cb600     256  0x00000006  0xc1802494  IOC DONE err=0
+    21  0x00000000417cb600  0x00000000417cb500     256  0x00000006  0x767ba7f3  IOC DONE err=0
+    22  0x0000000040133000  0x0000000040134000    3224  0x00000006  0xf8c9a2c3  IOC DONE err=0
+    23  0x0000000041ed2000  0x0000000041ed0000    7756  0x00000006  0x21a32777  IOC DONE err=0
+    24  0x0000000041fb0000  0x0000000041fc0000   65536  0x00000006  0x5f17f34b  IOC DONE err=0
+    25  0x0000000041fb0000  0x0000000041fc0000   65536  0x00000006  0x37652a19  IOC DONE err=0
+    26  0x000000004032a030  0x000000004032a038       4  0x00000006  0x1e36022f  IOC DONE err=0
+    27  0x00000000417986e8  0x0000000041798810       4  0x00000006  0xd47dabaf  IOC DONE err=0
+    28  0x0000000041798810  0x00000000417986e8       4  0x00000006  0x7d56f359  IOC DONE err=0
+    29  0x00000000417986e8  0x0000000041798810       4  0x00000006  0x99f3a20c  IOC DONE err=0
+    30  0x0000000041ea9800  0x0000000041eaa000    2048  0x00000006  0xf89b8d26  IOC DONE err=0
+    31  0x0000000041eaa800  0x0000000041eab000    2048  0x00000006  0xef890b1b  IOC DONE err=0
+    32  0x0000000041eab800  0x0000000041eac000    2048  0x00000006  0x65f0b455  IOC DONE err=0
+    33  0x0000000041eac800  0x0000000041ead000    2048  0x00000006  0x994d4a91  IOC DONE err=0
+    34  0x0000000041ead800  0x0000000041eae000    2048  0x00000006  0xd03e9097  IOC DONE err=0
+    35  0x0000000041eae800  0x0000000041eaf000    2048  0x00000006  0x9405f4ca  IOC DONE err=0
+    36  0x0000000041eaf800  0x0000000040390000    2048  0x00000006  0x41ad9da3  IOC DONE err=0
+    37  0x0000000040390800  0x0000000040391000    2048  0x00000006  0xeff65077  IOC DONE err=0
+    38  0x0000000040391800  0x0000000040392000    2048  0x00000006  0x7c0f4022  IOC DONE err=0
+    39  0x0000000040392800  0x0000000040393000    2048  0x00000006  0x2d3999b3  IOC DONE err=0
+    40  0x0000000040393800  0x0000000040394000    2048  0x00000006  0xb8e5f6ff  IOC DONE err=0
+    41  0x0000000040394800  0x0000000040395000    2048  0x00000006  0x700c7ffc  IOC DONE err=0
+    42  0x0000000040395800  0x0000000040396000    2048  0x00000006  0x10fe8066  IOC DONE err=0
+    43  0x0000000040396800  0x0000000040397000    2048  0x00000006  0x25938af6  IOC DONE err=0
+    44  0x0000000040397800  0x0000000040398000    2048  0x00000006  0xdc6946c9  IOC DONE err=0
+    45  0x0000000040398800  0x0000000040399000    2048  0x00000006  0x8f9a310c  IOC DONE err=0
+    46  0x0000000040399800  0x000000004039a000    2048  0x00000006  0x80472a73  IOC DONE err=0
+    47  0x000000004039a800  0x000000004039b000    2048  0x00000006  0x4da76ddc  IOC DONE err=0
+    48  0x000000004039b800  0x000000004039c000    2048  0x00000006  0xd41ac315  IOC DONE err=0
+    49  0x000000004039c800  0x000000004039d000    2048  0x00000006  0xe0179e98  IOC DONE err=0
+    50  0x000000004039d800  0x000000004039e000    2048  0x00000006  0x7bb72c1f  IOC DONE err=0
+    51  0x000000004039e800  0x000000004039f000    2048  0x00000006  0xb8059177  IOC DONE err=0
+    52  0x000000004039f800  0x0000000041f98000    2048  0x00000006  0xd138ae39  IOC DONE err=0
+    53  0x0000000041f98800  0x0000000041f99000    2048  0x00000006  0x52be4b25  IOC DONE err=0
+    54  0x0000000041f99800  0x0000000041f9a000    2048  0x00000006  0x2f7367b3  IOC DONE err=0
+    55  0x0000000041f9a800  0x0000000041f9b000    2048  0x00000006  0x0c7c87e0  IOC DONE err=0
+    56  0x0000000041f9b800  0x0000000041f9c000    2048  0x00000006  0xef391b37  IOC DONE err=0
+    57  0x0000000041f9c800  0x0000000041f9d000    2048  0x00000006  0xa6b379d4  IOC DONE err=0
+    58  0x0000000041f9d800  0x0000000041f9e000    2048  0x00000006  0x7b6fb0e2  IOC DONE err=0
+    59  0x0000000041f9e800  0x0000000041f9f000    2048  0x00000006  0x8acb737f  IOC DONE err=0
+    60  0x0000000041f9f800  0x0000000041fb0000    2048  0x00000006  0x4d23767b  IOC DONE err=0
+    61  0x0000000041fb0800  0x0000000041fb1000    2048  0x00000006  0x93cf5e22  IOC DONE err=0
+    62  0x00000000417cb500  0x00000000417cb600     256  0x00000006  0x84896764  IOC DONE err=0
+    63  0x00000000417cb600  0x00000000417cb500     256  0x00000006  0x3d5ac25d  IOC DONE err=0
 ring: 64 used descriptor(s) shown; writable mmap refused (correct)
 CHECK ring_mmap PASS
 === debugfs
@@ -346,7 +347,7 @@ spurious_irqs    0
 errors           0
 timeouts         0
 recoveries       0
-runtime_suspends 1
+runtime_suspends 2
 runtime_resumes  1
 gated_accesses   0
 irq_mode         msi
@@ -354,9 +355,9 @@ ring             len=64 tail=22 clean=22
 --- /sys/kernel/debug/vsoc0/irq_latency
 # doorbell -> interrupt, emulated system (QEMU + RTL co-simulation)
 samples 86
-min_ns  400800
-avg_ns  214507480
-max_ns  942121200
+min_ns  717888
+avg_ns  317456480
+max_ns  1523148368
 --- /sys/kernel/debug/vsoc0/regs
 0x00 ID_VER        0x56430100
 0x04 CLK_RST       0x00000301
@@ -364,7 +365,7 @@ max_ns  942121200
 0x0c STATUS        0x00000009
 0x10 IRQ_STATUS    0x00000000
 0x14 IRQ_MASK      0x00000000
-0x18 RING_BASE_LO  0x41950000
+0x18 RING_BASE_LO  0x4192e000
 0x1c RING_BASE_HI  0x00000000
 0x20 RING_LEN      0x00000040
 0x24 TAIL_PTR      0x00000016
@@ -376,19 +377,19 @@ max_ns  942121200
 === debugfs_regs: sh -c grep -q 'ID_VER        0x56430100' /sys/kernel/debug/vsoc0/regs
 CHECK debugfs_regs PASS
 === fault_crc: vsoc_test fault crc
-  len=1024   hw_crc=0xee29ab29 sw_crc=0xee29ab28 ref_crc=0xee29ab28 data=match err=0 latency=17621us FAIL
+  len=1024   hw_crc=0xee29ab29 sw_crc=0xee29ab28 ref_crc=0xee29ab28 data=match err=0 latency=19548us FAIL
 FAULT crc: hardware CRC 0xee29ab29 vs data CRC 0xee29ab28 -> corruption detected
-  len=1024   hw_crc=0xd08a034e sw_crc=0xd08a034e ref_crc=0xd08a034e data=match err=0 latency=17584us OK
+  len=1024   hw_crc=0xd08a034e sw_crc=0xd08a034e ref_crc=0xd08a034e data=match err=0 latency=18200us OK
 FAULT crc: PASS
 CHECK fault_crc PASS
 === fault_delay: vsoc_test fault delay
-  len=256    hw_crc=0xa7c0bbd1 sw_crc=0xa7c0bbd1 ref_crc=0xa7c0bbd1 data=match err=0 latency=5031us OK
-  len=256    hw_crc=0x933a7bc8 sw_crc=0x933a7bc8 ref_crc=0x933a7bc8 data=match err=0 latency=6078us OK
+  len=256    hw_crc=0xa7c0bbd1 sw_crc=0xa7c0bbd1 ref_crc=0xa7c0bbd1 data=match err=0 latency=5453us OK
+  len=256    hw_crc=0x933a7bc8 sw_crc=0x933a7bc8 ref_crc=0x933a7bc8 data=match err=0 latency=8081us OK
 FAULT delay: completion delayed by 4080 engine cycles; data still correct: yes
 FAULT delay: PASS
 CHECK fault_delay PASS
 === fault_stall: vsoc_test fault stall
-  len=256    hw_crc=0xf3a726c4 sw_crc=0xf3a726c4 ref_crc=0xf3a726c4 data=match err=0 latency=8505us OK
+  len=256    hw_crc=0xf3a726c4 sw_crc=0xf3a726c4 ref_crc=0xf3a726c4 data=match err=0 latency=11501us OK
 FAULT stall: every memory request stalled 255 cycles; transfer survived
 FAULT stall: PASS
 CHECK fault_stall PASS
@@ -409,22 +410,22 @@ CHECK fault_stall PASS
   0x34 SCRATCH       0x00000000
   0x38 DONE_COUNT    0xffffffff  <all-ones: engine not clocked>
 FAULT clkgate: engine registers all-ones, GATED_ACCESS set, always-on ID readable: yes
-  len=256    hw_crc=0xb5ab4ec1 sw_crc=0xb5ab4ec1 ref_crc=0xb5ab4ec1 data=match err=0 latency=8040us OK
+  len=256    hw_crc=0xb5ab4ec1 sw_crc=0xb5ab4ec1 ref_crc=0xb5ab4ec1 data=match err=0 latency=5646us OK
 FAULT clkgate: PASS
 CHECK fault_clkgate PASS
 === fault_dropirq: vsoc_test fault dropirq
+[   10.196771] vsoc_pcie 0000:01:00.0: recovery (request timeout): 0 descriptor(s) outstanding, HEAD=29 STATUS=0x00000009 IRQ_STATUS=0x1
 ioctl XFER: Connection timed out
-[    7.298492] vsoc_pcie 0000:01:00.0: recovery (request timeout): 0 descriptor(s) outstanding, HEAD=29 STATUS=0x00000009 IRQ_STATUS=0x1
-FAULT dropirq: timeouts +0, recoveries +1; the lost-interrupt completion was found by recovery (crc 0x0f779dc0)
-  len=256    hw_crc=0x01158abd sw_crc=0x01158abd ref_crc=0x01158abd data=match err=0 latency=5034us OK
+FAULT dropirq: timeouts +0, recoveries +1; the lost-interrupt completion was found by recovery (crc 0x3f922dc0)
+  len=256    hw_crc=0x01158abd sw_crc=0x01158abd ref_crc=0x01158abd data=match err=0 latency=29497us OK
 FAULT dropirq: device usable after recovery: yes
 FAULT dropirq: PASS
 CHECK fault_dropirq PASS
 === rpm_suspended: sh -c test "$(cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status)" = suspended
 CHECK rpm_suspended PASS
 === rpm_resume_xfer: vsoc_test dma -n 1 -l 64
-  len=64     hw_crc=0xdc226a44 sw_crc=0xdc226a44 ref_crc=0xdc226a44 data=match err=0 latency=1586us OK
-DMA 1/1 transfers verified (0.01 s wall clock, emulated system)
+  len=64     hw_crc=0xdc226a44 sw_crc=0xdc226a44 ref_crc=0xdc226a44 data=match err=0 latency=1803us OK
+DMA 1/1 transfers verified (0.02 s wall clock, emulated system)
 CHECK rpm_resume_xfer PASS
 === rpm_counts: sh -c grep -q 'runtime_suspends *[1-9]' /sys/kernel/debug/vsoc0/stats && grep -q 'runtime_resumes *[1-9]' /sys/kernel/debug/vsoc0/stats
 CHECK rpm_counts PASS
@@ -436,10 +437,10 @@ spurious_irqs    0
 errors           0
 timeouts         0
 recoveries       1
-runtime_suspends 2
-runtime_resumes  2
+runtime_suspends 3
+runtime_resumes  3
 gated_accesses   1
-irq latency      min 400 / avg 215998 / max 2002751 us over 95 samples (emulated system)
+irq latency      min 717 / avg 309560 / max 2007216 us over 95 samples (emulated system)
 CHECK stats PASS
 === bad_len: sh -c ! vsoc_test dma -n 1 -l 6 2>/dev/null
 CHECK bad_len PASS
@@ -451,30 +452,30 @@ CHECK rmmod PASS
 === devnode_gone: sh -c ! test -e /dev/vsoc0
 CHECK devnode_gone PASS
 === reinsmod: insmod /opt/vsoc/modules/vsoc_pcie.ko
+[   10.777133] vsoc_pcie 0000:01:00.0: vSoC accelerator v1.0: BAR0 [mem 0x10000000-0x10000fff], MSI, DMA mask 64-bit, ring 64 x 32 B @ 0x0000000041928000 -> /dev/vsoc0
+[   10.777206] vsoc_pcie 0000:01:00.0: kernel executing at EL1 (CurrentEL)
 CHECK reinsmod PASS
 === dma_after_reload: vsoc_test dma -n 4
-[    7.757984] vsoc_pcie 0000:01:00.0: vSoC accelerator v1.0: BAR0 [mem 0x10000000-0x10000fff], MSI, DMA mask 64-bit, ring 64 x 32 B @ 0x0000000041ef0000 -> /dev/vsoc0
-[    7.758069] vsoc_pcie 0000:01:00.0: kernel executing at EL1 (CurrentEL)
-  len=1692   hw_crc=0x6117e6e7 sw_crc=0x6117e6e7 ref_crc=0x6117e6e7 data=match err=0 latency=25133us OK
-  len=3292   hw_crc=0xac71ad68 sw_crc=0xac71ad68 ref_crc=0xac71ad68 data=match err=0 latency=47662us OK
-  len=5400   hw_crc=0x18b2f04e sw_crc=0x18b2f04e ref_crc=0x18b2f04e data=match err=0 latency=72337us OK
-  len=7684   hw_crc=0x40a45b67 sw_crc=0x40a45b67 ref_crc=0x40a45b67 data=match err=0 latency=100193us OK
-DMA 4/4 transfers verified (0.25 s wall clock, emulated system)
+  len=5488   hw_crc=0x339eb6e2 sw_crc=0x339eb6e2 ref_crc=0x339eb6e2 data=match err=0 latency=125281us OK
+  len=568    hw_crc=0xb09210b7 sw_crc=0xb09210b7 ref_crc=0xb09210b7 data=match err=0 latency=10300us OK
+  len=4512   hw_crc=0x676e1bfe sw_crc=0x676e1bfe ref_crc=0x676e1bfe data=match err=0 latency=93973us OK
+  len=7352   hw_crc=0x2d805bd5 sw_crc=0x2d805bd5 ref_crc=0x2d805bd5 data=match err=0 latency=149739us OK
+DMA 4/4 transfers verified (0.39 s wall clock, emulated system)
 CHECK dma_after_reload PASS
 [    0.000000] Kernel command line: console=ttyAMA0 panic=-1 vsoc.run=driver 
-[    0.144294] DMA-API: preallocated 65536 debug entries
-[    0.144360] DMA-API: debugging enabled by kernel config
-[    0.556859] vsoc_pcie: loading out-of-tree module taints kernel.
-[    0.584538] vsoc_pcie 0000:01:00.0: vSoC accelerator v1.0: BAR0 [mem 0x10000000-0x10000fff], MSI, DMA mask 64-bit, ring 64 x 32 B @ 0x0000000041950000 -> /dev/vsoc0
-[    0.584666] vsoc_pcie 0000:01:00.0: kernel executing at EL1 (CurrentEL)
-[    7.298492] vsoc_pcie 0000:01:00.0: recovery (request timeout): 0 descriptor(s) outstanding, HEAD=29 STATUS=0x00000009 IRQ_STATUS=0x1
-[    7.757984] vsoc_pcie 0000:01:00.0: vSoC accelerator v1.0: BAR0 [mem 0x10000000-0x10000fff], MSI, DMA mask 64-bit, ring 64 x 32 B @ 0x0000000041ef0000 -> /dev/vsoc0
-[    7.758069] vsoc_pcie 0000:01:00.0: kernel executing at EL1 (CurrentEL)
+[    0.152798] DMA-API: preallocated 65536 debug entries
+[    0.152857] DMA-API: debugging enabled by kernel config
+[    0.737987] vsoc_pcie: loading out-of-tree module taints kernel.
+[    0.777802] vsoc_pcie 0000:01:00.0: vSoC accelerator v1.0: BAR0 [mem 0x10000000-0x10000fff], MSI, DMA mask 64-bit, ring 64 x 32 B @ 0x000000004192e000 -> /dev/vsoc0
+[    0.777957] vsoc_pcie 0000:01:00.0: kernel executing at EL1 (CurrentEL)
+[   10.196771] vsoc_pcie 0000:01:00.0: recovery (request timeout): 0 descriptor(s) outstanding, HEAD=29 STATUS=0x00000009 IRQ_STATUS=0x1
+[   10.777133] vsoc_pcie 0000:01:00.0: vSoC accelerator v1.0: BAR0 [mem 0x10000000-0x10000fff], MSI, DMA mask 64-bit, ring 64 x 32 B @ 0x0000000041928000 -> /dev/vsoc0
+[   10.777206] vsoc_pcie 0000:01:00.0: kernel executing at EL1 (CurrentEL)
 RESULT driver failures=0
 VSOC-AUTORUN-EXIT driver rc=0
-[    8.045921] reboot: Power down
+[   11.234054] reboot: Power down
 ERROR:   QEMU System Power off: with GPIO.
 --- bridge
-vsoc_bridge: listening on /tmp/vsoc-run.RzwAAh/vsoc.sock
+vsoc_bridge: listening on /tmp/vsoc-run.0173P5/vsoc.sock
 vsoc_bridge: QEMU connected (mmio+event channels)
-vsoc_bridge: stats cycles=380107 mmio_rd=456 mmio_wr=211 dma_rd=85275 dma_wr=84879 dma_err=0 msi=98 resets=1
+vsoc_bridge: stats cycles=380115 mmio_rd=588 mmio_wr=215 dma_rd=85238 dma_wr=84842 dma_err=0 msi=98 resets=1

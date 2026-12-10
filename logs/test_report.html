@@ -1,15 +1,15 @@
 <!doctype html><meta charset=utf-8><title>vSoC-Bringup regression</title>
 <style>body{font:14px/1.45 system-ui,sans-serif;margin:2em;max-width:1100px;color:#222}table{border-collapse:collapse;margin:.6em 0 1.6em}td,th{border:1px solid #ddd;padding:3px 8px;text-align:left}th{background:#f3f5f8}code{font-size:12.5px}</style>
-<h1>vSoC-Bringup regression report</h1><p>Generated 2026-12-10 08:32 UTC.</p>
-<p><b style='color:#1e7d32'>Result: PASS</b> &mdash; 92 passed, 0 failed, 0 errors, 0 skipped.</p>
+<h1>vSoC-Bringup regression report</h1><p>Generated 2026-12-10 09:56 UTC.</p>
+<p><b style='color:#1e7d32'>Result: PASS</b> &mdash; 91 passed, 0 failed, 0 errors, 0 skipped.</p>
 <h2>M2  RTL (lint, Icarus, Yosys, Verilator, header sync, mutation)</h2><table><tr><th>Test<th>Result<th>Time (s)<th>Note
 <tr><td><code>test_register_offsets_match</code><td style='color:#1e7d32'>PASS<td>0.00<td>
 <tr><td><code>test_bit_positions_match</code><td style='color:#1e7d32'>PASS<td>0.00<td>
 <tr><td><code>test_constants_and_error_codes_match</code><td style='color:#1e7d32'>PASS<td>0.00<td>
-<tr><td><code>test_lint</code><td style='color:#1e7d32'>PASS<td>0.15<td>
-<tr><td><code>test_icarus_testbench</code><td style='color:#1e7d32'>PASS<td>0.05<td>
-<tr><td><code>test_yosys_synthesis</code><td style='color:#1e7d32'>PASS<td>4.88<td>
-<tr><td><code>test_verilator[reset_values]</code><td style='color:#1e7d32'>PASS<td>0.03<td>
+<tr><td><code>test_lint</code><td style='color:#1e7d32'>PASS<td>0.22<td>
+<tr><td><code>test_icarus_testbench</code><td style='color:#1e7d32'>PASS<td>0.06<td>
+<tr><td><code>test_yosys_synthesis</code><td style='color:#1e7d32'>PASS<td>6.25<td>
+<tr><td><code>test_verilator[reset_values]</code><td style='color:#1e7d32'>PASS<td>0.05<td>
 <tr><td><code>test_verilator[csr_rw]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
 <tr><td><code>test_verilator[clock_reset_seq]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
 <tr><td><code>test_verilator[gated_access]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
@@ -31,30 +31,29 @@
 <tr><td><code>test_verilator[fault_clkgate_midxfer]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
 <tr><td><code>test_verilator[soft_reset_midxfer]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
 <tr><td><code>test_verilator[run_stop]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
-<tr><td><code>test_mutation_check</code><td style='color:#1e7d32'>PASS<td>45.35<td>
 </table>
 <h2>M3  QEMU device + Verilator bridge (qtest)</h2><table><tr><th>Test<th>Result<th>Time (s)<th>Note
-<tr><td><code>test_dtb_layout</code><td style='color:#1e7d32'>PASS<td>0.03<td>
-<tr><td><code>test_enumeration_config_space</code><td style='color:#1e7d32'>PASS<td>0.05<td>
-<tr><td><code>test_mmio_reaches_rtl</code><td style='color:#1e7d32'>PASS<td>0.06<td>
-<tr><td><code>test_dma_guest_ram</code><td style='color:#1e7d32'>PASS<td>0.10<td>
-<tr><td><code>test_dma_above_4g</code><td style='color:#1e7d32'>PASS<td>0.06<td>
-<tr><td><code>test_msi_delivery</code><td style='color:#1e7d32'>PASS<td>0.06<td>
-<tr><td><code>test_msi_disabled_suppressed</code><td style='color:#1e7d32'>PASS<td>0.06<td>
-<tr><td><code>test_bus_master_disabled</code><td style='color:#1e7d32'>PASS<td>0.06<td>
-<tr><td><code>test_reset_propagates</code><td style='color:#1e7d32'>PASS<td>0.06<td>
-<tr><td><code>test_simulator_loss_reads_all_ones</code><td style='color:#1e7d32'>PASS<td>0.05<td>
+<tr><td><code>test_dtb_layout</code><td style='color:#1e7d32'>PASS<td>0.04<td>
+<tr><td><code>test_enumeration_config_space</code><td style='color:#1e7d32'>PASS<td>0.06<td>
+<tr><td><code>test_mmio_reaches_rtl</code><td style='color:#1e7d32'>PASS<td>0.07<td>
+<tr><td><code>test_dma_guest_ram</code><td style='color:#1e7d32'>PASS<td>0.13<td>
+<tr><td><code>test_dma_above_4g</code><td style='color:#1e7d32'>PASS<td>0.10<td>
+<tr><td><code>test_msi_delivery</code><td style='color:#1e7d32'>PASS<td>0.08<td>
+<tr><td><code>test_msi_disabled_suppressed</code><td style='color:#1e7d32'>PASS<td>0.07<td>
+<tr><td><code>test_bus_master_disabled</code><td style='color:#1e7d32'>PASS<td>0.07<td>
+<tr><td><code>test_reset_propagates</code><td style='color:#1e7d32'>PASS<td>0.07<td>
+<tr><td><code>test_simulator_loss_reads_all_ones</code><td style='color:#1e7d32'>PASS<td>0.06<td>
 </table>
 <h2>M4  ARM64 boot chain (incl. GDB exception-level check)</h2><table><tr><th>Test<th>Result<th>Time (s)<th>Note
-<tr><td><code>test_boot_mode[direct]</code><td style='color:#1e7d32'>PASS<td>1.77<td>
-<tr><td><code>test_boot_mode[uboot]</code><td style='color:#1e7d32'>PASS<td>1.82<td>
-<tr><td><code>test_boot_mode[tfa]</code><td style='color:#1e7d32'>PASS<td>1.67<td>
-<tr><td><code>test_tfa_stage_order</code><td style='color:#1e7d32'>PASS<td>1.67<td>
-<tr><td><code>test_lspci_enumeration</code><td style='color:#1e7d32'>PASS<td>1.47<td>
-<tr><td><code>test_exception_levels_via_gdb</code><td style='color:#1e7d32'>PASS<td>0.94<td>
+<tr><td><code>test_boot_mode[direct]</code><td style='color:#1e7d32'>PASS<td>2.26<td>
+<tr><td><code>test_boot_mode[uboot]</code><td style='color:#1e7d32'>PASS<td>2.25<td>
+<tr><td><code>test_boot_mode[tfa]</code><td style='color:#1e7d32'>PASS<td>2.52<td>
+<tr><td><code>test_tfa_stage_order</code><td style='color:#1e7d32'>PASS<td>2.16<td>
+<tr><td><code>test_lspci_enumeration</code><td style='color:#1e7d32'>PASS<td>1.75<td>
+<tr><td><code>test_exception_levels_via_gdb</code><td style='color:#1e7d32'>PASS<td>0.77<td>
 </table>
 <h2>M5-7 Linux driver + user space (in guest)</h2><table><tr><th>Test<th>Result<th>Time (s)<th>Note
-<tr><td><code>test_driver[insmod]</code><td style='color:#1e7d32'>PASS<td>8.90<td>
+<tr><td><code>test_driver[insmod]</code><td style='color:#1e7d32'>PASS<td>12.04<td>
 <tr><td><code>test_driver[devnode]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
 <tr><td><code>test_driver[bound]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
 <tr><td><code>test_driver[msi_enabled]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
@@ -82,7 +81,7 @@
 <tr><td><code>test_driver[devnode_gone]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
 <tr><td><code>test_driver[reinsmod]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
 <tr><td><code>test_driver[dma_after_reload]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
-<tr><td><code>test_driver_intx[insmod]</code><td style='color:#1e7d32'>PASS<td>2.72<td>
+<tr><td><code>test_driver_intx[insmod]</code><td style='color:#1e7d32'>PASS<td>3.49<td>
 <tr><td><code>test_driver_intx[intx_mode]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
 <tr><td><code>test_driver_intx[msi_disabled]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
 <tr><td><code>test_driver_intx[dma]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
@@ -90,17 +89,17 @@
 <tr><td><code>test_driver_intx[irq_poll]</code><td style='color:#1e7d32'>PASS<td>0.00<td>
 <tr><td><code>test_driver_reports_exception_level</code><td style='color:#1e7d32'>PASS<td>0.00<td>
 <tr><td><code>test_no_kernel_warnings_in_normal_operation</code><td style='color:#1e7d32'>PASS<td>0.00<td>
-<tr><td><code>test_tracepoints_and_function_graph</code><td style='color:#1e7d32'>PASS<td>2.42<td>
+<tr><td><code>test_tracepoints_and_function_graph</code><td style='color:#1e7d32'>PASS<td>3.15<td>
 </table>
 <h2>M8  Fault lab (faulty vs. correct driver)</h2><table><tr><th>Test<th>Result<th>Time (s)<th>Note
-<tr><td><code>test_s1a_reset_before_pll_lock_fails</code><td style='color:#1e7d32'>PASS<td>3.98<td>
-<tr><td><code>test_s1a_correct_sequencing_works</code><td style='color:#1e7d32'>PASS<td>1.47<td>
-<tr><td><code>test_s1b_dump_without_pm_reference_reads_gated</code><td style='color:#1e7d32'>PASS<td>1.95<td>
-<tr><td><code>test_s1b_dump_with_pm_reference_ok</code><td style='color:#1e7d32'>PASS<td>1.82<td>
-<tr><td><code>test_s2_wrong_sync_latent_on_coherent_platform</code><td style='color:#1e7d32'>PASS<td>1.67<td>
-<tr><td><code>test_s2_wrong_sync_corrupts_with_swiotlb</code><td style='color:#1e7d32'>PASS<td>1.77<td>
-<tr><td><code>test_s2_correct_ownership_with_swiotlb</code><td style='color:#1e7d32'>PASS<td>1.82<td>
-<tr><td><code>test_s3_ack_after_processing_loses_completions</code><td style='color:#1e7d32'>PASS<td>30.83<td>
-<tr><td><code>test_s3_ack_first_and_drain_loses_nothing</code><td style='color:#1e7d32'>PASS<td>2.67<td>
-<tr><td><code>test_report_quotes_exist_in_evidence</code><td style='color:#1e7d32'>PASS<td>0.07<td>
+<tr><td><code>test_s1a_reset_before_pll_lock_fails</code><td style='color:#1e7d32'>PASS<td>4.49<td>
+<tr><td><code>test_s1a_correct_sequencing_works</code><td style='color:#1e7d32'>PASS<td>2.01<td>
+<tr><td><code>test_s1b_dump_without_pm_reference_reads_gated</code><td style='color:#1e7d32'>PASS<td>2.26<td>
+<tr><td><code>test_s1b_dump_with_pm_reference_ok</code><td style='color:#1e7d32'>PASS<td>2.31<td>
+<tr><td><code>test_s2_wrong_sync_latent_on_coherent_platform</code><td style='color:#1e7d32'>PASS<td>2.16<td>
+<tr><td><code>test_s2_wrong_sync_corrupts_with_swiotlb</code><td style='color:#1e7d32'>PASS<td>2.15<td>
+<tr><td><code>test_s2_correct_ownership_with_swiotlb</code><td style='color:#1e7d32'>PASS<td>2.10<td>
+<tr><td><code>test_s3_ack_after_processing_loses_completions</code><td style='color:#1e7d32'>PASS<td>11.13<td>
+<tr><td><code>test_s3_ack_first_and_drain_loses_nothing</code><td style='color:#1e7d32'>PASS<td>2.81<td>
+<tr><td><code>test_report_quotes_exist_in_evidence</code><td style='color:#1e7d32'>PASS<td>0.11<td>
 </table>

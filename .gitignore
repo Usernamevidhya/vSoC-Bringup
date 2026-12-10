@@ -46,3 +46,5 @@ logs/boot_build/
 logs/driver_build.log
 logs/driver_bridge.log
 logs/test_results.xml
+logs/boot_tfa.log
+logs/make_all.log

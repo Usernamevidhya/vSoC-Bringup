@@ -22,7 +22,7 @@
  Yosys 0.33 (git sha1 2584903a060)
 
 
--- Running command `read_verilog -I. vsoc_dma_accel.v;     synth -top vsoc_dma_accel -flatten; check -assert;     select -assert-none t:$dlatch t:$_DLATCH_*; tee -o /home/claude/vSoC-Bringup/logs/yosys_stat.txt stat' --
+-- Running command `read_verilog -I. vsoc_dma_accel.v;     synth -top vsoc_dma_accel -flatten; check -assert;     select -assert-none t:$dlatch t:$_DLATCH_*; tee -o /home/vidhyavidhya_0407/vSoC-Bringup/logs/yosys_stat.txt stat' --
 
 1. Executing Verilog-2005 frontend: vsoc_dma_accel.v
 Parsing Verilog input from `vsoc_dma_accel.v' to AST representation.
@@ -2048,6 +2048,6 @@ Found and reported 0 problems.
      $_XNOR_                       142
      $_XOR_                        710
 
-End of script. Logfile hash: be03718c6b, CPU: user 4.50s system 0.05s, MEM: 64.76 MB peak
+End of script. Logfile hash: 6e89f64882, CPU: user 5.51s system 0.05s, MEM: 64.94 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 26% 49x opt_expr (1 sec), 14% 36x opt_clean (0 sec), ...
+Time spent: 27% 49x opt_expr (1 sec), 15% 36x opt_clean (0 sec), ...
