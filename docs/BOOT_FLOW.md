@@ -84,7 +84,7 @@ enumeration. TF-A adds PSCI nodes before handing the tree to U-Boot.
 
 ## 4. Kernel configuration
 
-45 options set to `y` on top of `allnoconfig` (`boot/configs/vsoc_virt.config`);
+47 options set to `y` on top of `allnoconfig` (`boot/configs/vsoc_virt.config`);
 the build script fails if Kconfig dropped any of them. The running kernel
 reports them through `/proc/config.gz`, checked by `tests/boot`.
 Notable points:

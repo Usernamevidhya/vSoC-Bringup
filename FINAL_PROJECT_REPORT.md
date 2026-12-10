@@ -56,7 +56,7 @@ all-ones on simulator loss; trace events and statistics; deadlock-free
 two-channel socket protocol; cycle-stamped transaction log and VCD.
 
 **Boot chain.** TF-A v2.16.0 (GICv3), U-Boot v2026.10, Linux 6.18.67
-(45-option fragment), static BusyBox and pciutils, autorun test hook.
+(47-option fragment), static BusyBox and pciutils, autorun test hook.
 
 **Driver.** Probe with read-back validation; 64/32-bit DMA mask;
 coherent ring; streaming payloads; `dma_wmb`/`dma_rmb` ordering; MSI/INTx
