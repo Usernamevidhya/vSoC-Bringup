@@ -72,7 +72,9 @@ stage_userland() {
                 s/^CONFIG_TC=y/# CONFIG_TC is not set/;
                 s/^CONFIG_SHA1_HWACCEL=y/# CONFIG_SHA1_HWACCEL is not set/;
                 s/^CONFIG_SHA256_HWACCEL=y/# CONFIG_SHA256_HWACCEL is not set/' "$B/.config"
-        yes "" | make -C "$SRC/busybox" O="$B" ARCH=arm64 CROSS_COMPILE="$CC" oldconfig > /dev/null
+        # 'yes' is killed by SIGPIPE when make finishes; with pipefail that
+        # would abort the script (exit 141), so its status is ignored.
+        { yes "" || true; } | make -C "$SRC/busybox" O="$B" ARCH=arm64 CROSS_COMPILE="$CC" oldconfig > /dev/null
     fi
     run_logged busybox_build make -C "$SRC/busybox" O="$B" ARCH=arm64 CROSS_COMPILE="$CC" -j"$JOBS"
     local P="$BLD/pciutils/src"

@@ -22,7 +22,10 @@ def guest(script):
     if script not in _runs:
         g = GuestRun("tfa", script, timeout=300)
         _runs[script] = (g, dict(re.findall(r"^CHECK (\S+) (PASS|FAIL)", g.text, re.M)))
-    return _runs[script]
+    g, res = _runs[script]
+    # the guest script itself must have run to its end in this session
+    assert f"VSOC-AUTORUN-BEGIN {script}" in g.text, f"guest run did not happen (rc={g.rc}); see {g.log}"
+    return g, res
 
 
 @pytest.mark.parametrize("check", DRIVER_CHECKS)
