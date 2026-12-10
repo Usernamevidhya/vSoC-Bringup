@@ -45,3 +45,4 @@ logs/boot_build/
 *.qemu-trace
 logs/driver_build.log
 logs/driver_bridge.log
+logs/test_results.xml

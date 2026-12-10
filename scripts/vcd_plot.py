@@ -132,9 +132,9 @@ def main():
                 val = to_int(v)
                 ax.fill_between([a, b], y - 0.28, y + 0.28, color="#eef3fa", edgecolor="#1f5fa8",
                                 linewidth=0.9)
-                span = (b - a) / max(1, (t1 - t0))
-                if val is not None and span > 0.035:
-                    digits = max(1, (widths[sig] + 3) // 4)
+                digits = max(1, (widths[sig] + 3) // 4)
+                px = (b - a) / max(1, (t1 - t0)) * 1150          # plot area is ~1150 px wide
+                if val is not None and px > 7.2 * digits + 6:     # only label where the text fits
                     ax.text((a + b) / 2, y, f"{val:0{digits}x}", ha="center", va="center",
                             fontsize=7.5, family="monospace", color="#173b66")
 

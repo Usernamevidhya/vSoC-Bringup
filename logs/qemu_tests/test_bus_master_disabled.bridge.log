@@ -1,19 +1,5 @@
 [         5] RESET  (PCI reset from QEMU)
 [        10] MMIO W CLK_RST      (0x004) <- 0x00000001
-[       524] MMIO R CLK_RST      (0x004) -> 0x00000001
-[       781] MMIO R CLK_RST      (0x004) -> 0x00000001
-[      1038] MMIO R CLK_RST      (0x004) -> 0x00000001
-[      1295] MMIO R CLK_RST      (0x004) -> 0x00000001
-[      1552] MMIO R CLK_RST      (0x004) -> 0x00000001
-[      1809] MMIO R CLK_RST      (0x004) -> 0x00000001
-[      2066] MMIO R CLK_RST      (0x004) -> 0x00000001
-[      2323] MMIO R CLK_RST      (0x004) -> 0x00000001
-[      2580] MMIO R CLK_RST      (0x004) -> 0x00000001
-[      2837] MMIO R CLK_RST      (0x004) -> 0x00000001
-[      3094] MMIO R CLK_RST      (0x004) -> 0x00000001
-[      3351] MMIO R CLK_RST      (0x004) -> 0x00000001
-[      3608] MMIO R CLK_RST      (0x004) -> 0x00000001
-[      3865] MMIO R CLK_RST      (0x004) -> 0x00000001
 [      4108] MMIO R CLK_RST      (0x004) -> 0x00000101
 [      4108] MMIO W CLK_RST      (0x004) <- 0x00000003
 [      4118] MMIO R CLK_RST      (0x004) -> 0x00000301

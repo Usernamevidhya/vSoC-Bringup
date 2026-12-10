@@ -1,0 +1,272 @@
+### vSoC-Bringup run 2026-12-10T07:06:35Z mode=tfa run=faultlab
+### qemu-system-aarch64 -M virt,gic-version=3,secure=on,virtualization=on -cpu cortex-a57 -smp 2 -m 1G -nographic -nic none -no-reboot -device pcie-root-port,id=rp0,chassis=1,addr=1.0 -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-run.tXvA2a/vsoc.sock -bios /home/claude/vSoC-Bringup/boot/out/flash.bin -device loader,file=/tmp/vsoc-run.tXvA2a/boot.scr,addr=0x40200000,force-raw=on -device loader,file=/home/claude/vSoC-Bringup/boot/out/Image,addr=0x40400000,force-raw=on -device loader,file=/home/claude/vSoC-Bringup/boot/out/initramfs.uimg,addr=0x44000000,force-raw=on
+qemu-system-aarch64: -device vsoc-pci,id=vsoc0,bus=rp0,socket=/tmp/vsoc-run.tXvA2a/vsoc.sock: info: vsoc-pci: connected to RTL simulator at /tmp/vsoc-run.tXvA2a/vsoc.sock
+NOTICE:  Booting Trusted Firmware
+NOTICE:  BL1: v2.16.0(release):v2.16.0
+NOTICE:  BL1: Built : 12:13:23, Dec 10 2026
+NOTICE:  BL1: Booting BL2
+NOTICE:  BL2: v2.16.0(release):v2.16.0
+NOTICE:  BL2: Built : 12:13:24, Dec 10 2026
+NOTICE:  BL1: Booting BL31
+NOTICE:  BL31: v2.16.0(release):v2.16.0
+NOTICE:  BL31: Built : 12:13:24, Dec 10 2026
+
+
+U-Boot 2026.10 (Dec 10 2026 - 12:04:18 +0530)
+
+DRAM:  1 GiB
+using memory 0x7e44d000-0x7f48d000 for malloc()
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 32 MiB
+Loading Environment from Flash...*** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+No USB controllers found
+Net:   No ethernet found.
+[?25h
+[2KHit any key to stop autoboot: 0
+## Executing script at 40200000
+vsoc: booting Linux from U-Boot
+## Loading init Ramdisk from Legacy Image at 44000000 ...
+   Image Name:   vsoc-initramfs
+   Created:      2026-12-10   7:06:24 UTC
+   Image Type:   AArch64 Linux RAMDisk Image (uncompressed)
+   Data Size:    2558671 Bytes = 2.4 MiB
+   Load Address: 00000000
+   Entry Point:  00000000
+   Verifying Checksum ... OK
+## Flattened Device Tree blob at 7e44aac0
+   Booting using the fdt blob at 0x7e44aac0
+Working FDT set to 7e44aac0
+   Loading Ramdisk to 7d1b9000, end 7d429acf ... OK
+   Loading Device Tree to 000000007d1b3000, end 000000007d1b82b0 ... OK
+Working FDT set to 7d1b3000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+[    0.000000] Linux version 6.18.67 (root@vm) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP Thu Dec 10 12:19:06 IST 2026
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.5
+[    0.000000] percpu: Embedded 26 pages/cpu s69280 r8192 d29024 u106496
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: Spectre-v2
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0 panic=-1 vsoc.run=faultlab vsoc.case=2 vsoc.fl=2 swiotlb=force
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: mapped [mem 0x000000007eb00000-0x000000007ec00000] (1MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 262144
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] ftrace: allocating 13819 entries in 54 pages
+[    0.000000] ftrace: allocated 54 pages with 4 groups
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=2.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 256 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=0
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+[    0.000000] ITS [mem 0x08080000-0x0809ffff]
+[    0.000000] ITS@0x0000000008080000: allocated 8192 Devices @400e0000 (indirect, esz 8, psz 64K, shr 1)
+[    0.000000] ITS@0x0000000008080000: allocated 8192 Interrupt Collections @400f0000 (flat, esz 8, psz 64K, shr 1)
+[    0.000000] GICv3: using LPI property table @0x0000000040100000
+[    0.000000] GICv3: CPU0: using allocated LPI pending table @0x0000000040110000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 62.50MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000069] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.006806] Console: colour dummy device 80x25
+[    0.008248] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.008408] pid_max: default: 32768 minimum: 301
+[    0.010403] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.010449] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.039908] rcu: Hierarchical SRCU implementation.
+[    0.040001] rcu: 	Max phase no-delay instances is 1000.
+[    0.041161] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.044360] smp: Bringing up secondary CPUs ...
+[    0.048216] Detected PIPT I-cache on CPU1
+[    0.049289] GICv3: CPU1: found redistributor 1 region 0:0x00000000080c0000
+[    0.049602] GICv3: CPU1: using allocated LPI pending table @0x0000000040120000
+[    0.050298] CPU1: Booted secondary processor 0x0000000001 [0x411fd070]
+[    0.055393] smp: Brought up 1 node, 2 CPUs
+[    0.055476] SMP: Total of 2 processors activated.
+[    0.055575] CPU: All CPU(s) started at EL2
+[    0.055671] CPU features: detected: 32-bit EL0 Support
+[    0.055732] CPU features: detected: CRC32 instructions
+[    0.066311] alternatives: applying system-wide alternatives
+[    0.108012] Memory: 1012448K/1048576K available (3648K kernel code, 902K rwdata, 1064K rodata, 1600K init, 637K bss, 31920K reserved, 0K cma-reserved)
+[    0.124596] devtmpfs: initialized
+[    0.153233] DMA-API: preallocated 65536 debug entries
+[    0.153305] DMA-API: debugging enabled by kernel config
+[    0.154673] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.155020] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.155522] 30752 pages in range for non-PLT usage
+[    0.155575] 522272 pages in range for PLT usage
+[    0.162671] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.163094] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.163210] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.166910] ASID allocator initialised with 65536 entries
+[    0.167292] Serial: AMBA PL011 UART driver
+[    0.202400] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 14, base_baud = 0) is a PL011 rev1
+[    0.205141] printk: console [ttyAMA0] enabled
+[    0.255804] vgaarb: loaded
+[    0.257797] clocksource: Switched to clocksource arch_sys_counter
+[    0.277349] PCI: CLS 0 bytes, default 64
+[    0.284355] Unpacking initramfs...
+[    0.289025] workingset: timestamp_bits=62 max_order=18 bucket_order=0
+[    0.300642] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    0.301584] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    0.302607] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    0.302725] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    0.303664] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.304402] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.306476] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    0.306834] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.306935] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.306995] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    0.307007] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    0.308498] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.313717] pci 0000:00:01.0: [1b36:000c] type 01 class 0x060400 PCIe Root Port
+[    0.315886] pci 0000:00:01.0: BAR 0 [mem 0x10000000-0x10000fff]
+[    0.316072] pci 0000:00:01.0: PCI bridge to [bus 01]
+[    0.316260] pci 0000:00:01.0:   bridge window [mem 0x10100000-0x101fffff]
+[    0.317266] pci 0000:00:01.0: enabling Extended Tags
+[    0.323373] pci 0000:01:00.0: [1234:5643] type 00 class 0x088000 PCIe Endpoint
+[    0.324042] pci 0000:01:00.0: BAR 0 [mem 0x10100000-0x10100fff]
+[    0.324306] pci 0000:01:00.0: enabling Extended Tags
+[    0.328615] pci 0000:01:00.0: ASPM: default states L0s
+[    0.329538] pci_bus 0000:01: busn_res: [bus 01-ff] end is updated to 01
+[    0.330592] pci 0000:00:01.0: bridge window [io  0x1000-0x0fff] to [bus 01] add_size 1000
+[    0.330988] pci 0000:00:01.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 01] add_size 200000 add_align 100000
+[    0.331250] pci 0000:00:01.0: bridge window [mem 0x00100000-0x001fffff] to [bus 01] add_size 100000 add_align 100000
+[    0.332233] pci 0000:00:01.0: bridge window [mem 0x10000000-0x101fffff]: assigned
+[    0.332381] pci 0000:00:01.0: bridge window [mem 0x8000000000-0x80001fffff 64bit pref]: assigned
+[    0.332423] pci 0000:00:01.0: BAR 0 [mem 0x10200000-0x10200fff]: assigned
+[    0.333019] pci 0000:00:01.0: bridge window [io  0x1000-0x1fff]: assigned
+[    0.333260] pci 0000:01:00.0: BAR 0 [mem 0x10000000-0x10000fff]: assigned
+[    0.334117] pci 0000:00:01.0: PCI bridge to [bus 01]
+[    0.334208] pci 0000:00:01.0:   bridge window [io  0x1000-0x1fff]
+[    0.335023] pci 0000:00:01.0:   bridge window [mem 0x10000000-0x101fffff]
+[    0.335521] pci 0000:00:01.0:   bridge window [mem 0x8000000000-0x80001fffff 64bit pref]
+[    0.337271] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.337410] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    0.337936] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    0.338013] pci_bus 0000:01: resource 0 [io  0x1000-0x1fff]
+[    0.338040] pci_bus 0000:01: resource 1 [mem 0x10000000-0x101fffff]
+[    0.338055] pci_bus 0000:01: resource 2 [mem 0x8000000000-0x80001fffff 64bit pref]
+[    0.365372] clk: Disabling unused clocks
+[    0.388673] Freeing initrd memory: 2496K
+[    0.422221] Freeing unused kernel memory: 1600K
+[    0.426393] Run /init as init process
+vsoc-init: Linux 6.18.67 on aarch64, 2 CPU(s)
+vsoc-init: cmdline: console=ttyAMA0 panic=-1 vsoc.run=faultlab vsoc.case=2 vsoc.fl=2 swiotlb=force
+VSOC-AUTORUN-BEGIN faultlab
+FL case=2 fault_lab=2 irq_thread_work_us=0 swiotlb_force=1
+[    0.651331] vsoc_pcie: loading out-of-tree module taints kernel.
+[    0.677174] vsoc_pcie 0000:01:00.0: vSoC accelerator v1.0: BAR0 [mem 0x10000000-0x10000fff], MSI, DMA mask 64-bit, ring 64 x 32 B @ 0x00000000418cd000 -> /dev/vsoc0 [FAULT LAB ACTIVE]
+[    0.677306] vsoc_pcie 0000:01:00.0: fault_lab=2: a deliberately wrong code path is enabled
+[    0.677325] vsoc_pcie 0000:01:00.0: kernel executing at EL1 (CurrentEL)
+FL insmod_rc=0
+  [    0.651331] vsoc_pcie: loading out-of-tree module taints kernel.
+  [    0.677174] vsoc_pcie 0000:01:00.0: vSoC accelerator v1.0: BAR0 [mem 0x10000000-0x10000fff], MSI, DMA mask 64-bit, ring 64 x 32 B @ 0x00000000418cd000 -> /dev/vsoc0 [FAULT LAB ACTIVE]
+  [    0.677306] vsoc_pcie 0000:01:00.0: fault_lab=2: a deliberately wrong code path is enabled
+  [    0.677325] vsoc_pcie 0000:01:00.0: kernel executing at EL1 (CurrentEL)
+FL dma_api_errors_before=0
+[    0.798622] ------------[ cut here ]------------
+[    0.798727] DMA-API: vsoc_pcie 0000:01:00.0: device driver syncs DMA memory with different direction [device address=0x000000007eb01000] [size=4096 bytes] [mapped with DMA_FROM_DEVICE] [synced with DMA_TO_DEVICE]
+[    0.799203] WARNING: CPU: 0 PID: 62 at kernel/dma/debug.c:1149 check_sync+0x574/0x6f8
+[    0.800488] Modules linked in: vsoc_pcie(O)
+[    0.802159] CPU: 0 UID: 0 PID: 62 Comm: vsoc_test Tainted: G           O        6.18.67 #3 NONE 
+[    0.803181] Tainted: [O]=OOT_MODULE
+[    0.803597] Hardware name: linux,dummy-virt (DT)
+[    0.804081] pstate: 600000c5 (nZCv daIF -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    0.804779] pc : check_sync+0x574/0x6f8
+[    0.805192] lr : check_sync+0x574/0x6f8
+[    0.805562] sp : ffff800080a23a50
+[    0.805955] x29: ffff800080a23a50 x28: 0000000000000000 x27: 000000007eaff000
+[    0.806534] x26: 0000000000000000 x25: 0000000000000000 x24: ffff8000806598d8
+[    0.807090] x23: ffff00000028f100 x22: ffff80008075d700 x21: ffff000001ec08b0
+[    0.807731] x20: ffff8000807adb00 x19: ffff800080a23b00 x18: 00000000ffffffff
+[    0.808456] x17: 63697665645b206e x16: 6f69746365726964 x15: ffff800080a23688
+[    0.809141] x14: 0000000000000001 x13: 2068746977206465 x12: 7070616d5b205d73
+[    0.809770] x11: 645b206e6f697463 x10: ffff8000806bf4d8 x9 : ffff80008008d9ac
+[    0.810345] x8 : 000000000000009f x7 : ffff8000806bf4d8 x6 : 000000000000006d
+[    0.810702] x5 : ffff800080712840 x4 : 000000000000006d x3 : 0000000000000000
+[    0.811254] x2 : ffff800080667408 x1 : ffff800080667408 x0 : 00000000000000c8
+[    0.811995] Call trace:
+[    0.812363]  check_sync+0x574/0x6f8 (P)
+[    0.812849]  debug_dma_sync_single_for_cpu+0x8c/0xa8
+[    0.813333]  __dma_sync_single_for_cpu+0xcc/0x180
+[    0.813698]  vsoc_buf_finish+0xa8/0xf8 [vsoc_pcie]
+[    0.814624]  vsoc_ioc_xfer+0x1e4/0x360 [vsoc_pcie]
+[    0.814738]  vsoc_ioctl+0x17c/0x828 [vsoc_pcie]
+[    0.815009]  __arm64_sys_ioctl+0x394/0x8f8
+[    0.815278]  invoke_syscall.constprop.0+0x50/0xc0
+[    0.815690]  do_el0_svc+0x44/0xc0
+[    0.815972]  el0_svc+0x18/0x58
+[    0.816258]  el0t_64_sync_handler+0x98/0xe0
+[    0.816615]  el0t_64_sync+0x154/0x158
+[    0.817131] ---[ end trace 0000000000000000 ]---
+[    0.817721] DMA-API: Mapped at:
+[    0.817786]  debug_dma_map_phys+0x64/0x260
+[    0.817914]  dma_map_phys+0x88/0x2d8
+[    0.817982]  dma_map_page_attrs+0x48/0x60
+[    0.817998]  vsoc_buf_map+0xe8/0x1f0 [vsoc_pcie]
+[    0.818021]  vsoc_ioc_xfer+0x108/0x360 [vsoc_pcie]
+  len=4096   hw_crc=0xbab3997d sw_crc=0x4a9d36c6 ref_crc=0xbab3997d data=MISMATCH err=0 latency=70015us FAIL
+    first difference at byte 0: sent 0xc1, received 0xa5
+  len=4096   hw_crc=0x5a6ba6cb sw_crc=0x4a9d36c6 ref_crc=0x5a6ba6cb data=MISMATCH err=0 latency=77225us FAIL
+    first difference at byte 0: sent 0x2e, received 0xa5
+  len=4096   hw_crc=0xf86cbbd1 sw_crc=0x4a9d36c6 ref_crc=0xf86cbbd1 data=MISMATCH err=0 latency=70475us FAIL
+    first difference at byte 0: sent 0xf1, received 0xa5
+  len=4096   hw_crc=0x70381598 sw_crc=0x4a9d36c6 ref_crc=0x70381598 data=MISMATCH err=0 latency=13645us FAIL
+    first difference at byte 0: sent 0xd7, received 0xa5
+DMA 0/4 transfers verified (0.27 s wall clock, emulated system)
+FL dma_rc=1
+FL dma_api_errors_after=4
+  [    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+  [    0.000000] software IO TLB: area num 2.
+  [    0.000000] software IO TLB: mapped [mem 0x000000007eb00000-0x000000007ec00000] (1MB)
+  [    0.153233] DMA-API: preallocated 65536 debug entries
+  [    0.153305] DMA-API: debugging enabled by kernel config
+  [    0.798727] DMA-API: vsoc_pcie 0000:01:00.0: device driver syncs DMA memory with different direction [device address=0x000000007eb01000] [size=4096 bytes] [mapped with DMA_FROM_DEVICE] [synced with DMA_TO_DEVICE]
+VSOC-AUTORUN-EXIT faultlab rc=0
+[    1.066608] reboot: Power down
+ERROR:   QEMU System Power off: with GPIO.
+--- bridge
+vsoc_bridge: listening on /tmp/vsoc-run.tXvA2a/vsoc.sock
+vsoc_bridge: QEMU connected (mmio+event channels)
+vsoc_bridge: stats cycles=24703 mmio_rd=14 mmio_wr=19 dma_rd=4120 dma_wr=4104 dma_err=0 msi=4 resets=1

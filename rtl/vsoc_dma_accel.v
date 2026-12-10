@@ -613,6 +613,43 @@ module vsoc_dma_accel #(
     end
 
     // =========================================================================
+    // Protocol assertions (simulation only: -DVSOC_ASSERTIONS). Verilog-2005
+    // form so Icarus and Verilator both run them; a violation prints and
+    // stops the simulation, failing whatever test was running.
+    // =========================================================================
+`ifdef VSOC_ASSERTIONS
+    always @(posedge clk) begin
+        if (rst_n) begin
+            // one outstanding memory transaction at most
+            if (mem_req_valid && waiting) begin
+                $display("ASSERTION FAILED %m: new memory request while one is outstanding");
+                $stop;
+            end
+            // an MSI is only ever sent for an unmasked, pending status bit
+            if (msi_req && !irq_level && !wr_irqmsk) begin
+                $display("ASSERTION FAILED %m: msi_req with nothing pending");
+                $stop;
+            end
+            // FSM only uses defined encodings
+            if (state > S_DRAIN) begin
+                $display("ASSERTION FAILED %m: illegal FSM state %0d", state);
+                $stop;
+            end
+            // engine indices stay inside the ring
+            if (ring_len_ok && ((head & ~idx_mask) != 10'd0 || (tail & ~idx_mask) != 10'd0)) begin
+                $display("ASSERTION FAILED %m: head %0d / tail %0d outside ring of %0d", head, tail, ring_len);
+                $stop;
+            end
+            // no engine-domain activity while its clock is gated
+            if (!eng_ce && (mem_req_valid || mem_rsp_ready)) begin
+                $display("ASSERTION FAILED %m: memory port active with engine clock gated");
+                $stop;
+            end
+        end
+    end
+`endif
+
+    // =========================================================================
     // Simulation scheduling hint: true while ticking the clock can change state
     // =========================================================================
     wire eng_has_work = (state != S_IDLE) | (ctrl_run & ~halted & (head != tail));

@@ -13,7 +13,7 @@ JOBS     ?= $(shell cat $(ROOT)/logs/jobs 2>/dev/null || nproc)
 
 VERILATOR       ?= verilator
 VFLAGS          := --cc --exe --build -j $(JOBS) --trace -Wall -Wno-DECLFILENAME \
-                   -I$(RTL) --top-module vsoc_dma_accel -O2 \
+                   -I$(RTL) --top-module vsoc_dma_accel -O2 -DVSOC_ASSERTIONS \
                    -CFLAGS "-O2 -std=c++17 -I$(INC) -I$(abspath .)"
 RTL_SRCS        := $(RTL)/vsoc_dma_accel.v
 DEPS            := $(RTL_SRCS) $(RTL)/vsoc_dma_pkg.vh $(INC)/vsoc_regs.h vsoc_model.h

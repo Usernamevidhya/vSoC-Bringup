@@ -1,0 +1,19 @@
+The target architecture is set to "aarch64".
+0x0000000000000000 in ?? ()
+STOP reset
+cpsr           0x400003cd          [ SP EL=3 F I A D BTYPE=0 Z ]
+$1 = 0x0
+Hardware assisted breakpoint 1 at 0x60000000
+
+Thread 1 hit Breakpoint 1, 0x0000000060000000 in ?? ()
+STOP bl33
+cpsr           0x3c9               [ SP EL=2 F I A D BTYPE=0 ]
+$2 = 0x60000000
+Hardware assisted breakpoint 2 at 0xffff8000804c0a18
+
+Thread 1 hit Breakpoint 2, 0xffff8000804c0a18 in start_kernel ()
+STOP start_kernel
+cpsr           0x600003c5          [ SP EL=1 F I A D BTYPE=0 C Z ]
+start_kernel in section .init.text
+Kill the program being debugged? (y or n) [answered Y; input not from terminal]
+[Inferior 1 (process 1) killed]

@@ -58,6 +58,11 @@ MUTANTS = [
      "                if (1'b0) begin\n                    state <= S_DRAIN;",
      ["watchdog"],
      "watchdog abort leaves a response outstanding (stale data on next transfer)"),
+    ("valid_held_after_accept",
+     "            if (acc) begin\n                mreq_valid <= 1'b0;\n                waiting    <= 1'b1;",
+     "            if (acc) begin\n                waiting    <= 1'b1;",
+     ["dma_single"],
+     "request stays valid after acceptance (caught by the one-outstanding assertion)"),
     ("ring_cfg_unlocked",
      "`VSOC_REG_RING_LEN: if (!ctrl_run) begin",
      "`VSOC_REG_RING_LEN: begin",
@@ -75,7 +80,7 @@ def build_and_run(mutant_src, workdir, tests):
     obj = os.path.join(workdir, "obj")
     cmd = ["verilator", "--cc", "--exe", "--build", "-j", "2", "--trace",
            "-Wno-fatal", "-Wno-lint", "-Wno-style", "-I" + rtl_dir,
-           "--top-module", "vsoc_dma_accel", "-O2", "--Mdir", obj,
+           "--top-module", "vsoc_dma_accel", "-O2", "-DVSOC_ASSERTIONS", "--Mdir", obj,
            "-CFLAGS", f"-O2 -std=c++17 -I{ROOT}/include -I{ROOT}/sim",
            "-LDFLAGS", "-lz", "-o", "vsoc_sim",
            os.path.join(rtl_dir, "vsoc_dma_accel.v"), os.path.join(ROOT, "sim", "main.cpp")]
@@ -85,6 +90,12 @@ def build_and_run(mutant_src, workdir, tests):
     r = subprocess.run([os.path.join(obj, "vsoc_sim"), "--no-vcd"] + tests,
                        capture_output=True, text=True, cwd=workdir, timeout=600)
     results = dict(re.findall(r"^TEST (\S+) (PASS|FAIL)", r.stdout, re.M))
+    # a test that never reported (simulation stopped by an assertion) is a failure
+    for t in tests:
+        if t not in results:
+            results[t] = "FAIL"
+    if "ASSERTION FAILED" in r.stdout:
+        results["(assertion)"] = "FAIL"
     return results, r.stdout
 
 

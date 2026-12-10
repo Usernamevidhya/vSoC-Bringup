@@ -4,6 +4,7 @@ MUTANT crc_poly: KILLED by dma_single, crc_vectors   [wrong CRC polynomial]
 MUTANT addr_no_carry: KILLED by dma_64bit   [destination address computed in 32 bits (no carry into the high word)]
 MUTANT gated_read_leaks: KILLED by reset_values, gated_access   [gated register read returns live data instead of all-ones]
 MUTANT no_own_check: KILLED by desc_not_owned   [engine processes descriptors software never handed over]
-MUTANT no_drain: KILLED by watchdog   [watchdog abort leaves a response outstanding (stale data on next transfer)]
+MUTANT no_drain: KILLED by watchdog, (assertion)   [watchdog abort leaves a response outstanding (stale data on next transfer)]
+MUTANT valid_held_after_accept: KILLED by dma_single, (assertion)   [request stays valid after acceptance (caught by the one-outstanding assertion)]
 MUTANT ring_cfg_unlocked: KILLED by ring_cfg_lock   [ring length can change while the engine runs]
-MUTATION SUMMARY killed=8/8
+MUTATION SUMMARY killed=9/9

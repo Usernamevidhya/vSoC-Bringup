@@ -15,11 +15,12 @@ all: lint tb synth
 
 lint: $(SRC) $(HDR)
 	verilator --lint-only -Wall -Wno-DECLFILENAME -I. $(SRC)
+	verilator --lint-only -Wall -Wno-DECLFILENAME -I. -DVSOC_ASSERTIONS $(SRC)
 	@echo "LINT: PASS"
 
 $(ROOT)/sim/build/tb_icarus.vvp: $(SRC) $(HDR) vsoc_dma_accel_tb.v
 	mkdir -p $(dir $@)
-	iverilog -g2005 -Wall -I. -o $@ vsoc_dma_accel_tb.v $(SRC)
+	iverilog -g2005 -Wall -I. -DVSOC_ASSERTIONS -o $@ vsoc_dma_accel_tb.v $(SRC)
 
 tb: $(ROOT)/sim/build/tb_icarus.vvp
 	mkdir -p $(ROOT)/waveforms
