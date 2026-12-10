@@ -1,0 +1,42 @@
+#!/bin/sh
+# vSoC-Bringup initramfs /init (BusyBox ash)
+#
+# kernel command line options understood here:
+#   vsoc.run=NAME   run /opt/vsoc/tests/NAME.sh, print its exit code, power off
+#   vsoc.shell=1    drop to an interactive shell (default when vsoc.run is absent)
+/bin/busybox --install -s /bin
+export PATH=/bin:/sbin:/usr/bin:/opt/vsoc/bin
+
+mount -t proc     proc     /proc
+mount -t sysfs    sysfs    /sys
+mount -t devtmpfs devtmpfs /dev 2>/dev/null
+mount -t debugfs  debugfs  /sys/kernel/debug
+mount -t tracefs  tracefs  /sys/kernel/tracing 2>/dev/null
+mkdir -p /tmp && mount -t tmpfs tmpfs /tmp
+
+echo "vsoc-init: $(uname -sr) on $(uname -m), $(grep -c ^processor /proc/cpuinfo) CPU(s)"
+echo "vsoc-init: cmdline: $(cat /proc/cmdline)"
+
+RUN=""
+for arg in $(cat /proc/cmdline); do
+    case "$arg" in
+        vsoc.run=*) RUN="${arg#vsoc.run=}" ;;
+    esac
+done
+
+if [ -n "$RUN" ]; then
+    SCRIPT="/opt/vsoc/tests/$RUN.sh"
+    if [ -x "$SCRIPT" ]; then
+        echo "VSOC-AUTORUN-BEGIN $RUN"
+        "$SCRIPT"
+        RC=$?
+        echo "VSOC-AUTORUN-EXIT $RUN rc=$RC"
+    else
+        echo "VSOC-AUTORUN-EXIT $RUN rc=127 (no such test script)"
+    fi
+    sync
+    poweroff -f
+fi
+
+echo "vsoc-init: interactive shell. 'poweroff -f' to leave QEMU."
+exec setsid cttyhack /bin/sh

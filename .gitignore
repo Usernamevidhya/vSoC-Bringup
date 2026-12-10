@@ -39,3 +39,7 @@ logs/env_report.txt
 boot/src
 qemu/src
 tests/**/__pycache__/
+logs/qemu_build.log
+logs/qemu_configure.log
+logs/boot_build/
+*.qemu-trace

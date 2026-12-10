@@ -31,4 +31,11 @@ for n in berkeley-softfloat-3 berkeley-testfloat-3 keycodemapdb; do
     w="$ROOT/qemu/src/subprojects/$n.wrap"
     [[ -f "$w" ]] && sed -i "s#https://gitlab.com/qemu-project/$n.git#https://github.com/qemu/$n.git#" "$w"
 done
+# TF-A needs its dtc submodule; its .gitmodules points at git.kernel.org, so
+# take the identical commit from the maintainer's GitHub mirror.
+if [[ ! -f "$ROOT/boot/src/tf-a/contrib/dtc/libfdt/Makefile.libfdt" ]]; then
+    echo "  [get]  tf-a submodule contrib/dtc (github.com/dgibson/dtc)"
+    git -C "$ROOT/boot/src/tf-a" -c submodule.dtc.url=https://github.com/dgibson/dtc.git \
+        submodule update --init --depth 1 contrib/dtc
+fi
 echo "sources ready"
